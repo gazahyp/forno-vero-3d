@@ -55,7 +55,40 @@
       color: var(--text-main);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       user-select: none;
+      transition: background 0.6s ease;
     }
+
+    body[data-mood="oven"] {
+      background: radial-gradient(circle at 46% 38%, #210d05 0%, #0b0402 58%, #030101 100%);
+    }
+    body[data-mood="oven"] .orb-1 { opacity: 0.92; background: radial-gradient(circle, rgba(255, 134, 24, 0.52), rgba(210, 62, 12, 0.16) 58%, transparent 74%); }
+    body[data-mood="oven"] .orb-2 { opacity: 0.85; background: radial-gradient(circle, rgba(206, 48, 16, 0.46), rgba(130, 18, 8, 0.14) 58%, transparent 75%); }
+
+    body[data-mood="daylight"] {
+      background: radial-gradient(circle at 52% 36%, #4a3f36 0%, #2b231d 58%, #16110e 100%);
+    }
+    body[data-mood="daylight"] .orb-1 { opacity: 0.48; background: radial-gradient(circle, rgba(255, 236, 200, 0.48), rgba(226, 184, 136, 0.16) 58%, transparent 74%); }
+    body[data-mood="daylight"] .orb-2 { opacity: 0.42; background: radial-gradient(circle, rgba(168, 198, 224, 0.34), rgba(108, 138, 166, 0.12) 58%, transparent 75%); }
+    body[data-mood="daylight"] .orb-3 { opacity: 0.35; background: radial-gradient(circle, rgba(255, 248, 230, 0.35), transparent 72%); }
+    body[data-mood="daylight"] .glass {
+      background: linear-gradient(140deg, rgba(26, 17, 12, 0.62) 0%, rgba(16, 10, 7, 0.50) 100%);
+      border-color: rgba(255, 242, 220, 0.26);
+    }
+    body[data-mood="daylight"] .icon-btn {
+      background: rgba(22, 14, 10, 0.58);
+      border-color: rgba(255, 242, 220, 0.28);
+    }
+
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 52%, rgba(0, 0, 0, 0.42) 100%);
+      transition: opacity 0.5s ease;
+    }
+    body[data-mood="daylight"] .vignette-overlay { opacity: 0.38; }
+    body[data-mood="oven"] .vignette-overlay { opacity: 0.92; }
 
     .ambient-bg {
       position: fixed;
@@ -205,8 +238,9 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 18px 10px 12px;
+      flex-shrink: 0;
+      gap: 10px;
+      padding: 9px 16px 9px 10px;
       border-radius: var(--radius-pill);
     }
 
@@ -316,13 +350,126 @@
 
     .hero-card {
       pointer-events: auto;
-      width: 296px;
-      padding: 22px;
+      width: 288px;
+      padding: 18px 20px;
       border-radius: var(--radius-lg);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .recipe-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 240, 220, 0.16);
+      background: rgba(18, 10, 6, 0.34);
+      color: var(--text-muted);
+      padding: 7px 9px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    .recipe-btn:hover { background: rgba(255, 245, 232, 0.14); color: var(--text-main); }
+    .recipe-btn.active {
+      background: linear-gradient(135deg, rgba(255, 190, 59, 0.30), rgba(242, 116, 31, 0.22));
+      border-color: rgba(255, 206, 102, 0.62);
+      color: #fff9ec;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(242, 116, 31, 0.22);
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .mood-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 240, 220, 0.16);
+      background: rgba(18, 10, 6, 0.32);
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .mood-btn:hover, .mood-btn.active {
+      background: linear-gradient(135deg, rgba(255, 196, 76, 0.28), rgba(242, 116, 31, 0.18));
+      border-color: rgba(255, 206, 102, 0.58);
+      color: #fff9eb;
+    }
+
+    .studio-panel-recipe-row { display: none; flex-direction: column; gap: 6px; }
+    .mobile-util-grid { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .mobile-pull-btn {
+      display: none;
+      pointer-events: auto;
+      appearance: none;
+      border: none;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ffcb47 0%, #f58220 55%, #de4b26 100%);
+      color: #1f0d05;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 10px 26px rgba(242, 116, 31, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .mobile-pull-btn:active { transform: scale(0.96); }
+
+    body.zen-mode .hero-card,
+    body.zen-mode .studio-panel,
+    body.zen-mode .hint-dock,
+    body.zen-mode .status-chip,
+    body.zen-mode .mobile-pull-btn,
+    body.zen-mode #btn-autorotate,
+    body.zen-mode #btn-mobile-panel,
+    body.zen-mode #btn-lock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .toast-pill {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 30;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 12, 7, 0.85);
+      border: 1px solid rgba(255, 212, 128, 0.35);
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      backdrop-filter: blur(18px);
+    }
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .eyebrow {
       display: inline-flex;
@@ -412,15 +559,16 @@
 
     .studio-panel {
       pointer-events: auto;
-      width: 296px;
-      max-height: calc(100vh - 150px);
+      width: 288px;
+      max-height: calc(100vh - 134px);
       overflow-y: auto;
-      padding: 20px;
+      padding: 16px 18px;
       border-radius: var(--radius-lg);
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 11px;
       scrollbar-width: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .studio-panel::-webkit-scrollbar { display: none; }
 
@@ -558,7 +706,7 @@
       color: #fff9eb;
     }
 
-    .bottom-bar { display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .bottom-bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; pointer-events: none; }
     .hint-dock {
       pointer-events: auto;
       display: flex;
@@ -568,21 +716,29 @@
       border-radius: var(--radius-pill);
       font-size: 12px;
       color: rgba(255, 245, 232, 0.88);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .hint-dock strong { color: var(--gold-soft); font-weight: 700; }
     .dock-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 224, 156, 0.42); }
     .mobile-controls-btn { display: none; }
 
+    @media (max-width: 1140px) {
+      .status-chip { display: none; }
+    }
+
     @media (max-width: 960px) {
       .ui-layer { padding: 14px; }
       .status-chip, .hero-card { display: none; }
+      .studio-panel-recipe-row { display: flex; }
+      .mobile-util-grid { display: grid; }
+      .mobile-pull-btn { display: inline-flex; }
       .studio-panel {
         position: fixed;
         left: 14px;
         right: 14px;
-        bottom: 66px;
+        bottom: 108px;
         width: auto;
-        max-height: 50vh;
+        max-height: 54vh;
         transform: translateY(130%);
         opacity: 0;
         transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.24s ease;
@@ -590,8 +746,18 @@
       }
       .studio-panel.open { transform: translateY(0); opacity: 1; }
       .mobile-controls-btn { display: inline-flex; }
-      .hint-dock { padding: 9px 14px; gap: 10px; font-size: 11px; }
+      .hint-dock { padding: 8px 14px; gap: 10px; font-size: 11px; }
       .hide-sm { display: none; }
+      .icon-btn { padding: 0 11px; height: 35px; font-size: 12px; }
+    }
+
+    @media (max-width: 640px) {
+      .brand-sub { display: none; }
+      .brand-mark { width: 28px; height: 28px; font-size: 14px; }
+      .brand-name { font-size: 14px; }
+      .brand-pill { padding: 6px 12px 6px 7px; gap: 8px; }
+      #btn-autorotate, #btn-photo, #btn-zen { display: none; }
+      .top-actions { gap: 6px; }
     }
   </style>
 </head>
@@ -603,8 +769,9 @@
     <div class="orb orb-4"></div>
   </div>
   <div class="grain-overlay" aria-hidden="true"></div>
-
   <div id="canvas-wrap"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite"></div>
 
   <div class="ui-layer">
     <header class="top-bar">
@@ -622,12 +789,18 @@
           <span>450°C • Wood-Fired</span>
         </div>
         <button class="icon-btn active" id="btn-autorotate" title="Putar otomatis">
-          <span>↻</span><span class="hide-sm">Auto Putar</span>
+          <span>↻</span><span class="hide-sm">Putar</span>
+        </button>
+        <button class="icon-btn" id="btn-photo" title="Simpan foto PNG bersih">
+          <span>📷</span><span class="hide-sm">Foto</span>
+        </button>
+        <button class="icon-btn" id="btn-zen" title="Mode bersih / sembunyikan UI (Esc)">
+          <span id="btn-zen-icon">⛶</span><span class="hide-sm" id="btn-zen-label">Bersih</span>
         </button>
         <button class="icon-btn mobile-controls-btn" id="btn-mobile-panel">
           <span>✦</span><span>Kontrol</span>
         </button>
-        <button class="icon-btn" id="btn-lock" title="Reset sudut kamera">
+        <button class="icon-btn" id="btn-lock" title="Reset sudut kamera (R)">
           <span id="btn-lock-icon">↺</span><span class="hide-sm" id="btn-lock-label">Reset</span>
         </button>
       </div>
@@ -635,11 +808,20 @@
 
     <main class="middle-row">
       <section class="hero-card glass">
-        <div class="eyebrow">✦ Edisi Keju Lumer 3D</div>
-        <h1 class="hero-title">Quattro Melt Artisan</h1>
-        <p class="hero-desc">
+        <div class="eyebrow" id="hero-eyebrow">✦ Edisi Keju Lumer 3D</div>
+        <h1 class="hero-title" id="hero-title">Quattro Melt Artisan</h1>
+        <p class="hero-desc" id="hero-desc">
           Adonan Neapolitan panggang kayu dengan lelehan mozzarella kental berserat, saus San Marzano, dan pepperoni panggang renyah.
         </p>
+        <div class="control-group" style="gap:6px;">
+          <div class="section-label">Varian Menu</div>
+          <div class="recipe-grid">
+            <button class="recipe-btn active" data-recipe="quattro"><span>🍕</span>Quattro Melt</button>
+            <button class="recipe-btn" data-recipe="margherita"><span>🌿</span>Margherita</button>
+            <button class="recipe-btn" data-recipe="pepperoni"><span>🔥</span>Diavola</button>
+            <button class="recipe-btn" data-recipe="truffle"><span>🍄</span>Truffle</button>
+          </div>
+        </div>
         <div class="metrics-grid">
           <div class="metric-box">
             <div class="metric-label">Suhu Keju</div>
@@ -659,7 +841,18 @@
       <aside class="studio-panel glass" id="studio-panel">
         <div class="panel-head">
           <span class="panel-title">Studio Keju 3D</span>
-          <span class="panel-tag">Interaktif</span>
+          <span class="panel-tag" id="panel-kcal-tag">345 kcal</span>
+        </div>
+
+        <div class="studio-panel-recipe-row">
+          <div class="section-label">Varian Menu</div>
+          <div class="recipe-grid">
+            <button class="recipe-btn active" data-recipe="quattro"><span>🍕</span>Quattro Melt</button>
+            <button class="recipe-btn" data-recipe="margherita"><span>🌿</span>Margherita</button>
+            <button class="recipe-btn" data-recipe="pepperoni"><span>🔥</span>Diavola</button>
+            <button class="recipe-btn" data-recipe="truffle"><span>🍄</span>Truffle</button>
+          </div>
+          <div class="divider" style="margin-top:4px;"></div>
         </div>
 
         <div class="control-group">
@@ -676,6 +869,17 @@
             <span class="slider-value" id="val-melt">92%</span>
           </div>
           <input type="range" id="slider-melt" min="20" max="100" value="92" />
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="control-group">
+          <div class="section-label">Suasana Cahaya</div>
+          <div class="mood-grid">
+            <button class="mood-btn active" data-mood="studio">Studio</button>
+            <button class="mood-btn" data-mood="oven">Oven Malam</button>
+            <button class="mood-btn" data-mood="daylight">Siang</button>
+          </div>
         </div>
 
         <div class="divider"></div>
@@ -703,16 +907,26 @@
             <button class="cam-btn" data-cam="side">Samping</button>
           </div>
         </div>
+
+        <div class="mobile-util-grid">
+          <button class="mood-btn active" id="m-btn-rotate">↻ Putar</button>
+          <button class="mood-btn" id="m-btn-photo">📷 Foto</button>
+          <button class="mood-btn" id="m-btn-zen">⛶ Bersih</button>
+        </div>
       </aside>
     </main>
 
     <footer class="bottom-bar">
+      <button class="mobile-pull-btn" id="btn-mobile-pull">
+        <span>🧀</span>
+        <span id="mobile-pull-text">Turunkan Potongan</span>
+      </button>
       <div class="hint-dock glass-dark">
         <span><strong>Seret</strong> putar 360°</span>
         <span class="dock-sep"></span>
-        <span class="hide-sm"><strong>Gulir</strong> zoom</span>
+        <span><strong>Tarik potongan</strong> keju lumer</span>
         <span class="dock-sep hide-sm"></span>
-        <span><strong>Klik potongan</strong> tarik keju</span>
+        <span class="hide-sm"><strong>Gulir</strong> zoom</span>
       </div>
     </footer>
   </div>
@@ -728,8 +942,13 @@
     const state = {
       targetPull: 0.72,
       currentPull: 0.14,
+      pullVel: 0,
+      isDraggingSlice: false,
       meltLevel: 0.92,
       autoRotate: true,
+      recipe: 'quattro',
+      mood: 'studio',
+      targetRotY: null,
       toppings: {
         pepperoni: true,
         basil: true,
@@ -806,6 +1025,45 @@
       return t;
     }
 
+    // Fast Sobel height-to-tangent-space normal map generator (sharp grazing relief, smooth mobile shaders!)
+    function toNormalTex(heightCanvas, strength = 2.4, repeat = false, maxSize = 512) {
+      const srcW = heightCanvas.width;
+      const srcH = heightCanvas.height;
+      const w = Math.min(srcW, maxSize);
+      const h = Math.min(srcH, Math.max(64, Math.round(srcH * (w / srcW))));
+      const work = makeCanvas(w, h);
+      work.ctx.drawImage(heightCanvas, 0, 0, w, h);
+      const srcData = work.ctx.getImageData(0, 0, w, h).data;
+      const out = makeCanvas(w, h);
+      const outImg = out.ctx.createImageData(w, h);
+      const dst = outImg.data;
+      const hAt = (x, y) => {
+        const sx = repeat ? ((x % w) + w) % w : Math.max(0, Math.min(w - 1, x));
+        const sy = repeat ? ((y % h) + h) % h : Math.max(0, Math.min(h - 1, y));
+        return srcData[(sy * w + sx) * 4] / 255;
+      };
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const tl = hAt(x - 1, y - 1), tc = hAt(x, y - 1), tr = hAt(x + 1, y - 1);
+          const ml = hAt(x - 1, y),                        mr = hAt(x + 1, y);
+          const bl = hAt(x - 1, y + 1), bc = hAt(x, y + 1), br = hAt(x + 1, y + 1);
+          const dX = (tr + 2 * mr + br) - (tl + 2 * ml + bl);
+          const dY = (bl + 2 * bc + br) - (tl + 2 * tc + tr);
+          let nx = -dX * strength;
+          let ny = dY * strength;
+          let nz = 1.0;
+          const invLen = 1 / Math.hypot(nx, ny, nz);
+          const idx = (y * w + x) * 4;
+          dst[idx] = Math.round((nx * invLen * 0.5 + 0.5) * 255);
+          dst[idx + 1] = Math.round((ny * invLen * 0.5 + 0.5) * 255);
+          dst[idx + 2] = Math.round((nz * invLen * 0.5 + 0.5) * 255);
+          dst[idx + 3] = 255;
+        }
+      }
+      out.ctx.putImageData(outImg, 0, 0);
+      return toTex(out.c, false, repeat);
+    }
+
     // ---------------------------------------------------------
     // 1. ARTISAN PROCEDURAL PBR TEXTURES (EVERY SURFACE HAS MAP + BUMP + ROUGHNESS)
     // ---------------------------------------------------------
@@ -865,21 +1123,25 @@
         bmp.ctx.fill();
       }
 
-      // Fine semolina / baked bread skin grain & pores
-      for (let i = 0; i < 11000; i++) {
+      // Fine semolina / baked bread skin grain & pores (soft round dimples so normalMap stays pillowy, not pitted!)
+      for (let i = 0; i < 6500; i++) {
         const x = rand() * size;
         const y = rand() * size;
-        const r = 0.8 + rand() * 2.6;
+        const r = 0.7 + rand() * 1.8;
         const t = rand();
-        if (t > 0.65) {
-          col.ctx.fillStyle = `rgba(246, 224, 182, ${0.12 + rand() * 0.18})`;
-          bmp.ctx.fillStyle = `rgba(195,195,195,${0.25 + rand() * 0.25})`;
+        if (t > 0.6) {
+          col.ctx.fillStyle = `rgba(246, 224, 182, ${0.10 + rand() * 0.14})`;
+          bmp.ctx.fillStyle = `rgba(154,154,154,${0.12 + rand() * 0.12})`;
         } else {
-          col.ctx.fillStyle = `rgba(92, 46, 14, ${0.12 + rand() * 0.2})`;
-          bmp.ctx.fillStyle = `rgba(62,62,62,${0.28 + rand() * 0.28})`;
+          col.ctx.fillStyle = `rgba(92, 46, 14, ${0.09 + rand() * 0.14})`;
+          bmp.ctx.fillStyle = `rgba(104,104,104,${0.12 + rand() * 0.12})`;
         }
-        col.ctx.fillRect(x, y, r, r);
-        bmp.ctx.fillRect(x, y, r, r);
+        col.ctx.beginPath();
+        col.ctx.arc(x, y, r, 0, Math.PI * 2);
+        col.ctx.fill();
+        bmp.ctx.beginPath();
+        bmp.ctx.arc(x, y, r, 0, Math.PI * 2);
+        bmp.ctx.fill();
       }
 
       // Authentic wood-fired Neapolitan leopard-spotting blisters on outer rim (irregular multi-lobe char, not polka dots!)
@@ -956,7 +1218,7 @@
 
       return {
         map: toTex(col.c, true),
-        bumpMap: toTex(bmp.c, false),
+        normalMap: toNormalTex(bmp.c, 1.15, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
     }
@@ -1057,7 +1319,7 @@
 
       return {
         map: toTex(col.c, true),
-        bumpMap: toTex(bmp.c, false),
+        normalMap: toNormalTex(bmp.c, 2.6, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
     }
@@ -1133,9 +1395,35 @@
 
       return {
         map: toTex(col.c, true),
-        bumpMap: toTex(bmp.c, false),
+        normalMap: toNormalTex(bmp.c, 2.0, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
+    }
+
+    // 1C-2. Creamy Truffle & Roasted Garlic White Sauce (for Truffle Funghi Bianco preset!)
+    function createTruffleSauceTextures() {
+      const size = 512;
+      const col = makeCanvas(size);
+      const rand = mulberry32(8214);
+      col.ctx.fillStyle = '#e5d6b7';
+      col.ctx.fillRect(0, 0, size, size);
+      for (let i = 0; i < 420; i++) {
+        const x = rand() * size, y = rand() * size, r = 8 + rand() * 28;
+        const g = col.ctx.createRadialGradient(x, y, 1, x, y, r);
+        g.addColorStop(0, rand() > 0.45 ? 'rgba(248, 240, 220, 0.32)' : 'rgba(188, 166, 130, 0.25)');
+        g.addColorStop(1, 'rgba(229, 214, 183, 0)');
+        col.ctx.fillStyle = g;
+        col.ctx.beginPath();
+        col.ctx.arc(x, y, r, 0, Math.PI * 2);
+        col.ctx.fill();
+      }
+      // Fine black truffle flecks & cracked pepper
+      for (let i = 0; i < 520; i++) {
+        const x = rand() * size, y = rand() * size;
+        col.ctx.fillStyle = i % 4 === 0 ? 'rgba(34, 24, 16, 0.72)' : 'rgba(72, 54, 34, 0.45)';
+        col.ctx.fillRect(x, y, 2 + rand() * 2.5, 1.5 + rand() * 2);
+      }
+      return toTex(col.c, true);
     }
 
     // 1D. Oven-Melted Artisan Mozzarella & Golden Cheddar Surface (rich caramelized blisters, NO washed-out flat white!)
@@ -1317,7 +1605,7 @@
 
       return {
         map: toTex(col.c, true),
-        bumpMap: toTex(bmp.c, false),
+        normalMap: toNormalTex(bmp.c, 2.3, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
     }
@@ -1384,7 +1672,7 @@
 
       return {
         map: toTex(col.c, true),
-        bumpMap: toTex(bmp.c, false),
+        normalMap: toNormalTex(bmp.c, 1.8, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
     }
@@ -1619,7 +1907,7 @@
 
       return {
         map: toTex(col.c, true),
-        bumpMap: toTex(bmp.c, false),
+        normalMap: toNormalTex(bmp.c, 2.2, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
     }
@@ -2010,7 +2298,7 @@
 
       return {
         map: toTex(col.c, true),
-        bumpMap: toTex(bmp.c, false),
+        normalMap: toNormalTex(bmp.c, 2.1, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
     }
@@ -2040,6 +2328,297 @@
         ctx.restore();
       }
       return new THREE.CanvasTexture(c);
+    }
+
+    // 1O. Laser-Burned FORNO VERO Wood Peel Handle Texture (seamless oak grain + dark pyrography stamp!)
+    function createWoodHandleTextures() {
+      const w = 512, h = 1024;
+      const col = makeCanvas(w, h);
+      const bmp = makeCanvas(w, h);
+      const rgh = makeCanvas(w, h);
+      const rand = mulberry32(7331);
+      col.ctx.fillStyle = '#5a341b';
+      col.ctx.fillRect(0, 0, w, h);
+      bmp.ctx.fillStyle = '#808080';
+      bmp.ctx.fillRect(0, 0, w, h);
+      rgh.ctx.fillStyle = '#9c9c9c';
+      rgh.ctx.fillRect(0, 0, w, h);
+
+      for (let x = 0; x < w; x += 2) {
+        const wave = Math.sin(x * 0.04) * 14 + Math.cos(x * 0.015) * 20;
+        const tone = Math.floor(14 * Math.sin((x + wave) * 0.16) + 6 * Math.cos(x * 0.32));
+        col.ctx.fillStyle = `rgba(${102 + tone}, ${60 + Math.floor(tone * 0.65)}, ${31 + Math.floor(tone * 0.4)}, 0.45)`;
+        col.ctx.fillRect(x, 0, 2, h);
+        const bv = 128 + tone * 2;
+        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.42)`;
+        bmp.ctx.fillRect(x, 0, 2, h);
+      }
+      for (let i = 0; i < 65; i++) {
+        const x = rand() * w;
+        col.ctx.strokeStyle = `rgba(30, 14, 5, ${0.14 + rand() * 0.22})`;
+        col.ctx.lineWidth = 1 + rand() * 2.5;
+        col.ctx.beginPath();
+        col.ctx.moveTo(x, 0);
+        col.ctx.bezierCurveTo(x + (rand() - 0.5) * 18, h * 0.33, x + (rand() - 0.5) * 18, h * 0.66, x, h);
+        col.ctx.stroke();
+      }
+      // Subtle wood-burned brand mark centered along the handle length (oriented upright for Hero/Top!)
+      col.ctx.save();
+      col.ctx.translate(w * 0.5, h * 0.43);
+      col.ctx.rotate(Math.PI / 2);
+      col.ctx.textAlign = 'center';
+      col.ctx.textBaseline = 'middle';
+      col.ctx.fillStyle = 'rgba(28, 12, 4, 0.86)';
+      col.ctx.font = '700 54px Georgia, serif';
+      col.ctx.fillText('FORNO VERO', 0, -14);
+      col.ctx.fillStyle = 'rgba(42, 19, 6, 0.72)';
+      col.ctx.font = '600 22px system-ui, sans-serif';
+      col.ctx.fillText('NAPOLI • 450°C', 0, 28);
+      col.ctx.strokeStyle = 'rgba(34, 15, 5, 0.62)';
+      col.ctx.lineWidth = 3;
+      col.ctx.strokeRect(-195, -56, 390, 108);
+      col.ctx.restore();
+
+      bmp.ctx.save();
+      bmp.ctx.translate(w * 0.5, h * 0.43);
+      bmp.ctx.rotate(Math.PI / 2);
+      bmp.ctx.textAlign = 'center';
+      bmp.ctx.textBaseline = 'middle';
+      bmp.ctx.fillStyle = '#222';
+      bmp.ctx.font = '700 54px Georgia, serif';
+      bmp.ctx.fillText('FORNO VERO', 0, -14);
+      bmp.ctx.font = '600 22px system-ui, sans-serif';
+      bmp.ctx.fillText('NAPOLI • 450°C', 0, 28);
+      bmp.ctx.strokeStyle = '#2c2c2c';
+      bmp.ctx.lineWidth = 3;
+      bmp.ctx.strokeRect(-195, -56, 390, 108);
+      bmp.ctx.restore();
+
+      return {
+        map: toTex(col.c, true),
+        normalMap: toNormalTex(bmp.c, 2.2, false, 512),
+        roughnessMap: toTex(rgh.c, false)
+      };
+    }
+
+    // 1P. Honed Dark Basalt / Slate Pizzeria Tabletop PBR (radial edge fade, subtle semolina dust & fine mineral veins!)
+    function createSlateTableTextures() {
+      const size = 1024;
+      const col = makeCanvas(size);
+      const bmp = makeCanvas(size);
+      const rgh = makeCanvas(size);
+      const alp = makeCanvas(size);
+      const rand = mulberry32(4411);
+
+      col.ctx.fillStyle = '#1f1c1b';
+      col.ctx.fillRect(0, 0, size, size);
+      bmp.ctx.fillStyle = '#808080';
+      bmp.ctx.fillRect(0, 0, size, size);
+      rgh.ctx.fillStyle = '#9c9c9c';
+      rgh.ctx.fillRect(0, 0, size, size);
+
+      // Smooth organic slate clouds across color, normal & roughness (ZERO boxy rectangles!)
+      for (let i = 0; i < 240; i++) {
+        const x = rand() * size;
+        const y = rand() * size;
+        const rx = 28 + rand() * 88;
+        const ry = rx * (0.45 + rand() * 0.8);
+        const rot = rand() * Math.PI;
+        const lighter = rand() > 0.45;
+        col.ctx.save();
+        col.ctx.translate(x, y);
+        col.ctx.rotate(rot);
+        col.ctx.scale(rx, ry);
+        const g = col.ctx.createRadialGradient(0, 0, 0.08, 0, 0, 1);
+        g.addColorStop(0, lighter ? 'rgba(56, 51, 49, 0.24)' : 'rgba(18, 15, 14, 0.30)');
+        g.addColorStop(1, 'rgba(30,27,26,0)');
+        col.ctx.fillStyle = g;
+        col.ctx.beginPath();
+        col.ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        col.ctx.fill();
+        col.ctx.restore();
+
+        bmp.ctx.save();
+        bmp.ctx.translate(x, y);
+        bmp.ctx.rotate(rot);
+        bmp.ctx.scale(rx, ry);
+        const bv = lighter ? 150 : 104;
+        const bg = bmp.ctx.createRadialGradient(0, 0, 0.08, 0, 0, 1);
+        bg.addColorStop(0, `rgba(${bv},${bv},${bv},0.16)`);
+        bg.addColorStop(1, 'rgba(128,128,128,0)');
+        bmp.ctx.fillStyle = bg;
+        bmp.ctx.beginPath();
+        bmp.ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        bmp.ctx.fill();
+        bmp.ctx.restore();
+
+        rgh.ctx.save();
+        rgh.ctx.translate(x, y);
+        rgh.ctx.rotate(rot);
+        rgh.ctx.scale(rx, ry);
+        const rv = lighter ? 186 : 118;
+        const rg = rgh.ctx.createRadialGradient(0, 0, 0.08, 0, 0, 1);
+        rg.addColorStop(0, `rgba(${rv},${rv},${rv},0.22)`);
+        rg.addColorStop(1, 'rgba(156,156,156,0)');
+        rgh.ctx.fillStyle = rg;
+        rgh.ctx.beginPath();
+        rgh.ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        rgh.ctx.fill();
+        rgh.ctx.restore();
+      }
+      for (let i = 0; i < 28; i++) {
+        const x0 = rand() * size, y0 = rand() * size;
+        col.ctx.strokeStyle = `rgba(92, 82, 74, ${0.07 + rand() * 0.09})`;
+        col.ctx.lineWidth = 1 + rand() * 1.4;
+        col.ctx.beginPath();
+        col.ctx.moveTo(x0, y0);
+        col.ctx.bezierCurveTo(x0 + (rand() - 0.5) * 260, y0 + (rand() - 0.5) * 260, x0 + (rand() - 0.5) * 320, y0 + (rand() - 0.5) * 320, x0 + (rand() - 0.5) * 380, y0 + (rand() - 0.5) * 380);
+        col.ctx.stroke();
+      }
+      // Ultra-fine round semolina flour dusting right around the wooden peel rim
+      for (let i = 0; i < 1900; i++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = (0.155 + Math.pow(rand(), 1.15) * 0.085) * size;
+        const x = size * 0.5 + Math.cos(ang) * dist;
+        const y = size * 0.5 + Math.sin(ang) * dist;
+        const r = 0.45 + rand() * 0.72;
+        col.ctx.fillStyle = `rgba(232, 214, 178, ${0.12 + rand() * 0.24})`;
+        col.ctx.beginPath();
+        col.ctx.arc(x, y, r, 0, Math.PI * 2);
+        col.ctx.fill();
+      }
+      // Soft faint flour haze cloud around peel perimeter
+      for (let i = 0; i < 34; i++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = (0.165 + rand() * 0.055) * size;
+        const x = size * 0.5 + Math.cos(ang) * dist;
+        const y = size * 0.5 + Math.sin(ang) * dist;
+        const rad = 16 + rand() * 34;
+        const fg = col.ctx.createRadialGradient(x, y, 1, x, y, rad);
+        fg.addColorStop(0, 'rgba(224, 206, 174, 0.055)');
+        fg.addColorStop(1, 'rgba(224, 206, 174, 0)');
+        col.ctx.fillStyle = fg;
+        col.ctx.beginPath();
+        col.ctx.arc(x, y, rad, 0, Math.PI * 2);
+        col.ctx.fill();
+      }
+      const ag = alp.ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.24, size * 0.5, size * 0.5, size * 0.49);
+      ag.addColorStop(0.0, '#ffffff');
+      ag.addColorStop(0.68, '#d4d4d4');
+      ag.addColorStop(0.88, '#4a4a4a');
+      ag.addColorStop(1.0, '#000000');
+      alp.ctx.fillStyle = ag;
+      alp.ctx.fillRect(0, 0, size, size);
+
+      return {
+        map: toTex(col.c, true),
+        normalMap: toNormalTex(bmp.c, 1.5, false, 512),
+        roughnessMap: toTex(rgh.c, false),
+        alphaMap: toTex(alp.c, false)
+      };
+    }
+
+    // 1Q. Woven Warm Cream Artisan Linen Napkin with Muted Rust Stripe
+    function createLinenTextures() {
+      const size = 512;
+      const col = makeCanvas(size);
+      const bmp = makeCanvas(size);
+      col.ctx.fillStyle = '#d4c3ab';
+      col.ctx.fillRect(0, 0, size, size);
+      bmp.ctx.fillStyle = '#808080';
+      bmp.ctx.fillRect(0, 0, size, size);
+      for (let i = 0; i < size; i += 4) {
+        col.ctx.fillStyle = i % 8 === 0 ? 'rgba(255,248,234,0.14)' : 'rgba(130,108,82,0.12)';
+        col.ctx.fillRect(i, 0, 2, size);
+        col.ctx.fillRect(0, i, size, 2);
+        const bv = i % 8 === 0 ? 158 : 102;
+        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.48)`;
+        bmp.ctx.fillRect(i, 0, 2, size);
+        bmp.ctx.fillRect(0, i, size, 2);
+      }
+      col.ctx.fillStyle = 'rgba(148, 52, 34, 0.72)';
+      col.ctx.fillRect(0, size * 0.14, size, 16);
+      col.ctx.fillRect(0, size * 0.19, size, 6);
+      col.ctx.fillRect(0, size * 0.80, size, 16);
+      return { map: toTex(col.c, true), normalMap: toNormalTex(bmp.c, 1.8, false, 256) };
+    }
+
+    // 1R. Brushed Stainless Steel Texture (pizza cutter wheel & bolster)
+    function createSteelTextures() {
+      const size = 256;
+      const col = makeCanvas(size);
+      const rgh = makeCanvas(size);
+      const rand = mulberry32(6161);
+      col.ctx.fillStyle = '#c8ccd0';
+      col.ctx.fillRect(0, 0, size, size);
+      rgh.ctx.fillStyle = '#383838';
+      rgh.ctx.fillRect(0, 0, size, size);
+      for (let y = 0; y < size; y++) {
+        const v = 185 + Math.floor((rand() - 0.5) * 32);
+        col.ctx.fillStyle = `rgba(${v},${v + 2},${v + 4},0.4)`;
+        col.ctx.fillRect(0, y, size, 1);
+        const rv = 42 + Math.floor(rand() * 44);
+        rgh.ctx.fillStyle = `rgba(${rv},${rv},${rv},0.55)`;
+        rgh.ctx.fillRect(0, y, size, 1);
+      }
+      return { map: toTex(col.c, true, true), roughnessMap: toTex(rgh.c, false, true) };
+    }
+
+    // 1S. Crimson Chili Oil Ramekin Surface & Speckled Stoneware Ceramic
+    function createChiliOilSurfaceTex() {
+      const size = 256;
+      const { c, ctx } = makeCanvas(size);
+      const rand = mulberry32(5512);
+      const g = ctx.createRadialGradient(size * 0.5, size * 0.5, 6, size * 0.5, size * 0.5, size * 0.5);
+      g.addColorStop(0, '#c8240e');
+      g.addColorStop(0.62, '#911106');
+      g.addColorStop(1, '#4c0702');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, size, size);
+      for (let i = 0; i < 65; i++) {
+        const ang = rand() * Math.PI * 2;
+        const d = Math.sqrt(rand()) * size * 0.42;
+        const x = size * 0.5 + Math.cos(ang) * d;
+        const y = size * 0.5 + Math.sin(ang) * d;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(244, 198, 96, 0.85)' : 'rgba(58, 8, 4, 0.82)';
+        ctx.beginPath();
+        ctx.ellipse(x, y, 2.5 + rand() * 3.5, 1.5 + rand() * 2, rand() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return toTex(c, true);
+    }
+
+    function createCeramicTextures() {
+      const size = 256;
+      const col = makeCanvas(size);
+      const bmp = makeCanvas(size);
+      const rand = mulberry32(9901);
+      col.ctx.fillStyle = '#362e2a';
+      col.ctx.fillRect(0, 0, size, size);
+      bmp.ctx.fillStyle = '#808080';
+      bmp.ctx.fillRect(0, 0, size, size);
+      for (let i = 0; i < 1400; i++) {
+        const x = rand() * size, y = rand() * size, r = 1 + rand() * 2.4;
+        col.ctx.fillStyle = rand() > 0.5 ? 'rgba(84,72,64,0.34)' : 'rgba(20,16,14,0.4)';
+        col.ctx.fillRect(x, y, r, r);
+        const bv = rand() > 0.5 ? 162 : 92;
+        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.4)`;
+        bmp.ctx.fillRect(x, y, r, r);
+      }
+      return { map: toTex(col.c, true, true), normalMap: toNormalTex(bmp.c, 1.4, true, 256) };
+    }
+
+    // 1T. Glistening Paprika Oil Meniscus inside Pepperoni Cups
+    function createPaprikaOilDiscTex() {
+      const size = 128;
+      const { c, ctx } = makeCanvas(size);
+      const g = ctx.createRadialGradient(size * 0.5, size * 0.5, 4, size * 0.5, size * 0.5, size * 0.5);
+      g.addColorStop(0.0, 'rgba(235, 86, 18, 0.76)');
+      g.addColorStop(0.65, 'rgba(196, 48, 8, 0.56)');
+      g.addColorStop(1.0, 'rgba(140, 22, 4, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, size, size);
+      return toTex(c, true);
     }
 
     // ---------------------------------------------------------
@@ -2812,7 +3391,14 @@
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(2.85, 4.15, 6.95);
+    camera.position.set(3.15, 4.55, 7.95);
+    function updateCameraFov() {
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      camera.aspect = aspect;
+      camera.fov = aspect < 1.0 ? THREE.MathUtils.clamp(35 / Math.pow(aspect, 0.72), 35, 72) : 35;
+      camera.updateProjectionMatrix();
+    }
+    updateCameraFov();
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -2867,10 +3453,80 @@
     fillLight.position.set(-5.2, 2.8, 4.6);
     scene.add(fillLight);
 
-    // Warm intimate bounce lighting inside the mozzarella pull valley (softened to avoid overexposing olives/cheese)
-    const meltGlow = new THREE.PointLight(0xffc966, 1.75, 5.4, 1.65);
+    // Warm intimate bounce lighting inside the mozzarella pull valley (attached to pizzaWorld below so it rotates with the slice!)
+    const meltGlow = new THREE.PointLight(0xffc966, 1.85, 5.6, 1.6);
     meltGlow.position.set(1.05, 0.78, 0.35);
-    scene.add(meltGlow);
+
+    // Subtle floating wood-oven ember particles in the studio background (restrained, zero neon!)
+    const emberGeo = new THREE.BufferGeometry();
+    const emberCount = 46;
+    const emberPositions = new Float32Array(emberCount * 3);
+    const emberSeeds = new Float32Array(emberCount * 3);
+    const randEmb = mulberry32(7101);
+    for (let i = 0; i < emberCount; i++) {
+      const ang = randEmb() * Math.PI * 2;
+      const rad = 3.2 + randEmb() * 4.2;
+      emberPositions[i * 3] = Math.cos(ang) * rad;
+      emberPositions[i * 3 + 1] = -0.2 + randEmb() * 5.2;
+      emberPositions[i * 3 + 2] = Math.sin(ang) * rad;
+      emberSeeds[i * 3] = randEmb();
+      emberSeeds[i * 3 + 1] = 0.25 + randEmb() * 0.45;
+      emberSeeds[i * 3 + 2] = ang;
+    }
+    emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
+    const emberTexC = makeCanvas(64);
+    const eg = emberTexC.ctx.createRadialGradient(32, 32, 1, 32, 32, 30);
+    eg.addColorStop(0, 'rgba(255, 224, 152, 0.95)');
+    eg.addColorStop(0.35, 'rgba(255, 138, 36, 0.55)');
+    eg.addColorStop(1, 'rgba(255, 80, 10, 0)');
+    emberTexC.ctx.fillStyle = eg;
+    emberTexC.ctx.fillRect(0, 0, 64, 64);
+    const emberMat = new THREE.PointsMaterial({
+      map: new THREE.CanvasTexture(emberTexC.c),
+      size: 0.14,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const emberPoints = new THREE.Points(emberGeo, emberMat);
+    scene.add(emberPoints);
+
+    // Lightweight view-space Subsurface Scattering (SSS) uniforms shared across cheese & basil
+    const sssUniforms = {
+      uRimViewDir: { value: new THREE.Vector3(-0.6, 0.4, -0.6).normalize() },
+      uKeyViewDir: { value: new THREE.Vector3(0.5, 0.7, 0.4).normalize() },
+      uSssCheeseStrength: { value: 0.58 },
+      uSssBasilStrength: { value: 0.42 }
+    };
+
+    function applySubsurfaceShader(mat, colorHex, strengthUniformRef, cacheKey) {
+      const sssColor = new THREE.Color(colorHex);
+      mat.onBeforeCompile = (shader) => {
+        shader.uniforms.uRimViewDir = sssUniforms.uRimViewDir;
+        shader.uniforms.uKeyViewDir = sssUniforms.uKeyViewDir;
+        shader.uniforms.uSssStrength = strengthUniformRef;
+        shader.uniforms.uSssColor = { value: sssColor };
+        shader.fragmentShader =
+          `uniform vec3 uRimViewDir;\nuniform vec3 uKeyViewDir;\nuniform float uSssStrength;\nuniform vec3 uSssColor;\n` +
+          shader.fragmentShader;
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <lights_fragment_end>',
+          `#include <lights_fragment_end>
+          {
+            vec3 _sssView = normalize(vViewPosition);
+            vec3 _backDir = normalize(uRimViewDir + normal * 0.42);
+            float _backScatter = pow(clamp(dot(_sssView, -_backDir), 0.0, 1.0), 2.5);
+            float _wrapRim = clamp(dot(-normal, uRimViewDir) * 0.5 + 0.5, 0.0, 1.0);
+            float _edgeFresnel = pow(1.0 - abs(dot(_sssView, normal)), 2.1);
+            float _keyWrap = clamp(dot(normal, uKeyViewDir) * 0.35 + 0.65, 0.0, 1.0);
+            float _sssAmt = (_backScatter * 0.92 + _wrapRim * _edgeFresnel * 0.38) * _keyWrap * uSssStrength;
+            reflectedLight.directDiffuse += diffuseColor.rgb * uSssColor * _sssAmt;
+          }`
+        );
+      };
+      mat.customProgramCacheKey = () => cacheKey;
+    }
 
     // ---------------------------------------------------------
     // 4. FULL PBR MATERIALS (100% TEXTURED — ZERO UNTEXTURED MESHES)
@@ -2878,6 +3534,7 @@
     const crustTex = createCrustTextures();
     const crumbTex = createDoughCrumbTextures();
     const sauceTex = createSauceTextures();
+    const truffleSauceMap = createTruffleSauceTextures();
     const cheeseTex = createCheeseTextures();
     const mozzaPoolTex = createMozzarellaPoolTextures();
     const strandTex = createStrandFiberTextures();
@@ -2888,13 +3545,20 @@
     const mushTex = createMushroomTextures();
     const oliveTex = createOliveTextures();
     const woodTex = createWoodTextures();
+    const woodHandleTex = createWoodHandleTextures();
+    const slateTex = createSlateTableTextures();
+    const linenTex = createLinenTextures();
+    const steelTex = createSteelTextures();
+    const chiliOilTex = createChiliOilSurfaceTex();
+    const ceramicTex = createCeramicTextures();
+    const paprikaOilTex = createPaprikaOilDiscTex();
     const chiliTex = createFlakeTextures('#b8230e', 'rgba(242, 165, 58, 0.65)', 121);
     const herbTex = createFlakeTextures('#2e5920', 'rgba(92, 134, 52, 0.58)', 232);
 
     const doughMat = new THREE.MeshStandardMaterial({
       map: crustTex.map,
-      bumpMap: crustTex.bumpMap,
-      bumpScale: 0.085,
+      normalMap: crustTex.normalMap,
+      normalScale: new THREE.Vector2(0.58, 0.58),
       roughnessMap: crustTex.roughnessMap,
       roughness: 0.9,
       metalness: 0.01
@@ -2902,8 +3566,8 @@
 
     const doughCrumbMat = new THREE.MeshStandardMaterial({
       map: crumbTex.map,
-      bumpMap: crumbTex.bumpMap,
-      bumpScale: 0.038,
+      normalMap: crumbTex.normalMap,
+      normalScale: new THREE.Vector2(1.05, 1.05),
       roughnessMap: crumbTex.roughnessMap,
       roughness: 0.94,
       metalness: 0.0
@@ -2911,19 +3575,19 @@
 
     const sauceMat = new THREE.MeshPhysicalMaterial({
       map: sauceTex.map,
-      bumpMap: sauceTex.bumpMap,
-      bumpScale: 0.036,
+      normalMap: sauceTex.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
       roughnessMap: sauceTex.roughnessMap,
-      roughness: 0.34,
+      roughness: 0.36,
       metalness: 0.01,
-      clearcoat: 0.72,
-      clearcoatRoughness: 0.18
+      clearcoat: 0.56,
+      clearcoatRoughness: 0.22
     });
 
     const cheeseMat = new THREE.MeshPhysicalMaterial({
       map: cheeseTex.map,
-      bumpMap: cheeseTex.bumpMap,
-      bumpScale: 0.056,
+      normalMap: cheeseTex.normalMap,
+      normalScale: new THREE.Vector2(0.88, 0.88),
       roughnessMap: cheeseTex.roughnessMap,
       roughness: 0.32,
       metalness: 0.0,
@@ -2933,11 +3597,12 @@
       sheenColor: new THREE.Color(0xffe296),
       sheenRoughness: 0.42
     });
+    applySubsurfaceShader(cheeseMat, 0xffaa2b, sssUniforms.uSssCheeseStrength, 'forno-sss-cheese-pool');
 
     const extraMozzaMat = new THREE.MeshPhysicalMaterial({
       map: mozzaPoolTex.map,
-      bumpMap: mozzaPoolTex.bumpMap,
-      bumpScale: 0.072,
+      normalMap: mozzaPoolTex.normalMap,
+      normalScale: new THREE.Vector2(0.92, 0.92),
       roughnessMap: mozzaPoolTex.roughnessMap,
       roughness: 0.34,
       metalness: 0.0,
@@ -2946,8 +3611,9 @@
       sheen: 0.3,
       sheenColor: new THREE.Color(0xffe9b2)
     });
+    applySubsurfaceShader(extraMozzaMat, 0xffbd48, sssUniforms.uSssCheeseStrength, 'forno-sss-mozza-extra');
 
-    // Unified mozzarella pull materials: ZERO fake glowing emissive, vertexColors blend root butter-gold seamlessly into creamy stretched center!
+    // Unified mozzarella pull materials: ZERO fake glowing emissive, SSS + vertexColors blend root butter-gold seamlessly into creamy stretched center!
     const strandMat = new THREE.MeshPhysicalMaterial({
       map: strandTex.map,
       bumpMap: strandTex.bumpMap,
@@ -2963,9 +3629,10 @@
       sheenColor: new THREE.Color(0xffe296),
       sheenRoughness: 0.42
     });
+    applySubsurfaceShader(strandMat, 0xffb83c, sssUniforms.uSssCheeseStrength, 'forno-sss-strand');
 
-    function createVolumetricBridgeMaterial(bridgeTex) {
-      return new THREE.MeshPhysicalMaterial({
+    function createVolumetricBridgeMaterial(bridgeTex, key) {
+      const m = new THREE.MeshPhysicalMaterial({
         map: bridgeTex.map,
         bumpMap: bridgeTex.bumpMap,
         bumpScale: 0.024,
@@ -2980,12 +3647,14 @@
         sheenColor: new THREE.Color(0xffe296),
         sheenRoughness: 0.42
       });
+      applySubsurfaceShader(m, 0xffb83c, sssUniforms.uSssCheeseStrength, key);
+      return m;
     }
 
     const lipMat = new THREE.MeshPhysicalMaterial({
       map: cheeseTex.map,
-      bumpMap: cheeseTex.bumpMap,
-      bumpScale: 0.042,
+      normalMap: cheeseTex.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
       roughnessMap: cheeseTex.roughnessMap,
       roughness: 0.32,
       metalness: 0.0,
@@ -2995,19 +3664,31 @@
       sheenColor: new THREE.Color(0xffe296),
       sheenRoughness: 0.42
     });
+    applySubsurfaceShader(lipMat, 0xffaa2b, sssUniforms.uSssCheeseStrength, 'forno-sss-lip');
 
-    const bridgeMatA = createVolumetricBridgeMaterial(bridgeTexA);
-    const bridgeMatB = createVolumetricBridgeMaterial(bridgeTexB);
+    const bridgeMatA = createVolumetricBridgeMaterial(bridgeTexA, 'forno-sss-bridge-a');
+    const bridgeMatB = createVolumetricBridgeMaterial(bridgeTexB, 'forno-sss-bridge-b');
 
     const pepperoniMat = new THREE.MeshPhysicalMaterial({
       map: pepTex.map,
-      bumpMap: pepTex.bumpMap,
-      bumpScale: 0.042,
+      normalMap: pepTex.normalMap,
+      normalScale: new THREE.Vector2(0.95, 0.95),
       roughnessMap: pepTex.roughnessMap,
       roughness: 0.48,
       metalness: 0.01,
       clearcoat: 0.68,
       clearcoatRoughness: 0.22
+    });
+
+    const paprikaOilMat = new THREE.MeshPhysicalMaterial({
+      map: paprikaOilTex,
+      transparent: true,
+      opacity: 0.62,
+      roughness: 0.06,
+      metalness: 0.0,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      depthWrite: false
     });
 
     const basilMat = new THREE.MeshPhysicalMaterial({
@@ -3020,6 +3701,7 @@
       clearcoatRoughness: 0.32,
       side: THREE.DoubleSide
     });
+    applySubsurfaceShader(basilMat, 0x62cc3c, sssUniforms.uSssBasilStrength, 'forno-sss-basil');
 
     const mushroomMat = new THREE.MeshStandardMaterial({
       map: mushTex.map,
@@ -3058,20 +3740,80 @@
 
     const woodMat = new THREE.MeshStandardMaterial({
       map: woodTex.map,
-      bumpMap: woodTex.bumpMap,
-      bumpScale: 0.045,
+      normalMap: woodTex.normalMap,
+      normalScale: new THREE.Vector2(0.95, 0.95),
       roughnessMap: woodTex.roughnessMap,
       roughness: 0.72,
       metalness: 0.02
     });
 
+    const woodHandleMat = new THREE.MeshStandardMaterial({
+      map: woodHandleTex.map,
+      normalMap: woodHandleTex.normalMap,
+      normalScale: new THREE.Vector2(0.85, 0.85),
+      roughnessMap: woodHandleTex.roughnessMap,
+      roughness: 0.74,
+      metalness: 0.02
+    });
+
+    const slateTableMat = new THREE.MeshStandardMaterial({
+      map: slateTex.map,
+      normalMap: slateTex.normalMap,
+      normalScale: new THREE.Vector2(0.85, 0.85),
+      roughnessMap: slateTex.roughnessMap,
+      alphaMap: slateTex.alphaMap,
+      transparent: true,
+      roughness: 0.84,
+      metalness: 0.04
+    });
+
+    const linenMat = new THREE.MeshStandardMaterial({
+      map: linenTex.map,
+      normalMap: linenTex.normalMap,
+      normalScale: new THREE.Vector2(0.9, 0.9),
+      roughness: 0.92,
+      metalness: 0.0
+    });
+
+    const steelMat = new THREE.MeshStandardMaterial({
+      map: steelTex.map,
+      roughnessMap: steelTex.roughnessMap,
+      roughness: 0.24,
+      metalness: 0.92
+    });
+
+    const ceramicMat = new THREE.MeshStandardMaterial({
+      map: ceramicTex.map,
+      normalMap: ceramicTex.normalMap,
+      normalScale: new THREE.Vector2(0.7, 0.7),
+      roughness: 0.56,
+      metalness: 0.06
+    });
+
+    const chiliOilPoolMat = new THREE.MeshPhysicalMaterial({
+      map: chiliOilTex,
+      roughness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      metalness: 0.0
+    });
+
     // ---------------------------------------------------------
-    // 5. BUILD PIZZA & ARTISAN WOOD PEEL ASSEMBLY
+    // 5. BUILD PIZZA, ARTISAN WOOD PEEL, SLATE TABLE & PROPS
     // ---------------------------------------------------------
     const pizzaWorld = new THREE.Group();
     // Angled so the open cheese-pull valley faces the camera in rich 3/4 hero profile (never hidden behind the outer crust!)
     pizzaWorld.rotation.y = 0.46;
     scene.add(pizzaWorld);
+    // Attach warm valley bounce light to pizzaWorld so it stays locked to the cheese pull during auto-rotation!
+    pizzaWorld.add(meltGlow);
+
+    // Honed Dark Basalt / Slate Pizzeria Tabletop with radial fade & semolina flour ring
+    const tableMesh = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), slateTableMat);
+    tableMesh.rotation.x = -Math.PI / 2;
+    tableMesh.position.y = -0.262;
+    tableMesh.receiveShadow = true;
+    pizzaWorld.add(tableMesh);
 
     const peelGroup = new THREE.Group();
     peelGroup.position.y = -0.175;
@@ -3100,16 +3842,17 @@
       bevelSize: 0.025,
       bevelSegments: 4
     });
-    handleGeo.rotateX(Math.PI / 2);
-    handleGeo.rotateY(-Math.PI * 0.68);
+    // Map normalized UVs along local handle shape BEFORE rotating so pyrography stamp reads cleanly on handle top!
     {
       const hp = handleGeo.attributes.position;
       const hu = handleGeo.attributes.uv;
       for (let i = 0; i < hp.count; i++) {
-        hu.setXY(i, hp.getX(i) * 0.35 + 0.5, hp.getZ(i) * 0.35 + 0.5);
+        hu.setXY(i, THREE.MathUtils.clamp(hp.getX(i) / 0.72 + 0.5, 0, 1), THREE.MathUtils.clamp(hp.getY(i) / 1.72, 0, 1));
       }
     }
-    const handleMesh = new THREE.Mesh(handleGeo, woodMat);
+    handleGeo.rotateX(Math.PI / 2);
+    handleGeo.rotateY(-Math.PI * 0.68);
+    const handleMesh = new THREE.Mesh(handleGeo, woodHandleMat);
     // Slightly recessed vertically vs board top/bottom so overlapping join never z-fights!
     handleMesh.scale.set(1, 0.92, 1);
     handleMesh.position.set(-2.35, 0.050, -1.05);
@@ -3117,20 +3860,105 @@
     handleMesh.receiveShadow = true;
     peelGroup.add(handleMesh);
 
-    // Soft ambient occlusion shadow beneath the wooden peel
+    // Subtle artisan tabletop props placed STRICTLY outside the peel board (r > 3.15) and clear of handle (-156°) & slice cavity (0°)!
+    const propsGroup = new THREE.Group();
+    pizzaWorld.add(propsGroup);
+
+    // 5A. Folded Cream Linen Napkin + Brushed Steel Rotary Pizza Cutter (front-left on table)
+    const napkinGeo = new THREE.BoxGeometry(1.42, 0.045, 2.08, 8, 1, 8);
+    {
+      const np = napkinGeo.attributes.position;
+      for (let i = 0; i < np.count; i++) {
+        const x = np.getX(i), y = np.getY(i), z = np.getZ(i);
+        const fold = Math.sin(z * 2.2) * 0.008 + Math.cos(x * 3.1) * 0.005;
+        np.setY(i, y + (y > 0 ? fold : 0));
+      }
+      napkinGeo.computeVertexNormals();
+    }
+    const napkinMesh = new THREE.Mesh(napkinGeo, linenMat);
+    napkinMesh.position.set(-2.12, -0.238, 3.16);
+    napkinMesh.rotation.y = 0.62;
+    napkinMesh.castShadow = true;
+    napkinMesh.receiveShadow = true;
+    propsGroup.add(napkinMesh);
+
+    const cutterGroup = new THREE.Group();
+    cutterGroup.position.set(-2.08, -0.212, 3.16);
+    cutterGroup.rotation.set(0, 2.38, 0);
+    // Flat-resting stainless rotary pizza cutter wheel (no ground clipping!)
+    const wheelMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.022, 36), steelMat);
+    wheelMesh.position.set(0, 0.028, 0);
+    wheelMesh.castShadow = true;
+    wheelMesh.receiveShadow = true;
+    cutterGroup.add(wheelMesh);
+    const axleMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.066, 16), steelMat);
+    axleMesh.position.set(0, 0.036, 0);
+    cutterGroup.add(axleMesh);
+    const guardMesh = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.032, 0.44), steelMat);
+    guardMesh.position.set(0, 0.062, -0.26);
+    guardMesh.rotation.x = -0.05;
+    guardMesh.castShadow = true;
+    cutterGroup.add(guardMesh);
+    const cutterHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.064, 0.92, 18), woodMat);
+    cutterHandle.rotation.x = Math.PI / 2 - 0.02;
+    cutterHandle.position.set(0, 0.072, -0.90);
+    cutterHandle.castShadow = true;
+    cutterHandle.receiveShadow = true;
+    cutterGroup.add(cutterHandle);
+    propsGroup.add(cutterGroup);
+
+    // 5B. Speckled Stoneware Ceramic Ramekin filled with Glossy Crimson Chili Oil (front-right clear of slice)
+    const ramekinPts = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.34, 0.0),
+      new THREE.Vector2(0.42, 0.05),
+      new THREE.Vector2(0.45, 0.28),
+      new THREE.Vector2(0.44, 0.31),
+      new THREE.Vector2(0.39, 0.31),
+      new THREE.Vector2(0.37, 0.08),
+      new THREE.Vector2(0.0, 0.08)
+    ];
+    const ramekinGroup = new THREE.Group();
+    ramekinGroup.position.set(2.26, -0.260, 2.74);
+    const ramekinMesh = new THREE.Mesh(new THREE.LatheGeometry(ramekinPts, 32), ceramicMat);
+    ramekinMesh.castShadow = true;
+    ramekinMesh.receiveShadow = true;
+    ramekinGroup.add(ramekinMesh);
+    const oilDisc = new THREE.Mesh(new THREE.CircleGeometry(0.382, 32), chiliOilPoolMat);
+    oilDisc.rotation.x = -Math.PI / 2;
+    oilDisc.position.y = 0.255;
+    oilDisc.receiveShadow = true;
+    ramekinGroup.add(oilDisc);
+    propsGroup.add(ramekinGroup);
+
+    // 5C. Fresh spare basil leaves resting cleanly on slate tabletop
+    [
+      { x: 0.92, z: 3.16, rotY: 0.4, s: 1.05 },
+      { x: 1.28, z: 2.98, rotY: 1.9, s: 0.88 }
+    ].forEach((bl, idx) => {
+      const spLeaf = new THREE.Mesh(createDetailedBasilLeafGeo(10 + idx), basilMat);
+      spLeaf.scale.setScalar(bl.s);
+      spLeaf.position.set(bl.x, -0.252, bl.z);
+      spLeaf.rotation.y = bl.rotY;
+      spLeaf.castShadow = true;
+      spLeaf.receiveShadow = true;
+      propsGroup.add(spLeaf);
+    });
+
+    // Soft ambient occlusion contact shadow beneath the wooden peel (right above slate table)
     const sCan = makeCanvas(256);
     const sg = sCan.ctx.createRadialGradient(128, 128, 24, 128, 128, 124);
-    sg.addColorStop(0, 'rgba(0,0,0,0.68)');
-    sg.addColorStop(0.62, 'rgba(0,0,0,0.26)');
+    sg.addColorStop(0, 'rgba(0,0,0,0.62)');
+    sg.addColorStop(0.62, 'rgba(0,0,0,0.22)');
     sg.addColorStop(1, 'rgba(0,0,0,0)');
     sCan.ctx.fillStyle = sg;
     sCan.ctx.fillRect(0, 0, 256, 256);
     const shadowDisc = new THREE.Mesh(
-      new THREE.PlaneGeometry(8.2, 8.2),
+      new THREE.PlaneGeometry(7.2, 7.2),
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sCan.c), transparent: true, depthWrite: false })
     );
     shadowDisc.rotation.x = -Math.PI / 2;
-    shadowDisc.position.y = -0.31;
+    shadowDisc.position.y = -0.258;
     pizzaWorld.add(shadowDisc);
 
     const baseGroup = new THREE.Group();
@@ -3205,7 +4033,17 @@
     // ---------------------------------------------------------
     // 6. COLLISION-FREE ARTISAN TOPPINGS (SOLVED AGAINST CRUST, CUT RAYS & NEIGHBORS!)
     // ---------------------------------------------------------
-    const toppingBuckets = { pepperoni: [], basil: [], mushrooms: [], olives: [], extraCheese: [] };
+    const toppingBuckets = {
+      pepperoni: [],
+      basil: [],
+      mushrooms: [],
+      olives: [],
+      extraCheese: [],
+      extraPep: [],
+      extraBasil: [],
+      extraMush: [],
+      chiliFlakes: []
+    };
 
     function isInSlice(theta) {
       const a = ((theta + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
@@ -3306,17 +4144,26 @@
       { r: 1.38, a: 4.60, s: 0.86 },
       { r: 1.36, a: 5.26, s: 0.86 }
     ];
+    const paprikaOilGeo = new THREE.CircleGeometry(0.132, 20);
+    paprikaOilGeo.rotateX(-Math.PI / 2);
+
     pepTargets.forEach((p, idx) => {
       const boundR = 0.295 * p.s;
       const spot = pickSpot([p], boundR, solidPlaced, 0.085, 0.085, 0.22);
       if (!spot) return;
       solidPlaced.push({ x: spot.x, z: spot.z, r: boundR });
+      const pepWrap = new THREE.Group();
       const m = new THREE.Mesh(pepGeos[idx % pepGeos.length], pepperoniMat);
-      m.scale.set(p.s, 1.0, p.s * (0.95 + (idx % 3) * 0.03));
-      seatOnCheese(m, spot.x, spot.z, boundR * 0.78, 0.022, randTop() * Math.PI * 2, 0.06);
       m.castShadow = true;
       m.receiveShadow = true;
-      addToPizza(m, spot.a, 'pepperoni');
+      pepWrap.add(m);
+      // Glistening paprika oil pool nested safely inside the pepperoni cup curvature
+      const oilPool = new THREE.Mesh(paprikaOilGeo, paprikaOilMat);
+      oilPool.position.y = 0.025;
+      pepWrap.add(oilPool);
+      pepWrap.scale.set(p.s, 1.0, p.s * (0.95 + (idx % 3) * 0.03));
+      seatOnCheese(pepWrap, spot.x, spot.z, boundR * 0.78, 0.022, randTop() * Math.PI * 2, 0.06);
+      addToPizza(pepWrap, spot.a, 'pepperoni');
     });
 
     // 6B. Botanical Veined Basil Leaves (placed RIGHT AFTER pepperoni so 6+ vibrant green leaves always appear!)
@@ -3446,9 +4293,81 @@
       if (!isValidSpot(fx, fz, 0.04, solidPlaced, 0.06, 0.08, 0.16)) continue;
       const fl = new THREE.Mesh(flakeGeos[flakesPlaced % flakeGeos.length], flakesPlaced % 3 === 0 ? chiliMat : herbMat);
       seatOnCheese(fl, fx, fz, 0.03, 0.008, randTop() * Math.PI * 2, 0.12);
-      addToPizza(fl, a, null);
+      addToPizza(fl, a, flakesPlaced % 3 === 0 ? 'chiliFlakes' : null);
       flakesPlaced++;
     }
+
+    // 6G. Recipe-Specific Bonus Layers (collision-free against their own recipe peers!)
+    // Extra Pepperoni cups for Diavola Feast
+    const pepOnlyPlaced = [...toppingBuckets.pepperoni.map((o) => ({ x: o.position.x, z: o.position.z, r: 0.26 }))];
+    [
+      { r: 0.88, a: 1.72, s: 0.86 }, { r: 1.38, a: 2.66, s: 0.84 },
+      { r: 0.86, a: 3.92, s: 0.86 }, { r: 1.36, a: 5.02, s: 0.82 },
+      { r: 0.68, a: 0.02, s: 0.76 }
+    ].forEach((p, idx) => {
+      const boundR = 0.295 * p.s;
+      const spot = pickSpot([p], boundR, pepOnlyPlaced, 0.085, 0.09, 0.22);
+      if (!spot) return;
+      pepOnlyPlaced.push({ x: spot.x, z: spot.z, r: boundR });
+      const pepWrap = new THREE.Group();
+      const m = new THREE.Mesh(pepGeos[(idx + 1) % pepGeos.length], pepperoniMat);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      pepWrap.add(m);
+      const oilPool = new THREE.Mesh(paprikaOilGeo, paprikaOilMat);
+      oilPool.position.y = 0.025;
+      pepWrap.add(oilPool);
+      pepWrap.scale.set(p.s, 1.0, p.s);
+      pepWrap.visible = false;
+      seatOnCheese(pepWrap, spot.x, spot.z, boundR * 0.78, 0.022, randTop() * Math.PI * 2, 0.06);
+      addToPizza(pepWrap, spot.a, 'extraPep');
+    });
+
+    // Extra Lush Basil Leaves for Margherita Verace
+    const basilOnlyPlaced = [...basilRefs.map((o) => ({ x: o.position.x, z: o.position.z, r: 0.20 }))];
+    [
+      { r: 0.90, a: 0.08, s: 0.90 }, { r: 0.92, a: 1.08, s: 0.96 },
+      { r: 1.34, a: 2.28, s: 0.94 }, { r: 0.92, a: 3.36, s: 0.96 },
+      { r: 1.36, a: 4.56, s: 0.94 }, { r: 0.90, a: 5.26, s: 0.90 }
+    ].forEach((p, idx) => {
+      const boundR = 0.195 * p.s;
+      const spot = pickSpot([p], boundR, basilOnlyPlaced, 0.08, 0.09, 0.20);
+      if (!spot) return;
+      basilOnlyPlaced.push({ x: spot.x, z: spot.z, r: boundR });
+      const leaf = new THREE.Mesh(basilGeos[(idx + 1) % basilGeos.length], basilMat);
+      leaf.scale.setScalar(p.s);
+      leaf.visible = false;
+      seatOnCheese(leaf, spot.x, spot.z, boundR * 0.65, 0.018, spot.a + (idx % 2 === 0 ? 0.5 : -0.7), 0.04);
+      leaf.castShadow = true;
+      leaf.receiveShadow = true;
+      leaf.userData.baseQuat = leaf.quaternion.clone();
+      leaf.userData.phase = 2.0 + idx * 0.9;
+      basilRefs.push(leaf);
+      addToPizza(leaf, spot.a, 'extraBasil');
+    });
+
+    // Extra Roasted Cremini Mushrooms for Truffle Funghi Bianco
+    const mushOnlyPlaced = [
+      ...toppingBuckets.mushrooms.map((o) => ({ x: o.position.x, z: o.position.z, r: 0.23 })),
+      ...toppingBuckets.basil.map((o) => ({ x: o.position.x, z: o.position.z, r: 0.19 }))
+    ];
+    [
+      { r: 0.92, a: 0.04, s: 0.84 }, { r: 0.88, a: 1.12, s: 0.90 },
+      { r: 1.36, a: 2.30, s: 0.88 }, { r: 0.88, a: 3.44, s: 0.88 },
+      { r: 1.36, a: 4.58, s: 0.88 }
+    ].forEach((p, idx) => {
+      const boundR = 0.24 * p.s;
+      const spot = pickSpot([p], boundR, mushOnlyPlaced, 0.08, 0.09, 0.20);
+      if (!spot) return;
+      mushOnlyPlaced.push({ x: spot.x, z: spot.z, r: boundR });
+      const shroom = new THREE.Mesh(mushGeos[(idx + 1) % mushGeos.length], mushroomMat);
+      shroom.scale.setScalar(p.s);
+      shroom.visible = false;
+      seatOnCheese(shroom, spot.x, spot.z, boundR * 0.72, 0.012, spot.a + idx * 1.1, 0.05);
+      shroom.castShadow = true;
+      shroom.receiveShadow = true;
+      addToPizza(shroom, spot.a, 'extraMush');
+    });
 
     // ---------------------------------------------------------
     // 7. UNIFIED CUBIC-BÉZIER VOLUMETRIC MOZZARELLA CHEESE PULL SYSTEM
@@ -3689,7 +4608,7 @@
         this._tVec = new THREE.Vector3();
       }
 
-      update(pullAmount, meltLevel, time, sliceMatrix) {
+      update(pullAmount, meltLevel, time, sliceMatrix, pullVel = 0) {
         if (pullAmount < 0.025) {
           this.mesh.visible = false;
           return;
@@ -3700,14 +4619,15 @@
         this._p1.copy(this.sliceAnchor).applyMatrix4(sliceMatrix);
 
         const dist = this._p0.distanceTo(this._p1);
+        const velJiggle = THREE.MathUtils.clamp(pullVel * 0.08, -0.05, 0.05);
         const sagAmp = (0.04 + dist * 0.16) * this.sagFactor * (0.55 + meltLevel * 0.45) * THREE.MathUtils.smoothstep(pullAmount, 0.04, 0.40);
 
-        // Strictly interpolated cubic control points: ZERO outward overshoot, ZERO shark fins, NEVER dips under base cheese!
+        // Strictly interpolated cubic control points + elastic velocity jiggle
         this._cp1.lerpVectors(this._p0, this._p1, 0.30).addScaledVector(this.leanBias, dist * 0.08);
-        this._cp1.y = Math.max(this._p0.y + 0.008, this._cp1.y - sagAmp * 0.45);
+        this._cp1.y = Math.max(this._p0.y + 0.008, this._cp1.y - sagAmp * 0.45 + velJiggle * 0.5);
 
         this._cp2.lerpVectors(this._p0, this._p1, 0.72).addScaledVector(this.leanBias, dist * 0.08);
-        this._cp2.y = Math.max(this._p0.y + 0.020, Math.min(this._p1.y - 0.006, this._cp2.y - sagAmp * 0.35));
+        this._cp2.y = Math.max(this._p0.y + 0.020, Math.min(this._p1.y - 0.006, this._cp2.y - sagAmp * 0.35 + velJiggle));
 
         const wobX = Math.sin(time * 0.9 + this.phase) * 0.011 * pullAmount;
         const wobZ = Math.cos(time * 0.8 + this.phase) * 0.011 * pullAmount;
@@ -3762,9 +4682,16 @@
             const rx = lx * cTw - ly * sTw;
             const ry = lx * sTw + ly * cTw;
 
-            posArr[ptr++] = this._pt.x + this._wVec.x * rx + this._tVec.x * ry;
-            posArr[ptr++] = this._pt.y + this._wVec.y * rx + this._tVec.y * ry;
-            posArr[ptr++] = this._pt.z + this._wVec.z * rx + this._tVec.z * ry;
+            const vx = this._pt.x + this._wVec.x * rx + this._tVec.x * ry;
+            let vy = this._pt.y + this._wVec.y * rx + this._tVec.y * ry;
+            const vz = this._pt.z + this._wVec.z * rx + this._tVec.z * ry;
+            // Per-vertex safety clamp (active mid-span so embedded roots stay snug in collar!)
+            if (i > 1 && i < this.segsLen - 1) {
+              vy = Math.max(vy, safeBaseFloorY(vx, vz));
+            }
+            posArr[ptr++] = vx;
+            posArr[ptr++] = vy;
+            posArr[ptr++] = vz;
           }
         }
 
@@ -3916,7 +4843,7 @@
         this._altRef = new THREE.Vector3(1, 0, 0);
       }
 
-      update(pullAmount, meltLevel, time, sliceMatrix) {
+      update(pullAmount, meltLevel, time, sliceMatrix, pullVel = 0) {
         if (pullAmount < 0.02) {
           this.mesh.visible = false;
           return;
@@ -3927,13 +4854,14 @@
         this._p1.copy(this.sliceAnchor).applyMatrix4(sliceMatrix);
 
         const dist = this._p0.distanceTo(this._p1);
+        const velJiggle = THREE.MathUtils.clamp(pullVel * 0.09, -0.055, 0.055);
         const sagAmp = (0.04 + dist * 0.18) * this.sagFactor * (0.55 + meltLevel * 0.48) * THREE.MathUtils.smoothstep(pullAmount, 0.04, 0.42);
 
         this._cp1.lerpVectors(this._p0, this._p1, 0.30).addScaledVector(this.curveBias, dist * 0.09);
-        this._cp1.y = Math.max(this._p0.y + 0.008, this._cp1.y - sagAmp * 0.48);
+        this._cp1.y = Math.max(this._p0.y + 0.008, this._cp1.y - sagAmp * 0.48 + velJiggle * 0.5);
 
         this._cp2.lerpVectors(this._p0, this._p1, 0.72).addScaledVector(this.curveBias, dist * 0.09);
-        this._cp2.y = Math.max(this._p0.y + 0.018, Math.min(this._p1.y - 0.006, this._cp2.y - sagAmp * 0.36));
+        this._cp2.y = Math.max(this._p0.y + 0.018, Math.min(this._p1.y - 0.006, this._cp2.y - sagAmp * 0.36 + velJiggle));
 
         const wobX = Math.sin(time * 1.15 + this.phase) * 0.014 * pullAmount;
         const wobZ = Math.cos(time * 0.95 + this.phase) * 0.014 * pullAmount;
@@ -3979,9 +4907,15 @@
             const ca = Math.cos(ang) * flute;
             const sa = Math.sin(ang) * flute;
 
-            posArr[ptr++] = this._pt.x + this._nrm.x * (ca * rA) + this._bin.x * (sa * rB);
-            posArr[ptr++] = this._pt.y + this._nrm.y * (ca * rA) + this._bin.y * (sa * rB);
-            posArr[ptr++] = this._pt.z + this._nrm.z * (ca * rA) + this._bin.z * (sa * rB);
+            const vx = this._pt.x + this._nrm.x * (ca * rA) + this._bin.x * (sa * rB);
+            let vy = this._pt.y + this._nrm.y * (ca * rA) + this._bin.y * (sa * rB);
+            const vz = this._pt.z + this._nrm.z * (ca * rA) + this._bin.z * (sa * rB);
+            if (i > 1 && i < this.segsLen - 1) {
+              vy = Math.max(vy, safeBaseFloorY(vx, vz));
+            }
+            posArr[ptr++] = vx;
+            posArr[ptr++] = vy;
+            posArr[ptr++] = vz;
           }
         }
 
@@ -4055,9 +4989,13 @@
     // D. Soft Plump Welded Molten Teardrops tucked right beneath the slice collar crest
     const sliceDrips = [];
     const dripConfigs = [
-      { r: 0.66, a: sliceEnd, len: 0.14, rad: 0.024 },
-      { r: 1.24, a: sliceEnd, len: 0.16, rad: 0.026 },
-      { r: 0.92, a: sliceStart, len: 0.14, rad: 0.023 }
+      { r: 0.42, a: sliceEnd, len: 0.13, rad: 0.022 },
+      { r: 0.66, a: sliceEnd, len: 0.17, rad: 0.025 },
+      { r: 1.02, a: sliceEnd, len: 0.14, rad: 0.022 },
+      { r: 1.28, a: sliceEnd, len: 0.19, rad: 0.027 },
+      { r: 0.56, a: sliceStart, len: 0.13, rad: 0.021 },
+      { r: 0.92, a: sliceStart, len: 0.16, rad: 0.024 },
+      { r: 1.32, a: sliceStart, len: 0.15, rad: 0.023 }
     ];
     dripConfigs.forEach((d, idx) => {
       const dripGeo = createOrganicDripGeo(d.len, d.rad, idx * 1.7 + 1);
@@ -4089,24 +5027,35 @@
     const steamParticles = [];
     const randSteam = mulberry32(5052);
 
-    for (let i = 0; i < 28; i++) {
+    // Split rising steam into gentle ambient wisps + concentrated hot wisps erupting from the open cheese-pull cavity!
+    for (let i = 0; i < 34; i++) {
       const mat = new THREE.SpriteMaterial({ map: steamTex, transparent: true, opacity: 0, depthWrite: false });
       const sp = new THREE.Sprite(mat);
-      const ang = randSteam() * Math.PI * 2;
-      const rad = Math.sqrt(randSteam()) * 1.72;
-      const baseX = Math.cos(ang) * rad;
-      const baseZ = Math.sin(ang) * rad;
+      const isCavity = i >= 16;
+      let baseX, baseZ;
+      if (isCavity) {
+        const ang = (randSteam() - 0.5) * SLICE_HALF_ANGLE * 2.15;
+        const rad = 0.25 + randSteam() * 1.48;
+        baseX = Math.cos(ang) * rad;
+        baseZ = Math.sin(ang) * rad;
+      } else {
+        const ang = randSteam() * Math.PI * 2;
+        const rad = Math.sqrt(randSteam()) * 1.72;
+        baseX = Math.cos(ang) * rad;
+        baseZ = Math.sin(ang) * rad;
+      }
       sp.position.set(baseX, 0.35, baseZ);
       steamGroup.add(sp);
       steamParticles.push({
         sprite: sp,
         baseX,
         baseZ,
+        isCavity,
         life: randSteam(),
-        speed: 0.12 + randSteam() * 0.1,
+        speed: isCavity ? (0.16 + randSteam() * 0.14) : (0.11 + randSteam() * 0.09),
         drift: (randSteam() - 0.5) * 0.28,
-        scaleMin: 0.42 + randSteam() * 0.28,
-        scaleMax: 1.3 + randSteam() * 0.72
+        scaleMin: isCavity ? (0.36 + randSteam() * 0.22) : (0.44 + randSteam() * 0.28),
+        scaleMax: isCavity ? (1.15 + randSteam() * 0.58) : (1.35 + randSteam() * 0.68)
       });
     }
 
@@ -4116,6 +5065,9 @@
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let pointerDownPos = { x: 0, y: 0 };
+    let sliceDragStartY = 0;
+    let sliceDragStartPull = 0;
+    let activePointerId = null;
 
     function updatePointer(e) {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -4124,6 +5076,13 @@
     }
 
     renderer.domElement.addEventListener('pointermove', (e) => {
+      if (state.isDraggingSlice && e.pointerId === activePointerId) {
+        const dy = sliceDragStartY - e.clientY;
+        state.targetPull = THREE.MathUtils.clamp(sliceDragStartPull + dy / 230, 0, 1);
+        syncPullUI();
+        wrap.classList.add('hover-slice');
+        return;
+      }
       updatePointer(e);
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(sliceGroup.children, true);
@@ -4133,16 +5092,38 @@
     renderer.domElement.addEventListener('pointerdown', (e) => {
       pointerDownPos = { x: e.clientX, y: e.clientY };
       state.cameraLerp = null;
+      state.targetRotY = null;
+      updatePointer(e);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(sliceGroup.children, true);
+      if (hits.length > 0 && e.button === 0) {
+        state.isDraggingSlice = true;
+        activePointerId = e.pointerId;
+        sliceDragStartY = e.clientY;
+        sliceDragStartPull = state.targetPull;
+        controls.enabled = false;
+        try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
+      }
     });
 
-    renderer.domElement.addEventListener('pointerup', (e) => {
+    function endSliceDrag(e) {
       const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (state.isDraggingSlice && e.pointerId === activePointerId) {
+        state.isDraggingSlice = false;
+        activePointerId = null;
+        controls.enabled = true;
+        try { renderer.domElement.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (moved <= 8) togglePullSlice();
+        return;
+      }
       if (moved > 8) return;
       updatePointer(e);
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(sliceGroup.children, true);
       if (hits.length > 0) togglePullSlice();
-    });
+    }
+    renderer.domElement.addEventListener('pointerup', endSliceDrag);
+    renderer.domElement.addEventListener('pointercancel', endSliceDrag);
 
     const sliderPull = document.getElementById('slider-pull');
     const sliderMelt = document.getElementById('slider-melt');
@@ -4150,18 +5131,52 @@
     const valMelt = document.getElementById('val-melt');
     const pullBtn = document.getElementById('btn-toggle-pull');
     const pullBtnText = document.getElementById('pull-btn-text');
+    const mobilePullBtn = document.getElementById('btn-mobile-pull');
+    const mobilePullText = document.getElementById('mobile-pull-text');
     const metricTemp = document.getElementById('metric-temp');
     const metricKcal = document.getElementById('metric-kcal');
+    const panelKcalTag = document.getElementById('panel-kcal-tag');
+    const heroEyebrow = document.getElementById('hero-eyebrow');
+    const heroTitle = document.getElementById('hero-title');
+    const heroDesc = document.getElementById('hero-desc');
     const btnAutoRotate = document.getElementById('btn-autorotate');
+    const btnPhoto = document.getElementById('btn-photo');
+    const btnZen = document.getElementById('btn-zen');
     const btnLock = document.getElementById('btn-lock');
     const btnMobilePanel = document.getElementById('btn-mobile-panel');
     const studioPanel = document.getElementById('studio-panel');
+    const toastPill = document.getElementById('toast-pill');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastPill.textContent = msg;
+      toastPill.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastPill.classList.remove('show'), 2200);
+    }
 
     function syncPullUI() {
       const pct = Math.round(state.targetPull * 100);
       sliderPull.value = String(pct);
       valPull.textContent = `${pct}%`;
-      pullBtnText.textContent = state.targetPull > 0.35 ? 'Turunkan Potongan' : 'Tarik Potongan Pizza!';
+      const label = state.targetPull > 0.35 ? 'Turunkan Potongan' : 'Tarik Potongan Pizza!';
+      pullBtnText.textContent = label;
+      mobilePullText.textContent = state.targetPull > 0.35 ? 'Turunkan Potongan' : 'Tarik Keju!';
+    }
+
+    function syncMeltMaterials() {
+      const m = state.meltLevel;
+      cheeseMat.clearcoat = 0.44 + m * 0.46;
+      cheeseMat.roughness = 0.44 - m * 0.18;
+      lipMat.clearcoat = cheeseMat.clearcoat;
+      lipMat.roughness = cheeseMat.roughness;
+      extraMozzaMat.clearcoat = 0.40 + m * 0.40;
+      extraMozzaMat.roughness = 0.46 - m * 0.16;
+      strandMat.roughness = 0.34 - m * 0.14;
+      bridgeMatA.roughness = strandMat.roughness;
+      bridgeMatB.roughness = strandMat.roughness;
+      const moodBoost = state.mood === 'oven' ? 0.16 : state.mood === 'daylight' ? -0.06 : 0.0;
+      sssUniforms.uSssCheeseStrength.value = THREE.MathUtils.clamp(0.22 + m * 0.24 + moodBoost, 0.16, 0.68);
     }
 
     function togglePullSlice() {
@@ -4171,12 +5186,186 @@
 
     function updateMetrics() {
       let kcal = 225;
-      if (state.toppings.pepperoni) kcal += 58;
+      if (state.toppings.pepperoni) kcal += state.recipe === 'pepperoni' ? 88 : 58;
       if (state.toppings.extraCheese) kcal += 42;
-      if (state.toppings.mushrooms) kcal += 9;
+      if (state.toppings.mushrooms) kcal += state.recipe === 'truffle' ? 24 : 9;
       if (state.toppings.olives) kcal += 11;
+      if (state.recipe === 'truffle') kcal += 28;
       metricKcal.textContent = `${kcal} kcal`;
+      panelKcalTag.textContent = `${kcal} kcal`;
       metricTemp.textContent = `${Math.round(64 + state.meltLevel * 24)}°C`;
+    }
+
+    const RECIPES = {
+      quattro: {
+        eyebrow: '✦ Edisi Keju Lumer 3D',
+        title: 'Quattro Melt Artisan',
+        desc: 'Adonan Neapolitan panggang kayu dengan lelehan mozzarella kental berserat, saus San Marzano, dan pepperoni panggang renyah.',
+        sauceColor: 0xffffff,
+        cheeseColor: 0xffffff,
+        toppings: { pepperoni: true, basil: true, mushrooms: true, olives: true, extraCheese: true },
+        extraPep: false, extraBasil: false, extraMush: false, chiliFlakes: true
+      },
+      margherita: {
+        eyebrow: '✦ Klasik Napoli DOP',
+        title: 'Margherita Verace',
+        desc: 'Kesederhanaan tomat San Marzano segar, kolam mozzarella bufala melimpah, dan daun basil manis yang diterpa cahaya oven.',
+        sauceColor: 0xff7c66,
+        cheeseColor: 0xfff8e6,
+        toppings: { pepperoni: false, basil: true, mushrooms: false, olives: false, extraCheese: true },
+        extraPep: false, extraBasil: true, extraMush: false, chiliFlakes: false
+      },
+      pepperoni: {
+        eyebrow: '✦ Pedas & Renyah',
+        title: 'Diavola Pepperoni Cup',
+        desc: 'Lapisan ekstra cup-and-char pepperoni berkilau minyak paprika hangat, saus tomat panggang pekat, dan serpihan cabai.',
+        sauceColor: 0xd94332,
+        cheeseColor: 0xffe4b8,
+        toppings: { pepperoni: true, basil: false, mushrooms: false, olives: false, extraCheese: true },
+        extraPep: true, extraBasil: false, extraMush: false, chiliFlakes: true
+      },
+      truffle: {
+        eyebrow: '✦ Spesial Putih Panggang',
+        title: 'Truffle Funghi Bianco',
+        desc: 'Dasar saus krim truffle hangat keemasan, jamur cremini panggang berlimpah, mozzarella lumer lembut, dan daun basil.',
+        sauceColor: 0xe6d4b3,
+        cheeseColor: 0xfef4dc,
+        toppings: { pepperoni: false, basil: true, mushrooms: true, olives: false, extraCheese: true },
+        extraPep: false, extraBasil: false, extraMush: true, chiliFlakes: false
+      }
+    };
+
+    const recipeButtons = document.querySelectorAll('[data-recipe]');
+    function applyRecipe(key) {
+      const r = RECIPES[key];
+      if (!r) return;
+      state.recipe = key;
+      heroEyebrow.textContent = r.eyebrow;
+      heroTitle.textContent = r.title;
+      heroDesc.textContent = r.desc;
+      sauceMat.map = key === 'truffle' ? truffleSauceMap : sauceTex.map;
+      sauceMat.needsUpdate = true;
+      sauceMat.color.setHex(r.sauceColor);
+      cheeseMat.color.setHex(r.cheeseColor);
+      lipMat.color.setHex(r.cheeseColor);
+      Object.entries(r.toppings).forEach(([tk, val]) => {
+        state.toppings[tk] = val;
+        if (toppingBuckets[tk]) toppingBuckets[tk].forEach((o) => { o.visible = val; });
+      });
+      toppingBuckets.extraPep.forEach((o) => { o.visible = r.extraPep && state.toppings.pepperoni; });
+      toppingBuckets.extraBasil.forEach((o) => { o.visible = r.extraBasil && state.toppings.basil; });
+      toppingBuckets.extraMush.forEach((o) => { o.visible = r.extraMush && state.toppings.mushrooms; });
+      toppingBuckets.chiliFlakes.forEach((o) => { o.visible = r.chiliFlakes; });
+      document.querySelectorAll('[data-toggle]').forEach((b) => {
+        const k = b.dataset.toggle;
+        if (k in state.toppings) b.classList.toggle('active', state.toppings[k]);
+      });
+      recipeButtons.forEach((b) => b.classList.toggle('active', b.dataset.recipe === key));
+      updateMetrics();
+    }
+
+    recipeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyRecipe(btn.dataset.recipe));
+    });
+
+    const MOODS = {
+      studio: {
+        exposure: 0.94, envIntensity: 0.36,
+        hemiSky: 0xffe9c8, hemiGround: 0x241008, hemiInt: 0.56,
+        keyCol: 0xffd8a4, keyInt: 1.85,
+        rimCol: 0xffad38, rimInt: 32,
+        fillCol: 0xffcfa0, fillInt: 0.54,
+        glowCol: 0xffc966, glowInt: 1.85,
+        emberOpacity: 0.24, basilSss: 0.42,
+        bgCenter: '#29150b', bgMid: '#130905', bgEdge: '#070302'
+      },
+      oven: {
+        exposure: 0.88, envIntensity: 0.22,
+        hemiSky: 0xffc68a, hemiGround: 0x160702, hemiInt: 0.36,
+        keyCol: 0xffbe7a, keyInt: 1.45,
+        rimCol: 0xff8a1e, rimInt: 62,
+        fillCol: 0xc27a48, fillInt: 0.32,
+        glowCol: 0xff9b38, glowInt: 2.15,
+        emberOpacity: 0.62, basilSss: 0.58,
+        bgCenter: '#210d05', bgMid: '#0b0402', bgEdge: '#030101'
+      },
+      daylight: {
+        exposure: 1.04, envIntensity: 0.54,
+        hemiSky: 0xe6f0ff, hemiGround: 0x4b3b2c, hemiInt: 0.82,
+        keyCol: 0xfff8ee, keyInt: 2.05,
+        rimCol: 0xffe8c2, rimInt: 24,
+        fillCol: 0xcce0f5, fillInt: 0.68,
+        glowCol: 0xffe09c, glowInt: 0.95,
+        emberOpacity: 0.0, basilSss: 0.30,
+        bgCenter: '#4a3f36', bgMid: '#2b231d', bgEdge: '#16110e'
+      }
+    };
+
+    const moodButtons = document.querySelectorAll('[data-mood]');
+    function applyMood(moodKey) {
+      const m = MOODS[moodKey];
+      if (!m) return;
+      state.mood = moodKey;
+      document.body.setAttribute('data-mood', moodKey);
+      renderer.toneMappingExposure = m.exposure;
+      scene.environmentIntensity = m.envIntensity;
+      hemiLight.color.setHex(m.hemiSky);
+      hemiLight.groundColor.setHex(m.hemiGround);
+      hemiLight.intensity = m.hemiInt;
+      keyLight.color.setHex(m.keyCol);
+      keyLight.intensity = m.keyInt;
+      rimLight.color.setHex(m.rimCol);
+      rimLight.intensity = m.rimInt;
+      fillLight.color.setHex(m.fillCol);
+      fillLight.intensity = m.fillInt;
+      meltGlow.color.setHex(m.glowCol);
+      meltGlow.intensity = m.glowInt;
+      emberMat.opacity = m.emberOpacity;
+      emberPoints.visible = m.emberOpacity > 0.01;
+      sssUniforms.uSssBasilStrength.value = m.basilSss;
+      syncMeltMaterials();
+      moodButtons.forEach((b) => b.classList.toggle('active', b.dataset.mood === moodKey));
+    }
+
+    moodButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyMood(btn.dataset.mood));
+    });
+
+    function captureCleanPhoto() {
+      renderer.render(scene, camera);
+      const glCanvas = renderer.domElement;
+      const out = document.createElement('canvas');
+      out.width = glCanvas.width;
+      out.height = glCanvas.height;
+      const ctx = out.getContext('2d');
+      const m = MOODS[state.mood] || MOODS.studio;
+      const grad = ctx.createRadialGradient(out.width * 0.5, out.height * 0.42, out.width * 0.04, out.width * 0.5, out.height * 0.48, out.width * 0.72);
+      grad.addColorStop(0, m.bgCenter);
+      grad.addColorStop(0.56, m.bgMid);
+      grad.addColorStop(1, m.bgEdge);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(glCanvas, 0, 0);
+      // Subtle artisan signature watermark
+      const pad = Math.round(out.width * 0.025);
+      ctx.font = `600 ${Math.max(14, Math.round(out.width * 0.013))}px Georgia, serif`;
+      ctx.fillStyle = 'rgba(255, 232, 186, 0.72)';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`FORNO VERO • ${RECIPES[state.recipe].title}`, out.width - pad, out.height - pad);
+      const link = document.createElement('a');
+      link.download = `forno-vero-${state.recipe}.png`;
+      link.href = out.toDataURL('image/png');
+      link.click();
+      showToast('Foto PNG bersih berhasil disimpan');
+    }
+
+    function toggleZenMode(forceVal) {
+      const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('zen-mode');
+      document.body.classList.toggle('zen-mode', next);
+      document.getElementById('btn-zen-icon').textContent = next ? '⤢' : '⛶';
+      document.getElementById('btn-zen-label').textContent = next ? 'Tampil UI' : 'Bersih';
+      btnZen.classList.toggle('active', next);
     }
 
     sliderPull.addEventListener('input', (e) => {
@@ -4187,17 +5376,28 @@
     sliderMelt.addEventListener('input', (e) => {
       state.meltLevel = Number(e.target.value) / 100;
       valMelt.textContent = `${e.target.value}%`;
-      cheeseMat.clearcoat = 0.44 + state.meltLevel * 0.46;
-      cheeseMat.roughness = 0.44 - state.meltLevel * 0.18;
-      strandMat.roughness = 0.34 - state.meltLevel * 0.14;
+      syncMeltMaterials();
       updateMetrics();
     });
 
     pullBtn.addEventListener('click', togglePullSlice);
+    mobilePullBtn.addEventListener('click', togglePullSlice);
 
     btnAutoRotate.addEventListener('click', () => {
       state.autoRotate = !state.autoRotate;
       btnAutoRotate.classList.toggle('active', state.autoRotate);
+      const mRot = document.getElementById('m-btn-rotate');
+      if (mRot) mRot.classList.toggle('active', state.autoRotate);
+    });
+
+    btnPhoto.addEventListener('click', captureCleanPhoto);
+    btnZen.addEventListener('click', () => toggleZenMode());
+    document.getElementById('m-btn-rotate').addEventListener('click', () => btnAutoRotate.click());
+    document.getElementById('m-btn-photo').addEventListener('click', captureCleanPhoto);
+    document.getElementById('m-btn-zen').addEventListener('click', () => {
+      studioPanel.classList.remove('open');
+      btnMobilePanel.classList.remove('active');
+      toggleZenMode();
     });
 
     btnMobilePanel.addEventListener('click', () => {
@@ -4212,20 +5412,25 @@
       document.getElementById('btn-lock-label').textContent = 'Kunci';
     }
 
+    function resetSceneView() {
+      state.targetRotY = 0.46;
+      state.targetPull = 0.72;
+      state.meltLevel = 0.92;
+      sliderMelt.value = '92';
+      valMelt.textContent = '92%';
+      syncMeltMaterials();
+      syncPullUI();
+      updateMetrics();
+      const heroPreset = cameraPresets.hero;
+      state.cameraLerp = { pos: heroPreset.pos.clone(), target: heroPreset.target.clone(), progress: 0 };
+      camButtons.forEach((b) => b.classList.toggle('active', b.dataset.cam === 'hero'));
+    }
+
     btnLock.addEventListener('click', () => {
       if (isLockedFrame) {
         window.parent.postMessage({ type: 'LOCK_PIZZA' }, '*');
       } else {
-        pizzaWorld.rotation.y = 0.46;
-        state.targetPull = 0.72;
-        state.meltLevel = 0.92;
-        sliderMelt.value = '92';
-        valMelt.textContent = '92%';
-        syncPullUI();
-        updateMetrics();
-        const heroPreset = cameraPresets.hero;
-        state.cameraLerp = { pos: heroPreset.pos.clone(), target: heroPreset.target.clone(), progress: 0 };
-        camButtons.forEach((b) => b.classList.toggle('active', b.dataset.cam === 'hero'));
+        resetSceneView();
       }
     });
 
@@ -4238,39 +5443,59 @@
           steamGroup.visible = state.toppings.steam;
         } else if (toppingBuckets[key]) {
           toppingBuckets[key].forEach((obj) => { obj.visible = state.toppings[key]; });
+          // Sync recipe-specific bonus topping layers too
+          const r = RECIPES[state.recipe];
+          if (key === 'pepperoni') toppingBuckets.extraPep.forEach((o) => { o.visible = r.extraPep && state.toppings.pepperoni; });
+          if (key === 'basil') toppingBuckets.extraBasil.forEach((o) => { o.visible = r.extraBasil && state.toppings.basil; });
+          if (key === 'mushrooms') toppingBuckets.extraMush.forEach((o) => { o.visible = r.extraMush && state.toppings.mushrooms; });
         }
         updateMetrics();
       });
     });
 
     const cameraPresets = {
-      hero: { pos: new THREE.Vector3(2.85, 4.15, 6.95), target: new THREE.Vector3(0.35, 0.38, 0.0), alignRotY: 0.46 },
+      hero: { pos: new THREE.Vector3(3.15, 4.55, 7.95), target: new THREE.Vector3(0.28, 0.24, 0.22), alignRotY: 0.46 },
       closeup: { pos: new THREE.Vector3(1.25, 1.58, 3.62), target: new THREE.Vector3(0.88, 0.56, 0.12), alignRotY: 0.48 },
       top: { pos: new THREE.Vector3(0.28, 7.6, 1.05), target: new THREE.Vector3(0.1, 0.15, 0) },
       side: { pos: new THREE.Vector3(0.95, 1.38, 5.45), target: new THREE.Vector3(0.62, 0.52, 0.05), alignRotY: 0.52 }
     };
 
+    function selectCameraPreset(camKey) {
+      const preset = cameraPresets[camKey];
+      if (!preset) return;
+      camButtons.forEach((b) => b.classList.toggle('active', b.dataset.cam === camKey));
+      state.cameraLerp = { pos: preset.pos.clone(), target: preset.target.clone(), progress: 0 };
+      if (typeof preset.alignRotY === 'number') {
+        state.targetRotY = preset.alignRotY;
+      }
+      if (camKey === 'closeup' && state.targetPull < 0.55) {
+        state.targetPull = 0.84;
+        syncPullUI();
+      }
+    }
+
     const camButtons = document.querySelectorAll('[data-cam]');
     camButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const preset = cameraPresets[btn.dataset.cam];
-        if (!preset) return;
-        camButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        state.cameraLerp = { pos: preset.pos.clone(), target: preset.target.clone(), progress: 0 };
-        if (typeof preset.alignRotY === 'number') {
-          pizzaWorld.rotation.y = preset.alignRotY;
-        }
-        if (btn.dataset.cam === 'closeup' && state.targetPull < 0.55) {
-          state.targetPull = 0.84;
-          syncPullUI();
-        }
-      });
+      btn.addEventListener('click', () => selectCameraPreset(btn.dataset.cam));
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.code === 'Space') { e.preventDefault(); togglePullSlice(); }
+      else if (e.key === 'r' || e.key === 'R') resetSceneView();
+      else if (e.key === 'Escape' && document.body.classList.contains('zen-mode')) toggleZenMode(false);
+      else if (e.key === '1') selectCameraPreset('hero');
+      else if (e.key === '2') selectCameraPreset('closeup');
+      else if (e.key === '3') selectCameraPreset('top');
+      else if (e.key === '4') selectCameraPreset('side');
     });
 
     // ---------------------------------------------------------
     // 10. ANIMATION LOOP
     // ---------------------------------------------------------
     const clock = new THREE.Clock();
+    const _rimWorldDir = new THREE.Vector3();
+    const _keyWorldDir = new THREE.Vector3();
     let readySent = false;
 
     function animate() {
@@ -4278,29 +5503,58 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
-      state.currentPull += (state.targetPull - state.currentPull) * Math.min(1, dt * 5.0);
-
-      if (state.autoRotate) {
-        pizzaWorld.rotation.y += dt * 0.17;
+      // Elastic spring-damper cheese pull physics with responsive direct drag tracking
+      if (state.isDraggingSlice) {
+        const prevP = state.currentPull;
+        state.currentPull += (state.targetPull - state.currentPull) * Math.min(1, dt * 16);
+        state.pullVel = ((state.currentPull - prevP) / Math.max(dt, 0.008)) * 0.25;
+      } else {
+        const stiffness = 60.0;
+        const damping = 10.6;
+        const accel = (state.targetPull - state.currentPull) * stiffness - state.pullVel * damping;
+        state.pullVel += accel * dt;
+        state.currentPull = THREE.MathUtils.clamp(state.currentPull + state.pullVel * dt, 0, 1.06);
+        if (state.currentPull < 0.002 && state.targetPull === 0 && Math.abs(state.pullVel) < 0.04) {
+          state.currentPull = 0;
+          state.pullVel = 0;
+        }
       }
 
-      pizzaWorld.position.y = Math.sin(t * 1.15) * 0.042;
+      // Smooth rotation preset lerp, otherwise gentle auto-rotation turntable
+      if (state.targetRotY !== null) {
+        const diff = ((state.targetRotY - pizzaWorld.rotation.y + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+        pizzaWorld.rotation.y += diff * Math.min(1, dt * 5.2);
+        if (Math.abs(diff) < 0.008) {
+          pizzaWorld.rotation.y = state.targetRotY;
+          state.targetRotY = null;
+        }
+      } else if (state.autoRotate && !state.isDraggingSlice) {
+        pizzaWorld.rotation.y += dt * 0.14;
+      }
+
+      pizzaWorld.position.y = Math.sin(t * 1.15) * 0.032;
 
       const p = state.currentPull;
-      const easeP = 1 - Math.pow(1 - p, 2.2);
+      const easeP = 1 - Math.pow(1 - Math.min(1, p), 2.2) + Math.max(0, p - 1) * 0.32;
       sliceGroup.position.set(
         easeP * 0.56,
-        easeP * 0.90 + Math.sin(t * 1.9) * 0.022 * easeP,
-        Math.sin(t * 1.35) * 0.010 * easeP
+        easeP * 0.90 + Math.sin(t * 1.9) * 0.022 * Math.min(1, easeP),
+        Math.sin(t * 1.35) * 0.010 * Math.min(1, easeP)
       );
-      sliceGroup.rotation.set(Math.sin(t * 1.55) * 0.014 * easeP, 0, easeP * 0.165);
+      sliceGroup.rotation.set(Math.sin(t * 1.55) * 0.014 * Math.min(1, easeP), 0, easeP * 0.165);
       sliceGroup.updateMatrix();
 
+      // Update view-space light directions for warm mozzarella & basil SSS shader
+      _rimWorldDir.copy(rimLight.position).normalize();
+      _keyWorldDir.copy(keyLight.position).normalize();
+      sssUniforms.uRimViewDir.value.copy(_rimWorldDir).transformDirection(camera.matrixWorldInverse);
+      sssUniforms.uKeyViewDir.value.copy(_keyWorldDir).transformDirection(camera.matrixWorldInverse);
+
       for (let i = 0; i < webBridges.length; i++) {
-        webBridges[i].update(p, state.meltLevel, t, sliceGroup.matrix);
+        webBridges[i].update(p, state.meltLevel, t, sliceGroup.matrix, state.pullVel);
       }
       for (let i = 0; i < ribbons.length; i++) {
-        ribbons[i].update(p, state.meltLevel, t, sliceGroup.matrix);
+        ribbons[i].update(p, state.meltLevel, t, sliceGroup.matrix, state.pullVel);
       }
 
       // Smoothly hide/show melted cut-edge collars when slice sits completely flush (zero z-fight at pull=0!)
@@ -4337,19 +5591,35 @@
 
       if (state.toppings.steam) {
         const steamIntensity = 0.3 + state.meltLevel * 0.7;
+        const cavityBoost = 0.25 + THREE.MathUtils.smoothstep(p, 0.05, 0.55) * 1.15;
         for (let i = 0; i < steamParticles.length; i++) {
           const sp = steamParticles[i];
           sp.life = (sp.life + dt * sp.speed) % 1;
           const l = sp.life;
           sp.sprite.position.set(
             sp.baseX + Math.sin(t * 0.85 + i) * 0.14 + sp.drift * l,
-            0.34 + l * 2.15,
+            0.34 + l * (sp.isCavity ? 2.45 : 2.15),
             sp.baseZ + Math.cos(t * 0.75 + i) * 0.14
           );
           const sc = THREE.MathUtils.lerp(sp.scaleMin, sp.scaleMax, l);
           sp.sprite.scale.set(sc, sc, 1);
-          sp.sprite.material.opacity = Math.sin(l * Math.PI) * 0.22 * steamIntensity;
+          const op = sp.isCavity ? 0.24 * steamIntensity * cavityBoost : 0.17 * steamIntensity;
+          sp.sprite.material.opacity = Math.sin(l * Math.PI) * op;
         }
+      }
+
+      if (emberPoints.visible) {
+        const ep = emberGeo.attributes.position.array;
+        for (let i = 0; i < emberCount; i++) {
+          const idx = i * 3;
+          ep[idx + 1] += dt * emberSeeds[i * 3 + 1];
+          ep[idx] += Math.sin(t * 0.8 + emberSeeds[i * 3 + 2]) * dt * 0.18;
+          ep[idx + 2] += Math.cos(t * 0.7 + emberSeeds[i * 3 + 2]) * dt * 0.18;
+          if (ep[idx + 1] > 5.4) {
+            ep[idx + 1] = -0.2;
+          }
+        }
+        emberGeo.attributes.position.needsUpdate = true;
       }
 
       if (state.cameraLerp) {
@@ -4373,12 +5643,12 @@
     }
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+      updateCameraFov();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
     syncPullUI();
+    syncMeltMaterials();
     updateMetrics();
     animate();
   </script>
