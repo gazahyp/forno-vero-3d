@@ -245,15 +245,34 @@
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, #ffd15c, #eb6424);
-      box-shadow: 0 6px 18px rgba(242, 116, 31, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      font-size: 17px;
+      background: radial-gradient(circle at 30% 25%, #ffe184 0%, #f59227 56%, #c84b18 100%);
+      box-shadow: 0 7px 18px rgba(242, 116, 31, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.72), inset 0 -3px 6px rgba(96, 28, 6, 0.35);
+      flex-shrink: 0;
     }
+    .brand-mark .ico-3d { width: 25px; height: 25px; filter: drop-shadow(0 2px 3px rgba(72, 18, 4, 0.55)); }
+
+    .ico-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      vertical-align: middle;
+      line-height: 1;
+      filter: drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.42));
+      pointer-events: none;
+    }
+    .ico-3d svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .icon-btn .ico-3d { width: 16px; height: 16px; }
+    .eyebrow .ico-3d { width: 14px; height: 14px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
+    .cta-pull .ico-3d, .mobile-pull-btn .ico-3d { width: 20px; height: 20px; filter: drop-shadow(0 2px 2.5px rgba(64, 22, 2, 0.38)); }
+    .mood-btn .ico-3d { width: 15px; height: 15px; }
 
     .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
     .brand-name {
@@ -406,7 +425,10 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       white-space: nowrap;
     }
     .mood-btn:hover, .mood-btn.active {
@@ -753,7 +775,8 @@
 
     @media (max-width: 640px) {
       .brand-sub { display: none; }
-      .brand-mark { width: 28px; height: 28px; font-size: 14px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .brand-mark .ico-3d { width: 20px; height: 20px; }
       .brand-name { font-size: 14px; }
       .brand-pill { padding: 6px 12px 6px 7px; gap: 8px; }
       #btn-autorotate, #btn-photo, #btn-zen { display: none; }
@@ -776,7 +799,7 @@
   <div class="ui-layer">
     <header class="top-bar">
       <div class="brand-pill glass">
-        <div class="brand-mark">🍕</div>
+        <div class="brand-mark"><span class="ico-3d" data-ico="pizza"></span></div>
         <div class="brand-text">
           <span class="brand-name">FORNO VERO</span>
           <span class="brand-sub">3D Artisan Mozzarella</span>
@@ -789,26 +812,26 @@
           <span>450°C • Wood-Fired</span>
         </div>
         <button class="icon-btn active" id="btn-autorotate" title="Putar otomatis">
-          <span>↻</span><span class="hide-sm">Putar</span>
+          <span class="ico-3d" data-ico="rotate"></span><span class="hide-sm">Putar</span>
         </button>
         <button class="icon-btn" id="btn-photo" title="Simpan foto PNG bersih">
-          <span>📷</span><span class="hide-sm">Foto</span>
+          <span class="ico-3d" data-ico="camera"></span><span class="hide-sm">Foto</span>
         </button>
         <button class="icon-btn" id="btn-zen" title="Mode bersih / sembunyikan UI (Esc)">
-          <span id="btn-zen-icon">⛶</span><span class="hide-sm" id="btn-zen-label">Bersih</span>
+          <span class="ico-3d" id="btn-zen-icon" data-ico="expand"></span><span class="hide-sm" id="btn-zen-label">Bersih</span>
         </button>
         <button class="icon-btn mobile-controls-btn" id="btn-mobile-panel">
-          <span>✦</span><span>Kontrol</span>
+          <span class="ico-3d" data-ico="spark"></span><span>Kontrol</span>
         </button>
         <button class="icon-btn" id="btn-lock" title="Reset sudut kamera (R)">
-          <span id="btn-lock-icon">↺</span><span class="hide-sm" id="btn-lock-label">Reset</span>
+          <span class="ico-3d" id="btn-lock-icon" data-ico="reset"></span><span class="hide-sm" id="btn-lock-label">Reset</span>
         </button>
       </div>
     </header>
 
     <main class="middle-row">
       <section class="hero-card glass">
-        <div class="eyebrow" id="hero-eyebrow">✦ Edisi Keju Lumer 3D</div>
+        <div class="eyebrow" id="hero-eyebrow"><span class="ico-3d" data-ico="spark"></span><span>Edisi Keju Lumer 3D</span></div>
         <h1 class="hero-title" id="hero-title">Quattro Melt Artisan</h1>
         <p class="hero-desc" id="hero-desc">
           Adonan Neapolitan panggang kayu dengan lelehan mozzarella kental berserat, saus San Marzano, dan pepperoni panggang renyah.
@@ -816,10 +839,10 @@
         <div class="control-group" style="gap:6px;">
           <div class="section-label">Varian Menu</div>
           <div class="recipe-grid">
-            <button class="recipe-btn active" data-recipe="quattro"><span>🍕</span>Quattro Melt</button>
-            <button class="recipe-btn" data-recipe="margherita"><span>🌿</span>Margherita</button>
-            <button class="recipe-btn" data-recipe="pepperoni"><span>🔥</span>Diavola</button>
-            <button class="recipe-btn" data-recipe="truffle"><span>🍄</span>Truffle</button>
+            <button class="recipe-btn active" data-recipe="quattro"><span class="ico-3d" data-ico="pizza"></span><span>Quattro Melt</span></button>
+            <button class="recipe-btn" data-recipe="margherita"><span class="ico-3d" data-ico="basil"></span><span>Margherita</span></button>
+            <button class="recipe-btn" data-recipe="pepperoni"><span class="ico-3d" data-ico="flame"></span><span>Diavola</span></button>
+            <button class="recipe-btn" data-recipe="truffle"><span class="ico-3d" data-ico="mushroom"></span><span>Truffle</span></button>
           </div>
         </div>
         <div class="metrics-grid">
@@ -833,7 +856,7 @@
           </div>
         </div>
         <button class="cta-pull" id="btn-toggle-pull">
-          <span>🧀</span>
+          <span class="ico-3d" data-ico="cheese"></span>
           <span id="pull-btn-text">Turunkan Potongan</span>
         </button>
       </section>
@@ -847,10 +870,10 @@
         <div class="studio-panel-recipe-row">
           <div class="section-label">Varian Menu</div>
           <div class="recipe-grid">
-            <button class="recipe-btn active" data-recipe="quattro"><span>🍕</span>Quattro Melt</button>
-            <button class="recipe-btn" data-recipe="margherita"><span>🌿</span>Margherita</button>
-            <button class="recipe-btn" data-recipe="pepperoni"><span>🔥</span>Diavola</button>
-            <button class="recipe-btn" data-recipe="truffle"><span>🍄</span>Truffle</button>
+            <button class="recipe-btn active" data-recipe="quattro"><span class="ico-3d" data-ico="pizza"></span><span>Quattro Melt</span></button>
+            <button class="recipe-btn" data-recipe="margherita"><span class="ico-3d" data-ico="basil"></span><span>Margherita</span></button>
+            <button class="recipe-btn" data-recipe="pepperoni"><span class="ico-3d" data-ico="flame"></span><span>Diavola</span></button>
+            <button class="recipe-btn" data-recipe="truffle"><span class="ico-3d" data-ico="mushroom"></span><span>Truffle</span></button>
           </div>
           <div class="divider" style="margin-top:4px;"></div>
         </div>
@@ -887,12 +910,12 @@
         <div class="control-group">
           <div class="section-label">Topping &amp; Efek</div>
           <div class="chip-grid">
-            <button class="toggle-chip active" data-toggle="pepperoni"><span>🥓</span>Pepperoni</button>
-            <button class="toggle-chip active" data-toggle="basil"><span>🌿</span>Daun Basil</button>
-            <button class="toggle-chip active" data-toggle="mushrooms"><span>🍄</span>Jamur</button>
-            <button class="toggle-chip active" data-toggle="olives"><span>🫒</span>Zaitun</button>
-            <button class="toggle-chip active" data-toggle="extraCheese"><span>🧀</span>Extra Keju</button>
-            <button class="toggle-chip active" data-toggle="steam"><span>💨</span>Uap Panas</button>
+            <button class="toggle-chip active" data-toggle="pepperoni"><span class="ico-3d" data-ico="pepperoni"></span><span>Pepperoni</span></button>
+            <button class="toggle-chip active" data-toggle="basil"><span class="ico-3d" data-ico="basil"></span><span>Daun Basil</span></button>
+            <button class="toggle-chip active" data-toggle="mushrooms"><span class="ico-3d" data-ico="mushroom"></span><span>Jamur</span></button>
+            <button class="toggle-chip active" data-toggle="olives"><span class="ico-3d" data-ico="olive"></span><span>Zaitun</span></button>
+            <button class="toggle-chip active" data-toggle="extraCheese"><span class="ico-3d" data-ico="cheese"></span><span>Extra Keju</span></button>
+            <button class="toggle-chip active" data-toggle="steam"><span class="ico-3d" data-ico="steam"></span><span>Uap Panas</span></button>
           </div>
         </div>
 
@@ -909,16 +932,16 @@
         </div>
 
         <div class="mobile-util-grid">
-          <button class="mood-btn active" id="m-btn-rotate">↻ Putar</button>
-          <button class="mood-btn" id="m-btn-photo">📷 Foto</button>
-          <button class="mood-btn" id="m-btn-zen">⛶ Bersih</button>
+          <button class="mood-btn active" id="m-btn-rotate"><span class="ico-3d" data-ico="rotate"></span><span>Putar</span></button>
+          <button class="mood-btn" id="m-btn-photo"><span class="ico-3d" data-ico="camera"></span><span>Foto</span></button>
+          <button class="mood-btn" id="m-btn-zen"><span class="ico-3d" data-ico="expand"></span><span>Bersih</span></button>
         </div>
       </aside>
     </main>
 
     <footer class="bottom-bar">
       <button class="mobile-pull-btn" id="btn-mobile-pull">
-        <span>🧀</span>
+        <span class="ico-3d" data-ico="cheese"></span>
         <span id="mobile-pull-text">Turunkan Potongan</span>
       </button>
       <div class="hint-dock glass-dark">
@@ -930,6 +953,187 @@
       </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      let uid = 0;
+      const ICON_BUILDERS = {
+        pizza: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5c074"/><stop offset="52%" stop-color="#c9742e"/><stop offset="100%" stop-color="#6b3010"/></linearGradient>
+            <linearGradient id="${p}side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d89238"/><stop offset="100%" stop-color="#7c3612"/></linearGradient>
+            <radialGradient id="${p}ch" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#fff3b5"/><stop offset="50%" stop-color="#ffc23e"/><stop offset="100%" stop-color="#d47218"/></radialGradient>
+            <radialGradient id="${p}pp" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ef6646"/><stop offset="55%" stop-color="#b72617"/><stop offset="100%" stop-color="#5e0d08"/></radialGradient>
+            <linearGradient id="${p}lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9ee85a"/><stop offset="100%" stop-color="#226819"/></linearGradient>
+          </defs>
+          <path d="M5.2 21.8 L16.2 29.2 L27.6 15.8 L27.6 12.6 L16.2 25.8 L5.2 18.8 Z" fill="url(#${p}side)"/>
+          <path d="M3.6 12.2 C6.2 6.8 11.4 3.8 16.4 3.8 C21.8 3.8 26.8 6.8 28.4 12.4 L16.2 26.4 Z" fill="url(#${p}cr)"/>
+          <path d="M6.4 12.8 C8.8 8.6 12.6 6.8 16.4 6.8 C20.4 6.8 24.2 8.7 26.0 13.0 L16.2 24.6 Z" fill="#b82716"/>
+          <path d="M7.8 13.4 C9.9 9.7 13.2 8.2 16.4 8.2 C19.8 8.2 23.0 9.8 24.6 13.4 L16.2 23.6 Z" fill="url(#${p}ch)"/>
+          <ellipse cx="14.2" cy="13.0" rx="2.6" ry="2.2" fill="url(#${p}pp)"/>
+          <ellipse cx="13.6" cy="12.2" rx="0.9" ry="0.55" fill="rgba(255,216,184,0.65)" transform="rotate(-18 13.6 12.2)"/>
+          <ellipse cx="19.6" cy="14.2" rx="2.2" ry="1.9" fill="url(#${p}pp)"/>
+          <ellipse cx="19.1" cy="13.5" rx="0.7" ry="0.45" fill="rgba(255,216,184,0.6)" transform="rotate(-18 19.1 13.5)"/>
+          <ellipse cx="15.8" cy="18.6" rx="2.1" ry="1.75" fill="url(#${p}pp)"/>
+          <path d="M16.2 10.6 C17.8 9.0 20.0 9.0 20.6 10.8 C19.0 12.2 16.9 12.1 16.2 10.6 Z" fill="url(#${p}lf)"/>
+          <path d="M5.4 10.8 C9.2 5.4 16.2 4.0 22.8 6.4" fill="none" stroke="rgba(255,244,210,0.62)" stroke-width="1.35" stroke-linecap="round"/>
+          <circle cx="9.6" cy="9.2" r="1.1" fill="#4f2209" opacity="0.65"/>
+          <circle cx="23.2" cy="9.8" r="1.0" fill="#4f2209" opacity="0.58"/>
+          <path d="M14.8 25.0 C14.5 27.6 15.8 29.8 16.2 29.8 C16.6 29.8 17.8 27.6 17.4 25.0 Z" fill="#ffd15e"/>
+        </svg>`,
+        cheese: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6c4"/><stop offset="58%" stop-color="#ffd24e"/><stop offset="100%" stop-color="#f29d1f"/></linearGradient>
+            <linearGradient id="${p}fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffbe2f"/><stop offset="100%" stop-color="#c4630d"/></linearGradient>
+            <radialGradient id="${p}hl" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#b5590a"/><stop offset="100%" stop-color="#7c3404"/></radialGradient>
+          </defs>
+          <path d="M4.2 14.4 L21.8 6.0 C25.6 8.2 28.0 11.4 28.0 15.0 L4.2 14.4 Z" fill="url(#${p}top)"/>
+          <path d="M4.2 14.4 L28.0 15.0 L28.0 23.6 C28.0 24.8 27.1 25.6 25.8 25.6 L19.4 25.6 C18.8 28.0 17.4 29.4 16.8 29.4 C16.2 29.4 15.1 27.8 14.8 25.6 L6.2 25.6 C5.0 25.6 4.2 24.8 4.2 23.6 Z" fill="url(#${p}fr)"/>
+          <path d="M5.6 15.0 L26.6 15.5" stroke="rgba(255,250,224,0.72)" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="10.8" cy="20.4" rx="2.7" ry="2.4" fill="url(#${p}hl)"/>
+          <path d="M8.6 19.6 A2.7 2.4 0 0 1 13.0 19.6" fill="none" stroke="rgba(255,222,126,0.45)" stroke-width="0.9"/>
+          <ellipse cx="22.0" cy="18.6" rx="2.0" ry="1.8" fill="url(#${p}hl)"/>
+          <ellipse cx="18.6" cy="22.6" rx="1.4" ry="1.2" fill="url(#${p}hl)"/>
+          <ellipse cx="18.2" cy="11.4" rx="2.2" ry="1.15" fill="rgba(220,130,18,0.52)" transform="rotate(-14 18.2 11.4)"/>
+          <path d="M16.2 25.4 C16.2 27.0 16.4 28.2 16.8 28.2 C17.1 28.2 17.3 27.0 17.3 25.4" fill="#ffe694" opacity="0.8"/>
+        </svg>`,
+        pepperoni: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a82a1a"/><stop offset="65%" stop-color="#6e130b"/><stop offset="100%" stop-color="#3a0804"/></linearGradient>
+            <radialGradient id="${p}in" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#ee5e3d"/><stop offset="56%" stop-color="#bd2919"/><stop offset="100%" stop-color="#6b1109"/></radialGradient>
+          </defs>
+          <path d="M3.4 16.4 C3.4 23.0 9.0 26.8 16.0 26.8 C23.0 26.8 28.6 23.0 28.6 16.4 L28.6 13.0 C28.6 19.2 23.0 23.2 16.0 23.2 C9.0 23.2 3.4 19.2 3.4 13.0 Z" fill="url(#${p}rim)"/>
+          <ellipse cx="16.0" cy="13.4" rx="12.6" ry="9.4" fill="#5e110a"/>
+          <ellipse cx="16.0" cy="13.0" rx="10.8" ry="7.6" fill="url(#${p}in)"/>
+          <ellipse cx="16.0" cy="13.6" rx="7.6" ry="4.8" fill="rgba(255,112,26,0.28)"/>
+          <circle cx="11.2" cy="11.4" r="1.4" fill="#ffd9c2" opacity="0.72"/>
+          <circle cx="18.8" cy="10.6" r="1.2" fill="#ffd9c2" opacity="0.65"/>
+          <circle cx="14.8" cy="15.4" r="1.5" fill="#ffd9c2" opacity="0.68"/>
+          <circle cx="21.4" cy="14.6" r="1.0" fill="#ffd9c2" opacity="0.58"/>
+          <circle cx="10.6" cy="15.8" r="0.9" fill="#ffd9c2" opacity="0.55"/>
+          <path d="M8.6 9.8 C12.0 7.0 18.8 6.4 23.4 9.0" fill="none" stroke="rgba(255,222,190,0.68)" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`,
+        basil: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b4f26b"/><stop offset="48%" stop-color="#45ab30"/><stop offset="100%" stop-color="#194f15"/></linearGradient>
+            <linearGradient id="${p}l2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#87db50"/><stop offset="56%" stop-color="#2e8323"/><stop offset="100%" stop-color="#123a0f"/></linearGradient>
+          </defs>
+          <path d="M16.2 28.4 C15.2 24.4 13.8 22.8 11.8 21.8" stroke="#4f8b2d" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+          <path d="M16.4 24.6 C22.8 24.2 27.6 18.2 27.8 9.8 C21.2 10.6 16.0 15.2 16.4 24.6 Z" fill="url(#${p}l2)"/>
+          <path d="M16.4 24.2 C19.4 18.8 23.0 14.8 26.8 11.0" stroke="#9be366" stroke-width="1.0" stroke-linecap="round" opacity="0.65" fill="none"/>
+          <path d="M15.8 24.2 C8.0 23.4 3.4 16.4 4.2 6.8 C12.4 7.8 17.8 13.4 15.8 24.2 Z" fill="url(#${p}l1)"/>
+          <path d="M15.4 23.2 C11.8 17.0 8.6 12.6 5.2 8.2" stroke="rgba(232,255,198,0.82)" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+          <path d="M12.4 17.6 C10.4 17.4 8.6 16.4 7.2 14.8" stroke="rgba(220,255,180,0.45)" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+          <path d="M10.2 13.8 C11.8 12.6 13.2 11.8 14.2 10.8" stroke="rgba(220,255,180,0.4)" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+          <ellipse cx="9.8" cy="11.2" rx="2.4" ry="1.0" fill="rgba(255,255,255,0.42)" transform="rotate(34 9.8 11.2)"/>
+        </svg>`,
+        mushroom: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}st" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f2e1c7"/><stop offset="56%" stop-color="#d4b38b"/><stop offset="100%" stop-color="#8c6844"/></linearGradient>
+            <radialGradient id="${p}cp" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#e3b689"/><stop offset="54%" stop-color="#9e6239"/><stop offset="100%" stop-color="#4e2915"/></radialGradient>
+          </defs>
+          <path d="M12.2 18.2 C12.0 21.8 10.4 25.0 11.0 26.8 C11.6 28.4 13.8 29.0 16.2 29.0 C18.8 29.0 20.8 28.2 21.2 26.6 C21.8 24.8 20.0 21.8 19.8 18.2 Z" fill="url(#${p}st)"/>
+          <ellipse cx="16.0" cy="18.2" rx="10.8" ry="4.4" fill="#5e3a24"/>
+          <ellipse cx="16.0" cy="17.8" rx="9.0" ry="3.2" fill="#8b6246"/>
+          <path d="M4.0 17.6 C4.0 9.6 9.2 4.2 16.0 4.2 C22.8 4.2 28.0 9.6 28.0 17.6 C28.0 19.8 23.0 20.6 16.0 20.6 C9.0 20.6 4.0 19.8 4.0 17.6 Z" fill="url(#${p}cp)"/>
+          <ellipse cx="12.2" cy="10.2" rx="4.2" ry="2.0" fill="rgba(255,234,208,0.44)" transform="rotate(-24 12.2 10.2)"/>
+          <ellipse cx="20.4" cy="11.8" rx="1.6" ry="0.9" fill="rgba(70,32,14,0.34)" transform="rotate(14 20.4 11.8)"/>
+        </svg>`,
+        olive: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="${p}ol" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#6c5e7a"/><stop offset="48%" stop-color="#2c2336"/><stop offset="100%" stop-color="#0d0912"/></radialGradient>
+            <linearGradient id="${p}hi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/><stop offset="100%" stop-color="#b8a2cc" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path d="M5.4 17.4 C5.4 23.6 10.2 27.0 16.0 27.0 C21.8 27.0 26.6 23.6 26.6 17.4 L26.6 14.0 C26.6 19.6 21.8 23.2 16.0 23.2 C10.2 23.2 5.4 19.6 5.4 14.0 Z" fill="#17111f"/>
+          <ellipse cx="16.0" cy="14.2" rx="10.6" ry="8.8" fill="url(#${p}ol)"/>
+          <ellipse cx="16.0" cy="13.8" rx="4.4" ry="3.4" fill="#120c18" stroke="rgba(130,112,150,0.45)" stroke-width="1"/>
+          <path d="M9.0 11.0 C10.6 7.8 14.2 6.6 18.0 7.2" fill="none" stroke="url(#${p}hi)" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="21.4" cy="18.2" r="1.1" fill="rgba(220,204,238,0.34)"/>
+        </svg>`,
+        flame: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}fo" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#b81d13"/><stop offset="52%" stop-color="#f26b1d"/><stop offset="100%" stop-color="#ffc938"/></linearGradient>
+            <linearGradient id="${p}fi" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff991f"/><stop offset="65%" stop-color="#ffe066"/><stop offset="100%" stop-color="#fffce0"/></linearGradient>
+          </defs>
+          <path d="M16.4 2.8 C19.8 7.8 26.2 12.2 26.2 19.6 C26.2 25.0 21.6 29.0 16.0 29.0 C10.4 29.0 5.8 25.0 5.8 19.4 C5.8 14.6 8.8 11.0 11.0 8.6 C10.8 11.4 12.2 12.8 12.8 13.0 C12.4 9.0 14.2 5.4 16.4 2.8 Z" fill="url(#${p}fo)"/>
+          <path d="M16.0 12.2 C18.4 15.6 21.4 17.8 21.4 21.8 C21.4 25.0 19.0 27.6 16.0 27.6 C13.0 27.6 10.6 25.0 10.6 21.6 C10.6 18.4 13.4 15.6 16.0 12.2 Z" fill="url(#${p}fi)"/>
+          <ellipse cx="16.0" cy="23.4" rx="2.6" ry="3.2" fill="#fffdf0" opacity="0.88"/>
+        </svg>`,
+        steam: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}st" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="rgba(255,214,158,0.28)"/><stop offset="52%" stop-color="#fff4e0"/><stop offset="100%" stop-color="rgba(255,250,240,0.45)"/></linearGradient>
+          </defs>
+          <path d="M9.6 27.2 C6.6 22.8 12.2 18.8 9.2 13.6 C7.6 10.8 8.8 8.4 10.4 6.6" fill="none" stroke="url(#${p}st)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M16.4 28.0 C12.8 22.6 19.6 17.8 16.0 11.4 C14.6 8.8 15.6 6.2 17.6 4.2" fill="none" stroke="url(#${p}st)" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M23.0 26.8 C20.0 22.4 25.0 19.0 22.4 14.0 C21.2 11.8 22.0 9.6 23.4 8.0" fill="none" stroke="url(#${p}st)" stroke-width="2.9" stroke-linecap="round"/>
+        </svg>`,
+        camera: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c6d63"/><stop offset="45%" stop-color="#3a302b"/><stop offset="100%" stop-color="#191310"/></linearGradient>
+            <radialGradient id="${p}ln" cx="35%" cy="32%" r="72%"><stop offset="0%" stop-color="#8ec5ff"/><stop offset="38%" stop-color="#2c507d"/><stop offset="76%" stop-color="#0f1b2e"/><stop offset="100%" stop-color="#05080f"/></radialGradient>
+            <linearGradient id="${p}br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe7a8"/><stop offset="100%" stop-color="#b88435"/></linearGradient>
+          </defs>
+          <rect x="6.0" y="7.0" width="4.4" height="3.2" rx="1.2" fill="url(#${p}br)"/>
+          <path d="M10.4 9.2 L12.0 6.4 C12.4 5.8 13.0 5.5 13.8 5.5 L18.2 5.5 C19.0 5.5 19.6 5.8 20.0 6.4 L21.6 9.2 Z" fill="#5e5148"/>
+          <rect x="3.2" y="9.0" width="25.6" height="18.0" rx="4.4" fill="url(#${p}bd)" stroke="rgba(255,232,196,0.34)" stroke-width="1"/>
+          <circle cx="16.0" cy="18.0" r="6.8" fill="url(#${p}br)"/>
+          <circle cx="16.0" cy="18.0" r="5.3" fill="#181b24"/>
+          <circle cx="16.0" cy="18.0" r="4.3" fill="url(#${p}ln)"/>
+          <circle cx="14.3" cy="16.2" r="1.45" fill="rgba(255,255,255,0.78)"/>
+          <circle cx="24.2" cy="12.8" r="1.4" fill="#ffbe55"/>
+        </svg>`,
+        expand: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="${p}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0c2"/><stop offset="55%" stop-color="#f2b24c"/><stop offset="100%" stop-color="#9e621c"/></linearGradient></defs>
+          <path d="M5 12.5 V7.5 C5 6.1 6.1 5 7.5 5 H12.5 M19.5 5 H24.5 C25.9 5 27 6.1 27 7.5 V12.5 M27 19.5 V24.5 C27 25.9 25.9 27 24.5 27 H19.5 M12.5 27 H7.5 C6.1 27 5 25.9 5 24.5 V19.5" fill="none" stroke="url(#${p}g)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="11.2" y="11.2" width="9.6" height="9.6" rx="2.4" fill="rgba(255,220,140,0.22)" stroke="url(#${p}g)" stroke-width="1.2"/>
+        </svg>`,
+        compress: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="${p}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0c2"/><stop offset="55%" stop-color="#f2b24c"/><stop offset="100%" stop-color="#9e621c"/></linearGradient></defs>
+          <path d="M12.5 6 V10.5 C12.5 11.6 11.6 12.5 10.5 12.5 H6 M26 12.5 H21.5 C20.4 12.5 19.5 11.6 19.5 10.5 V6 M19.5 26 V21.5 C19.5 20.4 20.4 19.5 21.5 19.5 H26 M6 19.5 H10.5 C11.6 19.5 12.5 20.4 12.5 21.5 V26" fill="none" stroke="url(#${p}g)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        spark: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffdf0"/><stop offset="52%" stop-color="#ffcb4e"/><stop offset="100%" stop-color="#c96f16"/></linearGradient>
+            <linearGradient id="${p}b" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe79e"/><stop offset="100%" stop-color="#8c4209"/></linearGradient>
+          </defs>
+          <path d="M16 2.5 L20.0 12.0 L29.5 16.0 L20.0 20.0 L16.0 29.5 L12.0 20.0 L2.5 16.0 L12.0 12.0 Z" fill="url(#${p}a)"/>
+          <path d="M16 16 L20 20 L16 29.5 Z M16 16 L29.5 16 L20 20 Z" fill="url(#${p}b)" opacity="0.62"/>
+          <path d="M16 2.5 L16 16 L12 12 Z" fill="rgba(255,255,255,0.68)"/>
+        </svg>`,
+        rotate: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="${p}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3c4"/><stop offset="50%" stop-color="#f7b33a"/><stop offset="100%" stop-color="#ad5c14"/></linearGradient></defs>
+          <path d="M24.2 17.0 A8.5 8.5 0 1 1 20.6 9.0" fill="none" stroke="url(#${p}r)" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M18.6 4.8 L25.8 7.6 L21.0 13.8 Z" fill="url(#${p}r)"/>
+        </svg>`,
+        reset: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="${p}r" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3c4"/><stop offset="50%" stop-color="#f7b33a"/><stop offset="100%" stop-color="#ad5c14"/></linearGradient></defs>
+          <path d="M7.8 17.0 A8.5 8.5 0 1 0 11.4 9.0" fill="none" stroke="url(#${p}r)" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M13.4 4.8 L6.2 7.6 L11.0 13.8 Z" fill="url(#${p}r)"/>
+        </svg>`,
+        lock: (p) => `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${p}sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e8edf2"/><stop offset="55%" stop-color="#a8b0b8"/><stop offset="100%" stop-color="#5d656e"/></linearGradient>
+            <linearGradient id="${p}bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe794"/><stop offset="55%" stop-color="#e39d2b"/><stop offset="100%" stop-color="#8a4d0c"/></linearGradient>
+          </defs>
+          <path d="M10.4 14.0 V10.2 C10.4 6.9 12.9 4.4 16.0 4.4 C19.1 4.4 21.6 6.9 21.6 10.2 V14.0" fill="none" stroke="url(#${p}sh)" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="6.4" y="13.2" width="19.2" height="14.4" rx="4.2" fill="url(#${p}bd)" stroke="rgba(255,248,214,0.52)" stroke-width="1"/>
+          <circle cx="16.0" cy="19.2" r="2.1" fill="#3a1c04"/>
+          <rect x="15.1" y="20.0" width="1.8" height="3.6" rx="0.9" fill="#3a1c04"/>
+        </svg>`
+      };
+      window.renderIco3D = (name) => {
+        const fn = ICON_BUILDERS[name];
+        if (!fn) return '';
+        return fn(`i3d_${++uid}_`);
+      };
+      window.hydrate3DIcons = (root = document) => {
+        root.querySelectorAll('[data-ico]').forEach((el) => {
+          el.innerHTML = window.renderIco3D(el.dataset.ico);
+        });
+      };
+      window.hydrate3DIcons(document);
+    })();
+  </script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -1694,33 +1898,33 @@
       rgh.ctx.fillStyle = '#4c4c4c';
       rgh.ctx.fillRect(0, 0, w, h);
 
-      // Very gentle wide silky casein waves (ZERO hard pasta stripes!)
-      for (let i = 0; i < 64; i++) {
+      // Silky translucent casein waves + glossy butter-oil striations (hot pulled mozzarella!)
+      for (let i = 0; i < 82; i++) {
         const x = rand() * w;
-        const lw = 10 + rand() * 24;
-        const bright = rand() > 0.48;
+        const lw = 6 + rand() * 20;
+        const bright = rand() > 0.45;
         col.ctx.strokeStyle = bright
-          ? `rgba(255, 250, 232, ${0.10 + rand() * 0.12})`
-          : `rgba(218, 174, 92, ${0.08 + rand() * 0.10})`;
+          ? `rgba(255, 252, 236, ${0.14 + rand() * 0.16})`
+          : `rgba(222, 168, 72, ${0.09 + rand() * 0.12})`;
         col.ctx.lineWidth = lw;
         col.ctx.lineCap = 'round';
         col.ctx.beginPath();
         col.ctx.moveTo(x, 0);
-        const cx1 = x + (rand() - 0.5) * 42;
-        const cx2 = x + (rand() - 0.5) * 42;
+        const cx1 = x + (rand() - 0.5) * 44;
+        const cx2 = x + (rand() - 0.5) * 44;
         col.ctx.bezierCurveTo(cx1, h * 0.33, cx2, h * 0.67, x + (rand() - 0.5) * 18, h);
         col.ctx.stroke();
 
-        const bv = bright ? 152 : 104;
-        bmp.ctx.strokeStyle = `rgba(${bv},${bv},${bv},0.16)`;
+        const bv = bright ? 156 : 102;
+        bmp.ctx.strokeStyle = `rgba(${bv},${bv},${bv},0.18)`;
         bmp.ctx.lineWidth = lw;
         bmp.ctx.beginPath();
         bmp.ctx.moveTo(x, 0);
         bmp.ctx.bezierCurveTo(cx1, h * 0.33, cx2, h * 0.67, x, h);
         bmp.ctx.stroke();
 
-        const rv = bright ? 36 : 74;
-        rgh.ctx.strokeStyle = `rgba(${rv},${rv},${rv},0.22)`;
+        const rv = bright ? 18 : 54;
+        rgh.ctx.strokeStyle = `rgba(${rv},${rv},${rv},0.28)`;
         rgh.ctx.lineWidth = lw;
         rgh.ctx.beginPath();
         rgh.ctx.moveTo(x, 0);
@@ -1728,22 +1932,22 @@
         rgh.ctx.stroke();
       }
 
-      // Soft melted butter-oil sheen mottling
-      for (let i = 0; i < 45; i++) {
+      // Glossy wet butter-oil sheen mottling (extra specular sparkle!)
+      for (let i = 0; i < 62; i++) {
         const x = rand() * w;
         const y = rand() * h;
-        const rad = 14 + rand() * 34;
+        const rad = 12 + rand() * 32;
         const og = col.ctx.createRadialGradient(x, y, 2, x, y, rad);
-        og.addColorStop(0, 'rgba(226, 162, 54, 0.14)');
-        og.addColorStop(1, 'rgba(226, 162, 54, 0)');
+        og.addColorStop(0, 'rgba(232, 166, 48, 0.16)');
+        og.addColorStop(1, 'rgba(232, 166, 48, 0)');
         col.ctx.fillStyle = og;
         col.ctx.beginPath();
         col.ctx.arc(x, y, rad, 0, Math.PI * 2);
         col.ctx.fill();
 
         const rg = rgh.ctx.createRadialGradient(x, y, 2, x, y, rad);
-        rg.addColorStop(0, 'rgba(20,20,20,0.48)');
-        rg.addColorStop(1, 'rgba(76,76,76,0)');
+        rg.addColorStop(0, 'rgba(10,10,10,0.62)');
+        rg.addColorStop(1, 'rgba(56,56,56,0)');
         rgh.ctx.fillStyle = rg;
         rgh.ctx.beginPath();
         rgh.ctx.arc(x, y, rad, 0, Math.PI * 2);
@@ -1757,7 +1961,7 @@
       };
     }
 
-    // 1G. Smooth Melted Mozzarella Strand & Drip PBR
+    // 1G. Glossy Stretched Melted Mozzarella Strand & Drip PBR
     function createStrandFiberTextures() {
       const w = 256, h = 512;
       const col = makeCanvas(w, h);
@@ -1765,34 +1969,42 @@
       const rgh = makeCanvas(w, h);
       const rand = mulberry32(9093);
 
-      col.ctx.fillStyle = '#fff5dc';
+      col.ctx.fillStyle = '#fff8e4';
       col.ctx.fillRect(0, 0, w, h);
 
       bmp.ctx.fillStyle = '#808080';
       bmp.ctx.fillRect(0, 0, w, h);
-      rgh.ctx.fillStyle = '#4a4a4a';
+      rgh.ctx.fillStyle = '#282828';
       rgh.ctx.fillRect(0, 0, w, h);
 
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 64; i++) {
         const x = rand() * w;
-        const lw = 6.0 + rand() * 14.0;
-        const bright = rand() > 0.48;
+        const lw = 3.5 + rand() * 11.0;
+        const bright = rand() > 0.44;
         col.ctx.strokeStyle = bright
-          ? `rgba(255, 250, 232, ${0.10 + rand() * 0.12})`
-          : `rgba(220, 174, 88, ${0.08 + rand() * 0.10})`;
+          ? `rgba(255, 253, 240, ${0.16 + rand() * 0.16})`
+          : `rgba(224, 170, 76, ${0.10 + rand() * 0.12})`;
         col.ctx.lineWidth = lw;
         col.ctx.beginPath();
         col.ctx.moveTo(x, 0);
         col.ctx.bezierCurveTo(x + (rand() - 0.5) * 20, h * 0.33, x + (rand() - 0.5) * 20, h * 0.66, x + (rand() - 0.5) * 12, h);
         col.ctx.stroke();
 
-        const bv = bright ? 154 : 104;
-        bmp.ctx.strokeStyle = `rgba(${bv},${bv},${bv},0.16)`;
+        const bv = bright ? 158 : 102;
+        bmp.ctx.strokeStyle = `rgba(${bv},${bv},${bv},0.20)`;
         bmp.ctx.lineWidth = lw;
         bmp.ctx.beginPath();
         bmp.ctx.moveTo(x, 0);
         bmp.ctx.bezierCurveTo(x + (rand() - 0.5) * 16, h * 0.33, x + (rand() - 0.5) * 16, h * 0.66, x, h);
         bmp.ctx.stroke();
+
+        const rv = bright ? 12 : 44;
+        rgh.ctx.strokeStyle = `rgba(${rv},${rv},${rv},0.35)`;
+        rgh.ctx.lineWidth = lw;
+        rgh.ctx.beginPath();
+        rgh.ctx.moveTo(x, 0);
+        rgh.ctx.bezierCurveTo(x + (rand() - 0.5) * 14, h * 0.33, x + (rand() - 0.5) * 14, h * 0.66, x, h);
+        rgh.ctx.stroke();
       }
 
       return {
@@ -2204,7 +2416,7 @@
       return { map: toTex(col.c, true), bumpMap: toTex(bmp.c, false) };
     }
 
-    // 1M. Aged Oak / Walnut Wood Pizza Peel PBR (plank seams, natural wood grain, knots, subtle flour dusting!)
+    // 1M. Rich Walnut & Honey-Oak Wood Platter PBR (7 book-matched planks, satin oiled grain, subtle semolina dust!)
     function createWoodTextures() {
       const size = 1024;
       const col = makeCanvas(size);
@@ -2212,64 +2424,83 @@
       const rgh = makeCanvas(size);
       const rand = mulberry32(9911);
 
-      col.ctx.fillStyle = '#563119';
+      col.ctx.fillStyle = '#5f371c';
       col.ctx.fillRect(0, 0, size, size);
       bmp.ctx.fillStyle = '#808080';
       bmp.ctx.fillRect(0, 0, size, size);
-      rgh.ctx.fillStyle = '#989898';
+      rgh.ctx.fillStyle = '#929292';
       rgh.ctx.fillRect(0, 0, size, size);
 
-      // Multi-plank color variation
-      const planks = 6;
+      // Multi-plank book-matched honey-walnut variation
+      const planks = 7;
       const plankH = size / planks;
+      const plankTones = [
+        [102, 60, 31], [86, 49, 25], [110, 66, 35], [92, 54, 28],
+        [106, 63, 33], [84, 48, 24], [98, 57, 30]
+      ];
       for (let p = 0; p < planks; p++) {
-        const shift = (rand() - 0.5) * 18;
-        col.ctx.fillStyle = `rgb(${84 + shift}, ${49 + shift * 0.6}, ${25 + shift * 0.35})`;
+        const [r, g, b] = plankTones[p % plankTones.length];
+        const shift = (rand() - 0.5) * 10;
+        col.ctx.fillStyle = `rgb(${r + shift}, ${g + shift * 0.65}, ${b + shift * 0.4})`;
         col.ctx.fillRect(0, p * plankH, size, plankH);
 
-        // Dark plank seam
+        // Soft precision joinery seam (subtle recess, never harsh corduroy ridge!)
         if (p > 0) {
-          col.ctx.fillStyle = 'rgba(24, 11, 4, 0.55)';
-          col.ctx.fillRect(0, p * plankH - 1.5, size, 3);
-          bmp.ctx.fillStyle = 'rgba(25,25,25,0.85)';
+          col.ctx.fillStyle = 'rgba(26, 12, 5, 0.44)';
+          col.ctx.fillRect(0, p * plankH - 1, size, 2);
+          bmp.ctx.fillStyle = 'rgba(92,92,92,0.52)';
           bmp.ctx.fillRect(0, p * plankH - 1.5, size, 3);
+          rgh.ctx.fillStyle = 'rgba(192,192,192,0.55)';
+          rgh.ctx.fillRect(0, p * plankH - 1.5, size, 3);
         }
       }
 
-      // Fine organic wood grain fibers
-      for (let y = 0; y < size; y += 2) {
-        const wave = Math.sin(y * 0.032) * 18 + Math.cos(y * 0.011) * 26;
-        const tone = Math.floor(14 * Math.sin((y + wave) * 0.14) + 7 * Math.cos(y * 0.31));
-        col.ctx.fillStyle = `rgba(${104 + tone}, ${62 + Math.floor(tone * 0.65)}, ${32 + Math.floor(tone * 0.4)}, 0.45)`;
-        col.ctx.fillRect(0, y, size, 2);
+      // Silky broad organic walnut grain fibers (gentle height map so light glides smoothly!)
+      for (let y = 0; y < size; y += 3) {
+        const wave = Math.sin(y * 0.022) * 18 + Math.cos(y * 0.009) * 26;
+        const tone = Math.floor(11 * Math.sin((y + wave) * 0.065) + 5 * Math.cos(y * 0.12));
+        col.ctx.fillStyle = `rgba(${114 + tone}, ${69 + Math.floor(tone * 0.65)}, ${36 + Math.floor(tone * 0.4)}, 0.36)`;
+        col.ctx.fillRect(0, y, size, 3);
 
-        const bv = 128 + tone * 2;
-        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.4)`;
-        bmp.ctx.fillRect(0, y, size, 2);
+        const bv = 128 + Math.floor(tone * 0.65);
+        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.22)`;
+        bmp.ctx.fillRect(0, y, size, 3);
       }
 
-      for (let i = 0; i < 110; i++) {
+      for (let i = 0; i < 95; i++) {
         const y = rand() * size;
-        col.ctx.strokeStyle = `rgba(30, 14, 6, ${0.14 + rand() * 0.24})`;
-        col.ctx.lineWidth = 1 + rand() * 2.5;
+        col.ctx.strokeStyle = `rgba(30, 14, 6, ${0.12 + rand() * 0.18})`;
+        col.ctx.lineWidth = 1.2 + rand() * 2.4;
         col.ctx.beginPath();
         col.ctx.moveTo(0, y);
-        col.ctx.bezierCurveTo(size * 0.33, y + (rand() - 0.5) * 26, size * 0.66, y + (rand() - 0.5) * 26, size, y);
+        col.ctx.bezierCurveTo(size * 0.33, y + (rand() - 0.5) * 24, size * 0.66, y + (rand() - 0.5) * 24, size, y);
         col.ctx.stroke();
 
-        bmp.ctx.strokeStyle = 'rgba(56,56,56,0.36)';
-        bmp.ctx.lineWidth = 1.5;
+        bmp.ctx.strokeStyle = 'rgba(98,98,98,0.16)';
+        bmp.ctx.lineWidth = 1.6;
         bmp.ctx.beginPath();
         bmp.ctx.moveTo(0, y);
-        bmp.ctx.bezierCurveTo(size * 0.33, y + (rand() - 0.5) * 24, size * 0.66, y + (rand() - 0.5) * 24, size, y);
+        bmp.ctx.bezierCurveTo(size * 0.33, y + (rand() - 0.5) * 22, size * 0.66, y + (rand() - 0.5) * 22, size, y);
         bmp.ctx.stroke();
       }
 
+      // Oiled darker juice-groove ring (r ~ 2.63 out of 6.0 width -> radius 0.438 of canvas)
+      col.ctx.strokeStyle = 'rgba(26, 11, 4, 0.46)';
+      col.ctx.lineWidth = 14;
+      col.ctx.beginPath();
+      col.ctx.arc(size * 0.5, size * 0.5, size * 0.438, 0, Math.PI * 2);
+      col.ctx.stroke();
+      rgh.ctx.strokeStyle = 'rgba(84, 84, 84, 0.65)';
+      rgh.ctx.lineWidth = 16;
+      rgh.ctx.beginPath();
+      rgh.ctx.arc(size * 0.5, size * 0.5, size * 0.438, 0, Math.PI * 2);
+      rgh.ctx.stroke();
+
       // Subtle charred oven-darkened outer rim + faint semolina flour dust near center
-      const rimGrad = col.ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.34, size * 0.5, size * 0.5, size * 0.52);
+      const rimGrad = col.ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.38, size * 0.5, size * 0.5, size * 0.51);
       rimGrad.addColorStop(0, 'rgba(0,0,0,0)');
-      rimGrad.addColorStop(0.85, 'rgba(30, 14, 6, 0.28)');
-      rimGrad.addColorStop(1, 'rgba(18, 8, 3, 0.65)');
+      rimGrad.addColorStop(0.84, 'rgba(30, 14, 6, 0.24)');
+      rimGrad.addColorStop(1, 'rgba(18, 8, 3, 0.58)');
       col.ctx.fillStyle = rimGrad;
       col.ctx.fillRect(0, 0, size, size);
 
@@ -2280,7 +2511,7 @@
         const y = size * 0.5 + Math.sin(ang) * dist;
         const r = 18 + rand() * 55;
         const fg = col.ctx.createRadialGradient(x, y, 2, x, y, r);
-        fg.addColorStop(0, 'rgba(232, 214, 182, 0.085)');
+        fg.addColorStop(0, 'rgba(232, 214, 182, 0.08)');
         fg.addColorStop(1, 'rgba(232, 214, 182, 0)');
         col.ctx.fillStyle = fg;
         col.ctx.beginPath();
@@ -2298,9 +2529,94 @@
 
       return {
         map: toTex(col.c, true),
-        normalMap: toNormalTex(bmp.c, 2.1, false, 512),
+        normalMap: toNormalTex(bmp.c, 2.0, false, 512),
         roughnessMap: toTex(rgh.c, false)
       };
+    }
+
+    // 1M-b. Seamless Horizontal Wrapped Walnut Edge Grain (ZERO stretching on thick curved board rim!)
+    function createWoodRimTextures() {
+      const w = 512, h = 256;
+      const col = makeCanvas(w, h);
+      const bmp = makeCanvas(w, h);
+      const rgh = makeCanvas(w, h);
+      const rand = mulberry32(4177);
+      col.ctx.fillStyle = '#472612';
+      col.ctx.fillRect(0, 0, w, h);
+      bmp.ctx.fillStyle = '#808080';
+      bmp.ctx.fillRect(0, 0, w, h);
+      rgh.ctx.fillStyle = '#7e7e7e';
+      rgh.ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y++) {
+        const wave = Math.sin((y / h) * Math.PI * 2) * 8;
+        const tone = Math.floor(11 * Math.sin(y * 0.11 + wave * 0.08) + 4 * Math.cos(y * 0.22));
+        col.ctx.fillStyle = `rgb(${86 + tone}, ${50 + Math.floor(tone * 0.6)}, ${25 + Math.floor(tone * 0.35)})`;
+        col.ctx.fillRect(0, y, w, 1);
+        const bv = 128 + Math.floor(tone * 0.65);
+        bmp.ctx.fillStyle = `rgb(${bv},${bv},${bv})`;
+        bmp.ctx.fillRect(0, y, w, 1);
+      }
+      for (let i = 0; i < 48; i++) {
+        const y = rand() * h;
+        col.ctx.strokeStyle = `rgba(22, 9, 3, ${0.18 + rand() * 0.28})`;
+        col.ctx.lineWidth = 1 + rand() * 2;
+        col.ctx.beginPath();
+        col.ctx.moveTo(0, y);
+        const amp = (rand() - 0.5) * 16;
+        col.ctx.bezierCurveTo(w * 0.33, y + amp, w * 0.66, y - amp, w, y);
+        col.ctx.stroke();
+      }
+      return {
+        map: toTex(col.c, true, true),
+        normalMap: toNormalTex(bmp.c, 2.2, true, 256),
+        roughnessMap: toTex(rgh.c, false, true)
+      };
+    }
+
+    // 1M-c. Brushed Champagne Brass Accent Texture (platter inlay ring, handle ferrule & rivets)
+    function createBrassTextures() {
+      const size = 256;
+      const col = makeCanvas(size);
+      const rgh = makeCanvas(size);
+      const rand = mulberry32(8213);
+      col.ctx.fillStyle = '#e0b768';
+      col.ctx.fillRect(0, 0, size, size);
+      rgh.ctx.fillStyle = '#484848';
+      rgh.ctx.fillRect(0, 0, size, size);
+      for (let y = 0; y < size; y++) {
+        const v = (rand() - 0.5) * 20;
+        col.ctx.fillStyle = `rgba(${226 + v}, ${184 + v * 0.78}, ${106 + v * 0.55}, 0.5)`;
+        col.ctx.fillRect(0, y, size, 1);
+        const rv = 54 + Math.floor(rand() * 38);
+        rgh.ctx.fillStyle = `rgb(${rv},${rv},${rv})`;
+        rgh.ctx.fillRect(0, y, size, 1);
+      }
+      return { map: toTex(col.c, true, true), roughnessMap: toTex(rgh.c, false, true) };
+    }
+
+    // 1M-d. Aged Cognac Leather Cord Texture (handle hanging loop)
+    function createLeatherTextures() {
+      const size = 256;
+      const col = makeCanvas(size);
+      const bmp = makeCanvas(size);
+      const rand = mulberry32(3197);
+      col.ctx.fillStyle = '#6e391b';
+      col.ctx.fillRect(0, 0, size, size);
+      bmp.ctx.fillStyle = '#808080';
+      bmp.ctx.fillRect(0, 0, size, size);
+      for (let i = 0; i < 650; i++) {
+        const x = rand() * size, y = rand() * size, r = 1.5 + rand() * 3.2;
+        col.ctx.fillStyle = rand() > 0.48 ? 'rgba(132,72,34,0.28)' : 'rgba(52,22,8,0.34)';
+        col.ctx.beginPath();
+        col.ctx.arc(x, y, r, 0, Math.PI * 2);
+        col.ctx.fill();
+        const bv = rand() > 0.5 ? 152 : 104;
+        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.35)`;
+        bmp.ctx.beginPath();
+        bmp.ctx.arc(x, y, r, 0, Math.PI * 2);
+        bmp.ctx.fill();
+      }
+      return { map: toTex(col.c, true, true), normalMap: toNormalTex(bmp.c, 1.5, true, 256) };
     }
 
     // 1N. Organic Wispy Hot Steam Texture (soft curly vapor, NOT a plain circular puff!)
@@ -2344,14 +2660,14 @@
       rgh.ctx.fillStyle = '#9c9c9c';
       rgh.ctx.fillRect(0, 0, w, h);
 
-      for (let x = 0; x < w; x += 2) {
-        const wave = Math.sin(x * 0.04) * 14 + Math.cos(x * 0.015) * 20;
-        const tone = Math.floor(14 * Math.sin((x + wave) * 0.16) + 6 * Math.cos(x * 0.32));
-        col.ctx.fillStyle = `rgba(${102 + tone}, ${60 + Math.floor(tone * 0.65)}, ${31 + Math.floor(tone * 0.4)}, 0.45)`;
-        col.ctx.fillRect(x, 0, 2, h);
-        const bv = 128 + tone * 2;
-        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.42)`;
-        bmp.ctx.fillRect(x, 0, 2, h);
+      for (let x = 0; x < w; x += 3) {
+        const wave = Math.sin(x * 0.025) * 12 + Math.cos(x * 0.012) * 18;
+        const tone = Math.floor(11 * Math.sin((x + wave) * 0.075) + 4 * Math.cos(x * 0.14));
+        col.ctx.fillStyle = `rgba(${104 + tone}, ${62 + Math.floor(tone * 0.65)}, ${32 + Math.floor(tone * 0.4)}, 0.36)`;
+        col.ctx.fillRect(x, 0, 3, h);
+        const bv = 128 + Math.floor(tone * 0.6);
+        bmp.ctx.fillStyle = `rgba(${bv},${bv},${bv},0.20)`;
+        bmp.ctx.fillRect(x, 0, 3, h);
       }
       for (let i = 0; i < 65; i++) {
         const x = rand() * w;
@@ -2475,14 +2791,14 @@
         col.ctx.bezierCurveTo(x0 + (rand() - 0.5) * 260, y0 + (rand() - 0.5) * 260, x0 + (rand() - 0.5) * 320, y0 + (rand() - 0.5) * 320, x0 + (rand() - 0.5) * 380, y0 + (rand() - 0.5) * 380);
         col.ctx.stroke();
       }
-      // Ultra-fine round semolina flour dusting right around the wooden peel rim
-      for (let i = 0; i < 1900; i++) {
+      // Ultra-fine realistic semolina flour dusting right around the serving board rim (soft micro-grain even up close!)
+      for (let i = 0; i < 1600; i++) {
         const ang = rand() * Math.PI * 2;
-        const dist = (0.155 + Math.pow(rand(), 1.15) * 0.085) * size;
+        const dist = (0.162 + Math.pow(rand(), 1.2) * 0.068) * size;
         const x = size * 0.5 + Math.cos(ang) * dist;
         const y = size * 0.5 + Math.sin(ang) * dist;
-        const r = 0.45 + rand() * 0.72;
-        col.ctx.fillStyle = `rgba(232, 214, 178, ${0.12 + rand() * 0.24})`;
+        const r = 0.25 + rand() * 0.44;
+        col.ctx.fillStyle = `rgba(228, 210, 174, ${0.08 + rand() * 0.16})`;
         col.ctx.beginPath();
         col.ctx.arc(x, y, r, 0, Math.PI * 2);
         col.ctx.fill();
@@ -3294,35 +3610,129 @@
       return geo;
     }
 
-    // 2I. Sculpted Wood Pizza Peel WITH Carved Juice Groove (LatheGeometry + planar top wood UV, ZERO untextured Torus!)
+    // 2I. Sculpted Solid Walnut Serving Platter (OUTWARD-wound LatheGeometry, recessed foot plinth, groove + wrapped side-rim UVs!)
     function createWoodPeelBoardGeo() {
-      // Profile points (radius, y) from center to outer bevelled rim with recessed groove at r ~ 2.63
+      // STRICT bottom-to-top profile so LatheGeometry normals point OUTWARD (+Y top, +R rim, -Y bottom)!
+      // Local y = 0.000 sits EXACTLY flush on the dark basalt slate table!
+      // Indices 0..5 -> bottom/plinth/undercut (planar UV, group 0)
+      // Indices 5..10 -> thick curved bullnose outer side wall (wrapped cylindrical UV, group 1)
+      // Indices 10..17 -> shoulder shelf, recessed juice groove & flat pizza deck (planar UV, group 0)
       const pts = [
-        new THREE.Vector2(0.0, 0.08),
-        new THREE.Vector2(2.50, 0.08),
-        new THREE.Vector2(2.56, 0.079),
-        new THREE.Vector2(2.60, 0.064),
-        new THREE.Vector2(2.64, 0.060),
-        new THREE.Vector2(2.68, 0.064),
-        new THREE.Vector2(2.72, 0.079),
-        new THREE.Vector2(2.83, 0.078),
-        new THREE.Vector2(2.89, 0.056),
-        new THREE.Vector2(2.90, 0.012),
-        new THREE.Vector2(2.86, -0.052),
-        new THREE.Vector2(2.77, -0.084),
-        new THREE.Vector2(0.0, -0.084)
+        new THREE.Vector2(0.00, 0.000),  // 0: center bottom (flush on table)
+        new THREE.Vector2(2.44, 0.000),  // 1: recessed foot plinth outer bottom
+        new THREE.Vector2(2.50, 0.006),  // 2: chamfered foot lip
+        new THREE.Vector2(2.53, 0.036),  // 3: vertical recessed foot reveal
+        new THREE.Vector2(2.68, 0.056),  // 4: shadow-line undercut flare
+        new THREE.Vector2(2.83, 0.076),  // 5: outer rim lower shoulder (SIDE START)
+        new THREE.Vector2(2.91, 0.098),  // 6: lower bullnose curve
+        new THREE.Vector2(2.95, 0.128),  // 7: outer waist bulge
+        new THREE.Vector2(2.94, 0.156),  // 8: upper bullnose curve
+        new THREE.Vector2(2.89, 0.174),  // 9: upper rim curve
+        new THREE.Vector2(2.83, 0.179),  // 10: outer shoulder flat edge (SIDE END)
+        new THREE.Vector2(2.71, 0.179),  // 11: inner shoulder / brass ring seat
+        new THREE.Vector2(2.68, 0.158),  // 12: outer groove wall
+        new THREE.Vector2(2.63, 0.150),  // 13: groove floor
+        new THREE.Vector2(2.58, 0.158),  // 14: inner groove wall
+        new THREE.Vector2(2.55, 0.179),  // 15: pizza deck rim lip
+        new THREE.Vector2(0.00, 0.179)   // 16: center pizza deck top
       ];
-      const geo = new THREE.LatheGeometry(pts, 96);
-      // Planar top-down wood grain UVs so plank texture flows naturally across the whole board + groove!
-      const pos = geo.attributes.position;
-      const uv = geo.attributes.uv;
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i);
-        const y = pos.getY(i);
-        const z = pos.getZ(i);
-        uv.setXY(i, x / 6.0 + 0.5, z / 6.0 + 0.5 + y * 0.2);
+      const segPhi = 96;
+      const nP = pts.length;
+      const positions = [];
+      const uvs = [];
+      const deckIdx = [];
+      const rimIdx = [];
+
+      // Vertex buffer 1: Planar grain for top/groove/bottom/undercut (0..5 and 10..16)
+      // Vertex buffer 2: Dedicated wrapped cylindrical grain for outer bullnose side wall (5..10)
+      function addLatheBand(startI, endI, isRim, targetIdx) {
+        const baseV = positions.length / 3;
+        const rows = endI - startI;
+        for (let s = 0; s <= segPhi; s++) {
+          const u = s / segPhi;
+          const phi = u * Math.PI * 2;
+          const sp = Math.sin(phi), cp = Math.cos(phi);
+          for (let k = 0; k <= rows; k++) {
+            const p = pts[startI + k];
+            const x = p.x * sp;
+            const z = p.x * cp;
+            positions.push(x, p.y, z);
+            if (isRim) {
+              uvs.push(u * 4.0, (k / rows) * 0.72);
+            } else {
+              uvs.push(x / 6.0 + 0.5, z / 6.0 + 0.5);
+            }
+          }
+        }
+        const stride = rows + 1;
+        for (let s = 0; s < segPhi; s++) {
+          for (let k = 0; k < rows; k++) {
+            const a = baseV + s * stride + k;
+            const b = baseV + s * stride + (k + 1);
+            const c = baseV + (s + 1) * stride + (k + 1);
+            const d = baseV + (s + 1) * stride + k;
+            // Winding produces strictly outward normals for bottom -> outer -> top Lathe profiles
+            targetIdx.push(a, d, b, b, d, c);
+          }
+        }
       }
+
+      addLatheBand(0, 5, false, deckIdx);
+      addLatheBand(5, 10, true, rimIdx);
+      addLatheBand(10, nP - 1, false, deckIdx);
+
+      const allIdx = deckIdx.concat(rimIdx);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(allIdx);
+      geo.addGroup(0, deckIdx.length, 0);
+      geo.addGroup(deckIdx.length, rimIdx.length, 1);
       geo.computeVertexNormals();
+
+      // Safety guard: guarantee top deck normals ALWAYS point +Y (never backface-culled!)
+      const nrm = geo.attributes.normal;
+      const pos = geo.attributes.position;
+      let sumNY = 0, cnt = 0;
+      for (let i = 0; i < pos.count; i++) {
+        if (pos.getY(i) > 0.175 && Math.hypot(pos.getX(i), pos.getZ(i)) < 2.2) {
+          sumNY += nrm.getY(i);
+          cnt++;
+        }
+      }
+      if (cnt > 0 && sumNY / cnt < 0) {
+        const arr = geo.index.array;
+        for (let i = 0; i < arr.length; i += 3) {
+          const tmp = arr[i + 1]; arr[i + 1] = arr[i + 2]; arr[i + 2] = tmp;
+        }
+        geo.index.needsUpdate = true;
+        geo.computeVertexNormals();
+      }
+      return geo;
+    }
+
+    // 2I-b. Outward-wound helper for precision Lathe rings (brass inlay, beveled rotary blade)
+    function createOutwardLathe(pts, segs = 96) {
+      const geo = new THREE.LatheGeometry(pts, segs);
+      geo.computeVertexNormals();
+      // Check signed volume / outward normals heuristic via average dot(pos - center, normal)
+      const p = geo.attributes.position;
+      const n = geo.attributes.normal;
+      let cy = 0;
+      for (let i = 0; i < p.count; i++) cy += p.getY(i);
+      cy /= Math.max(1, p.count);
+      let outward = 0;
+      for (let i = 0; i < p.count; i++) {
+        outward += p.getX(i) * n.getX(i) + (p.getY(i) - cy) * n.getY(i) + p.getZ(i) * n.getZ(i);
+      }
+      if (outward < 0 && geo.index) {
+        const arr = geo.index.array;
+        for (let i = 0; i < arr.length; i += 3) {
+          const tmp = arr[i + 1]; arr[i + 1] = arr[i + 2]; arr[i + 2] = tmp;
+        }
+        geo.index.needsUpdate = true;
+        geo.computeVertexNormals();
+      }
       return geo;
     }
 
@@ -3545,7 +3955,10 @@
     const mushTex = createMushroomTextures();
     const oliveTex = createOliveTextures();
     const woodTex = createWoodTextures();
+    const woodRimTex = createWoodRimTextures();
     const woodHandleTex = createWoodHandleTextures();
+    const brassTex = createBrassTextures();
+    const leatherTex = createLeatherTextures();
     const slateTex = createSlateTableTextures();
     const linenTex = createLinenTextures();
     const steelTex = createSteelTextures();
@@ -3613,56 +4026,56 @@
     });
     applySubsurfaceShader(extraMozzaMat, 0xffbd48, sssUniforms.uSssCheeseStrength, 'forno-sss-mozza-extra');
 
-    // Unified mozzarella pull materials: ZERO fake glowing emissive, SSS + vertexColors blend root butter-gold seamlessly into creamy stretched center!
+    // Unified mozzarella pull materials: wet buttery clearcoat + stronger warm translucent SSS, zero chalky wax!
     const strandMat = new THREE.MeshPhysicalMaterial({
       map: strandTex.map,
       bumpMap: strandTex.bumpMap,
-      bumpScale: 0.022,
+      bumpScale: 0.018,
       roughnessMap: strandTex.roughnessMap,
       vertexColors: true,
       color: new THREE.Color(0xffffff),
-      roughness: 0.30,
+      roughness: 0.18,
       metalness: 0.0,
-      clearcoat: 0.80,
-      clearcoatRoughness: 0.16,
-      sheen: 0.38,
-      sheenColor: new THREE.Color(0xffe296),
-      sheenRoughness: 0.42
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      sheen: 0.46,
+      sheenColor: new THREE.Color(0xffeaad),
+      sheenRoughness: 0.34
     });
-    applySubsurfaceShader(strandMat, 0xffb83c, sssUniforms.uSssCheeseStrength, 'forno-sss-strand');
+    applySubsurfaceShader(strandMat, 0xffb330, sssUniforms.uSssCheeseStrength, 'forno-sss-strand');
 
     function createVolumetricBridgeMaterial(bridgeTex, key) {
       const m = new THREE.MeshPhysicalMaterial({
         map: bridgeTex.map,
         bumpMap: bridgeTex.bumpMap,
-        bumpScale: 0.024,
+        bumpScale: 0.020,
         roughnessMap: bridgeTex.roughnessMap,
         vertexColors: true,
         color: new THREE.Color(0xffffff),
-        roughness: 0.30,
+        roughness: 0.19,
         metalness: 0.0,
-        clearcoat: 0.82,
-        clearcoatRoughness: 0.15,
-        sheen: 0.38,
-        sheenColor: new THREE.Color(0xffe296),
-        sheenRoughness: 0.42
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        sheen: 0.46,
+        sheenColor: new THREE.Color(0xffeaad),
+        sheenRoughness: 0.34
       });
-      applySubsurfaceShader(m, 0xffb83c, sssUniforms.uSssCheeseStrength, key);
+      applySubsurfaceShader(m, 0xffb330, sssUniforms.uSssCheeseStrength, key);
       return m;
     }
 
     const lipMat = new THREE.MeshPhysicalMaterial({
       map: cheeseTex.map,
       normalMap: cheeseTex.normalMap,
-      normalScale: new THREE.Vector2(0.75, 0.75),
+      normalScale: new THREE.Vector2(0.58, 0.58),
       roughnessMap: cheeseTex.roughnessMap,
-      roughness: 0.32,
+      roughness: 0.18,
       metalness: 0.0,
-      clearcoat: 0.82,
-      clearcoatRoughness: 0.16,
-      sheen: 0.38,
-      sheenColor: new THREE.Color(0xffe296),
-      sheenRoughness: 0.42
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      sheen: 0.46,
+      sheenColor: new THREE.Color(0xffe9a6),
+      sheenRoughness: 0.34
     });
     applySubsurfaceShader(lipMat, 0xffaa2b, sssUniforms.uSssCheeseStrength, 'forno-sss-lip');
 
@@ -3741,8 +4154,17 @@
     const woodMat = new THREE.MeshStandardMaterial({
       map: woodTex.map,
       normalMap: woodTex.normalMap,
-      normalScale: new THREE.Vector2(0.95, 0.95),
+      normalScale: new THREE.Vector2(0.26, 0.26),
       roughnessMap: woodTex.roughnessMap,
+      roughness: 0.80,
+      metalness: 0.02
+    });
+
+    const woodRimMat = new THREE.MeshStandardMaterial({
+      map: woodRimTex.map,
+      normalMap: woodRimTex.normalMap,
+      normalScale: new THREE.Vector2(0.28, 0.28),
+      roughnessMap: woodRimTex.roughnessMap,
       roughness: 0.72,
       metalness: 0.02
     });
@@ -3750,9 +4172,24 @@
     const woodHandleMat = new THREE.MeshStandardMaterial({
       map: woodHandleTex.map,
       normalMap: woodHandleTex.normalMap,
-      normalScale: new THREE.Vector2(0.85, 0.85),
+      normalScale: new THREE.Vector2(0.32, 0.32),
       roughnessMap: woodHandleTex.roughnessMap,
-      roughness: 0.74,
+      roughness: 0.76,
+      metalness: 0.02
+    });
+
+    const brassMat = new THREE.MeshStandardMaterial({
+      map: brassTex.map,
+      roughnessMap: brassTex.roughnessMap,
+      roughness: 0.28,
+      metalness: 0.84
+    });
+
+    const leatherMat = new THREE.MeshStandardMaterial({
+      map: leatherTex.map,
+      normalMap: leatherTex.normalMap,
+      normalScale: new THREE.Vector2(0.85, 0.85),
+      roughness: 0.78,
       metalness: 0.02
     });
 
@@ -3778,15 +4215,27 @@
     const steelMat = new THREE.MeshStandardMaterial({
       map: steelTex.map,
       roughnessMap: steelTex.roughnessMap,
-      roughness: 0.24,
-      metalness: 0.92
+      roughness: 0.22,
+      metalness: 0.94
     });
 
-    const ceramicMat = new THREE.MeshStandardMaterial({
+    const bladeSteelMat = new THREE.MeshPhysicalMaterial({
+      map: steelTex.map,
+      roughnessMap: steelTex.roughnessMap,
+      color: new THREE.Color(0xeef2f6),
+      roughness: 0.14,
+      metalness: 0.96,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.10
+    });
+
+    const ceramicMat = new THREE.MeshPhysicalMaterial({
       map: ceramicTex.map,
       normalMap: ceramicTex.normalMap,
       normalScale: new THREE.Vector2(0.7, 0.7),
-      roughness: 0.56,
+      roughness: 0.44,
+      clearcoat: 0.32,
+      clearcoatRoughness: 0.34,
       metalness: 0.06
     });
 
@@ -3799,8 +4248,24 @@
     });
 
     // ---------------------------------------------------------
-    // 5. BUILD PIZZA, ARTISAN WOOD PEEL, SLATE TABLE & PROPS
+    // 5. BUILD PIZZA, ARTISAN WALNUT & BRASS PLATTER, SLATE TABLE & PROPS
     // ---------------------------------------------------------
+    // Single-source-of-truth ground & board elevations (zero floating, zero z-fighting!)
+    const TABLE_Y = -0.268;
+    const BOARD_HEIGHT = 0.179;
+    const BOARD_TOP_Y = TABLE_Y + BOARD_HEIGHT; // -0.089 (snugly cushions flat dough bottom -0.088 ± 0.003!)
+
+    function makeSoftShadowTex(innerAlpha = 0.68, midStop = 0.56, midAlpha = 0.28) {
+      const c = makeCanvas(256);
+      const g = c.ctx.createRadialGradient(128, 128, 18, 128, 128, 124);
+      g.addColorStop(0, `rgba(0,0,0,${innerAlpha})`);
+      g.addColorStop(midStop, `rgba(0,0,0,${midAlpha})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.ctx.fillStyle = g;
+      c.ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c.c);
+    }
+
     const pizzaWorld = new THREE.Group();
     // Angled so the open cheese-pull valley faces the camera in rich 3/4 hero profile (never hidden behind the outer crust!)
     pizzaWorld.rotation.y = 0.46;
@@ -3808,38 +4273,73 @@
     // Attach warm valley bounce light to pizzaWorld so it stays locked to the cheese pull during auto-rotation!
     pizzaWorld.add(meltGlow);
 
-    // Honed Dark Basalt / Slate Pizzeria Tabletop with radial fade & semolina flour ring
+    // Honed Dark Basalt / Slate Pizzeria Tabletop with radial fade & delicate semolina flour ring
     const tableMesh = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), slateTableMat);
     tableMesh.rotation.x = -Math.PI / 2;
-    tableMesh.position.y = -0.262;
+    tableMesh.position.y = TABLE_Y;
     tableMesh.receiveShadow = true;
     pizzaWorld.add(tableMesh);
 
+    // peelGroup origin sits EXACTLY flush on TABLE_Y so local y=0.000 touches the basalt stone!
     const peelGroup = new THREE.Group();
-    peelGroup.position.y = -0.175;
+    peelGroup.position.y = TABLE_Y;
     pizzaWorld.add(peelGroup);
 
-    // Lathe wooden board WITH sculpted recessed juice groove (zero untextured torus!)
-    const boardMesh = new THREE.Mesh(createWoodPeelBoardGeo(), woodMat);
+    // Sculpted Solid Walnut Serving Platter (group 0: planar deck/groove/plinth, group 1: wrapped curved side rim)
+    const boardMesh = new THREE.Mesh(createWoodPeelBoardGeo(), [woodMat, woodRimMat]);
     boardMesh.receiveShadow = true;
     boardMesh.castShadow = true;
     peelGroup.add(boardMesh);
 
+    // Precision Brushed Champagne-Brass Inlay Ring flush-seated on the upper shoulder (r = 2.742..2.780)
+    const brassRingPts = [
+      new THREE.Vector2(2.742, 0.175),
+      new THREE.Vector2(2.780, 0.175),
+      new THREE.Vector2(2.780, 0.1805),
+      new THREE.Vector2(2.774, 0.1825),
+      new THREE.Vector2(2.748, 0.1825),
+      new THREE.Vector2(2.742, 0.1805),
+      new THREE.Vector2(2.742, 0.175)
+    ];
+    const brassRingMesh = new THREE.Mesh(createOutwardLathe(brassRingPts, 112), brassMat);
+    brassRingMesh.castShadow = true;
+    brassRingMesh.receiveShadow = true;
+    peelGroup.add(brassRingMesh);
+
+    // Scattered micro baked bread crumbs nestled strictly inside the carved juice & crumb groove
+    {
+      const crumbRand = mulberry32(4219);
+      const crumbGeo = new THREE.IcosahedronGeometry(0.017, 1);
+      for (let i = 0; i < 24; i++) {
+        const biasCavity = i < 11 ? (crumbRand() - 0.5) * 1.15 : crumbRand() * Math.PI * 2;
+        const rad = 2.605 + crumbRand() * 0.052;
+        const cr = new THREE.Mesh(crumbGeo, doughMat);
+        cr.position.set(Math.cos(biasCavity) * rad, 0.155, Math.sin(biasCavity) * rad);
+        cr.scale.set(0.75 + crumbRand() * 0.75, 0.42 + crumbRand() * 0.25, 0.75 + crumbRand() * 0.65);
+        cr.rotation.set(crumbRand() * 3, crumbRand() * 3, crumbRand() * 3);
+        cr.receiveShadow = true;
+        peelGroup.add(cr);
+      }
+    }
+
+    // Ergonomic Tapered Paddle Handle aligned EXACTLY radially along HANDLE_ANGLE (zero skew/gap!)
+    const HANDLE_ANGLE = Math.atan2(-1.05, -2.35);
+    const HANDLE_START_R = 2.68;
     const handleShape = new THREE.Shape();
     handleShape.moveTo(-0.34, 0);
     handleShape.lineTo(0.34, 0);
-    handleShape.quadraticCurveTo(0.28, 0.72, 0.24, 1.48);
-    handleShape.quadraticCurveTo(0, 1.72, -0.24, 1.48);
-    handleShape.quadraticCurveTo(-0.28, 0.72, -0.34, 0);
+    handleShape.quadraticCurveTo(0.28, 0.70, 0.24, 1.44);
+    handleShape.quadraticCurveTo(0, 1.66, -0.24, 1.44);
+    handleShape.quadraticCurveTo(-0.28, 0.70, -0.34, 0);
     const hole = new THREE.Path();
-    hole.absarc(0, 1.26, 0.095, 0, Math.PI * 2, true);
+    hole.absarc(0, 1.24, 0.095, 0, Math.PI * 2, true);
     handleShape.holes.push(hole);
 
     const handleGeo = new THREE.ExtrudeGeometry(handleShape, {
-      depth: 0.11,
+      depth: 0.072,
       bevelEnabled: true,
-      bevelThickness: 0.025,
-      bevelSize: 0.025,
+      bevelThickness: 0.016,
+      bevelSize: 0.020,
       bevelSegments: 4
     });
     // Map normalized UVs along local handle shape BEFORE rotating so pyrography stamp reads cleanly on handle top!
@@ -3847,67 +4347,332 @@
       const hp = handleGeo.attributes.position;
       const hu = handleGeo.attributes.uv;
       for (let i = 0; i < hp.count; i++) {
-        hu.setXY(i, THREE.MathUtils.clamp(hp.getX(i) / 0.72 + 0.5, 0, 1), THREE.MathUtils.clamp(hp.getY(i) / 1.72, 0, 1));
+        hu.setXY(i, THREE.MathUtils.clamp(hp.getX(i) / 0.72 + 0.5, 0, 1), THREE.MathUtils.clamp(hp.getY(i) / 1.66, 0, 1));
       }
     }
-    handleGeo.rotateX(Math.PI / 2);
-    handleGeo.rotateY(-Math.PI * 0.68);
+    handleGeo.rotateX(Math.PI / 2); // local +Y -> +Z, local Z [-0.016..0.088] -> Y [-0.088..+0.016]
+    const handleAssembly = new THREE.Group();
+    // Exact radial alignment: rotateY(Math.PI/2 - HANDLE_ANGLE) maps local +Z onto (cos(a), 0, sin(a))
+    handleAssembly.rotation.y = Math.PI / 2 - HANDLE_ANGLE;
+    handleAssembly.position.set(Math.cos(HANDLE_ANGLE) * HANDLE_START_R, 0.0, Math.sin(HANDLE_ANGLE) * HANDLE_START_R);
+    peelGroup.add(handleAssembly);
+
     const handleMesh = new THREE.Mesh(handleGeo, woodHandleMat);
-    // Slightly recessed vertically vs board top/bottom so overlapping join never z-fights!
-    handleMesh.scale.set(1, 0.92, 1);
-    handleMesh.position.set(-2.35, 0.050, -1.05);
+    // Cleanly stepped inside board wall [y = 0.062..0.166] -> ZERO z-fighting with top deck (0.179) or bottom (0.000)!
+    handleMesh.position.y = 0.150;
     handleMesh.castShadow = true;
     handleMesh.receiveShadow = true;
-    peelGroup.add(handleMesh);
+    handleAssembly.add(handleMesh);
 
-    // Subtle artisan tabletop props placed STRICTLY outside the peel board (r > 3.15) and clear of handle (-156°) & slice cavity (0°)!
+    // Brushed Brass Bolster Ferrule Collar joining handle cleanly to walnut rim + twin domed brass rivets
+    const ferruleShape = new THREE.Shape();
+    ferruleShape.moveTo(-0.355, 0);
+    ferruleShape.lineTo(0.355, 0);
+    ferruleShape.lineTo(0.340, 0.16);
+    ferruleShape.lineTo(-0.340, 0.16);
+    ferruleShape.closePath();
+    const ferruleGeo = new THREE.ExtrudeGeometry(ferruleShape, {
+      depth: 0.082,
+      bevelEnabled: true,
+      bevelThickness: 0.014,
+      bevelSize: 0.014,
+      bevelSegments: 3
+    });
+    ferruleGeo.rotateX(Math.PI / 2);
+    const ferruleMesh = new THREE.Mesh(ferruleGeo, brassMat);
+    ferruleMesh.position.set(0, 0.155, 0.21);
+    ferruleMesh.castShadow = true;
+    ferruleMesh.receiveShadow = true;
+    handleAssembly.add(ferruleMesh);
+
+    // Twin domed brass rivets snugly tucked beside the bolster collar (clean breathing room before FORNO VERO stamp!)
+    const rivetGeo = new THREE.SphereGeometry(0.033, 16, 12);
+    [0.39, 0.49].forEach((rz) => {
+      const rv = new THREE.Mesh(rivetGeo, brassMat);
+      rv.scale.set(1, 0.42, 1);
+      rv.position.set(0, 0.168, rz);
+      rv.castShadow = true;
+      handleAssembly.add(rv);
+    });
+
+    // Aged Cognac Leather Hanging Loop threaded through handle eyelet & resting cleanly on slate table (y=0.015 bottom at 0.000)
+    const leatherCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.02, 0.152, 1.32),
+      new THREE.Vector3(-0.05, 0.128, 1.49),
+      new THREE.Vector3(-0.09, 0.052, 1.69),
+      new THREE.Vector3(-0.05, 0.015, 1.88),
+      new THREE.Vector3(0.06, 0.015, 1.92),
+      new THREE.Vector3(0.11, 0.048, 1.72),
+      new THREE.Vector3(0.05, 0.072, 1.49),
+      new THREE.Vector3(0.02, 0.078, 1.32)
+    ]);
+    const leatherLoopMesh = new THREE.Mesh(new THREE.TubeGeometry(leatherCurve, 40, 0.015, 10, false), leatherMat);
+    leatherLoopMesh.castShadow = true;
+    leatherLoopMesh.receiveShadow = true;
+    handleAssembly.add(leatherLoopMesh);
+
+    // Subtle brass clasp binding the leather loop near the eyelet
+    const claspMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.055, 16), brassMat);
+    claspMesh.rotation.x = Math.PI / 2 - 0.18;
+    claspMesh.position.set(0.0, 0.104, 1.50);
+    handleAssembly.add(claspMesh);
+
+    // Soft ambient occlusion contact shadow beneath the wooden handle & leather loop on slate table
+    const handleShadowTex = makeSoftShadowTex(0.56, 0.58, 0.22);
+    const handleShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.18, 2.35),
+      new THREE.MeshBasicMaterial({ map: handleShadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })
+    );
+    handleShadow.rotation.x = -Math.PI / 2;
+    handleShadow.position.set(0, 0.0022, 1.05);
+    handleAssembly.add(handleShadow);
+
+    // Soft ambient occlusion contact shadow beneath the recessed pedestal foot plinth + wide overhang reveal
+    const boardShadowTex = makeSoftShadowTex(0.76, 0.54, 0.34);
+    const shadowDisc = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.05, 7.05),
+      new THREE.MeshBasicMaterial({ map: boardShadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })
+    );
+    shadowDisc.rotation.x = -Math.PI / 2;
+    shadowDisc.position.y = TABLE_Y + 0.0018;
+    pizzaWorld.add(shadowDisc);
+
+    // Subtle artisan tabletop props placed STRICTLY outside the platter (r > 3.22) and clear of handle & slice cavity!
     const propsGroup = new THREE.Group();
     pizzaWorld.add(propsGroup);
 
-    // 5A. Folded Cream Linen Napkin + Brushed Steel Rotary Pizza Cutter (front-left on table)
-    const napkinGeo = new THREE.BoxGeometry(1.42, 0.045, 2.08, 8, 1, 8);
+    // 5A. Soft Folded Cream Linen Napkin + Upgraded Beveled Stainless Rotary Pizza Cutter (strictly seated ON napkin, zero clipping!)
+    const napShape = new THREE.Shape();
+    const nw = 0.72, nl = 1.04, nr = 0.08;
+    napShape.moveTo(-nw + nr, -nl);
+    napShape.lineTo(nw - nr, -nl);
+    napShape.quadraticCurveTo(nw, -nl, nw, -nl + nr);
+    napShape.lineTo(nw, nl - nr);
+    napShape.quadraticCurveTo(nw, nl, nw - nr, nl);
+    napShape.lineTo(-nw + nr, nl);
+    napShape.quadraticCurveTo(-nw, nl, -nw, nl - nr);
+    napShape.lineTo(-nw, -nl + nr);
+    napShape.quadraticCurveTo(-nw, -nl, -nw + nr, -nl);
+
+    const napkinGeo = new THREE.ExtrudeGeometry(napShape, {
+      depth: 0.020,
+      bevelEnabled: true,
+      bevelThickness: 0.005,
+      bevelSize: 0.008,
+      bevelSegments: 3
+    });
+    napkinGeo.rotateX(Math.PI / 2); // thickness y in [-0.025, +0.005] -> total 0.030
     {
       const np = napkinGeo.attributes.position;
+      const nu = napkinGeo.attributes.uv;
       for (let i = 0; i < np.count; i++) {
         const x = np.getX(i), y = np.getY(i), z = np.getZ(i);
-        const fold = Math.sin(z * 2.2) * 0.008 + Math.cos(x * 3.1) * 0.005;
-        np.setY(i, y + (y > 0 ? fold : 0));
+        // Subtle organic cloth drape ONLY on top face, flat flush on bottom!
+        const fold = y > -0.008 ? (Math.sin(z * 2.2) * 0.003 + Math.cos(x * 3.0) * 0.002) : 0;
+        np.setY(i, y + 0.025 + fold); // bottom sits at local y = 0.000, top at ~0.030..0.035
+        nu.setXY(i, x / (nw * 2) + 0.5, z / (nl * 2) + 0.5);
       }
       napkinGeo.computeVertexNormals();
     }
     const napkinMesh = new THREE.Mesh(napkinGeo, linenMat);
-    napkinMesh.position.set(-2.12, -0.238, 3.16);
+    napkinMesh.position.set(-2.14, TABLE_Y + 0.001, 3.22);
     napkinMesh.rotation.y = 0.62;
     napkinMesh.castShadow = true;
     napkinMesh.receiveShadow = true;
     propsGroup.add(napkinMesh);
 
+    const napkinShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.92, 2.54),
+      new THREE.MeshBasicMaterial({ map: makeSoftShadowTex(0.50, 0.58, 0.18), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })
+    );
+    napkinShadow.rotation.x = -Math.PI / 2;
+    napkinShadow.rotation.z = -0.62;
+    napkinShadow.position.set(-2.14, TABLE_Y + 0.0014, 3.22);
+    propsGroup.add(napkinShadow);
+
+    // Authentic Forged-Steel & Turned-Walnut Artisan Rotary Pizza & Cheese Cutter (seated cleanly ON napkin!)
     const cutterGroup = new THREE.Group();
-    cutterGroup.position.set(-2.08, -0.212, 3.16);
-    cutterGroup.rotation.set(0, 2.38, 0);
-    // Flat-resting stainless rotary pizza cutter wheel (no ground clipping!)
-    const wheelMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.022, 36), steelMat);
-    wheelMesh.position.set(0, 0.028, 0);
+    cutterGroup.position.set(-2.08, TABLE_Y + 0.032, 3.20);
+    cutterGroup.rotation.set(0, 2.34, 0);
+
+    // 1. Hollow-ground sharp beveled stainless rotary wheel (r = 0.36, gleaming V-edge bevel, bottom at y = 0.000)
+    const wheelPts = [
+      new THREE.Vector2(0.000, 0.006),
+      new THREE.Vector2(0.115, 0.006),
+      new THREE.Vector2(0.135, 0.002),
+      new THREE.Vector2(0.285, 0.002),
+      new THREE.Vector2(0.325, 0.006),
+      new THREE.Vector2(0.362, 0.012),
+      new THREE.Vector2(0.362, 0.014),
+      new THREE.Vector2(0.325, 0.020),
+      new THREE.Vector2(0.285, 0.024),
+      new THREE.Vector2(0.135, 0.024),
+      new THREE.Vector2(0.115, 0.020),
+      new THREE.Vector2(0.000, 0.020)
+    ];
+    const wheelMesh = new THREE.Mesh(createOutwardLathe(wheelPts, 64), bladeSteelMat);
     wheelMesh.castShadow = true;
     wheelMesh.receiveShadow = true;
     cutterGroup.add(wheelMesh);
-    const axleMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.066, 16), steelMat);
-    axleMesh.position.set(0, 0.036, 0);
-    cutterGroup.add(axleMesh);
-    const guardMesh = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.032, 0.44), steelMat);
-    guardMesh.position.set(0, 0.062, -0.26);
-    guardMesh.rotation.x = -0.05;
-    guardMesh.castShadow = true;
-    cutterGroup.add(guardMesh);
-    const cutterHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.064, 0.92, 18), woodMat);
-    cutterHandle.rotation.x = Math.PI / 2 - 0.02;
-    cutterHandle.position.set(0, 0.072, -0.90);
+
+    // 2. Stepped bearing collar & domed brushed-brass center axle rivet cap
+    const bearingWasher = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.095, 0.028, 28), steelMat);
+    bearingWasher.position.set(0, 0.021, 0);
+    bearingWasher.castShadow = true;
+    cutterGroup.add(bearingWasher);
+
+    const axleCap = new THREE.Mesh(new THREE.SphereGeometry(0.052, 20, 14), brassMat);
+    axleCap.scale.set(1, 0.45, 1);
+    axleCap.position.set(0, 0.044, 0);
+    axleCap.castShadow = true;
+    cutterGroup.add(axleCap);
+
+    // 3. Forged twin-sided forked yoke arm clamping hub & sweeping cleanly over blade edge toward handle
+    const yokeShape = new THREE.Shape();
+    yokeShape.moveTo(-0.078, -0.020);
+    yokeShape.quadraticCurveTo(-0.092, 0.14, -0.058, 0.34);
+    yokeShape.lineTo(-0.052, 0.46);
+    yokeShape.lineTo(0.052, 0.46);
+    yokeShape.lineTo(0.058, 0.34);
+    yokeShape.quadraticCurveTo(0.092, 0.14, 0.078, -0.020);
+    yokeShape.quadraticCurveTo(0.0, -0.088, -0.078, -0.020);
+    const yokeGeo = new THREE.ExtrudeGeometry(yokeShape, {
+      depth: 0.016,
+      bevelEnabled: true,
+      bevelThickness: 0.006,
+      bevelSize: 0.006,
+      bevelSegments: 3
+    });
+    yokeGeo.rotateX(-Math.PI / 2); // local +Y -> -Z (toward handle)
+    const topYoke = new THREE.Mesh(yokeGeo, bladeSteelMat);
+    topYoke.position.set(0, 0.036, 0);
+    topYoke.castShadow = true;
+    topYoke.receiveShadow = true;
+    cutterGroup.add(topYoke);
+
+    // Underside fork strap completing realistic dual-side blade mount (sits cleanly above linen)
+    const botYoke = new THREE.Mesh(yokeGeo, steelMat);
+    botYoke.position.set(0, 0.002, 0);
+    botYoke.scale.set(0.86, 0.42, 0.94);
+    cutterGroup.add(botYoke);
+
+    // Subtle gooseneck riser bridge joining top yoke to thumb guard
+    const neckPts = [
+      new THREE.Vector3(0, 0.044, -0.34),
+      new THREE.Vector3(0, 0.058, -0.40),
+      new THREE.Vector3(0, 0.080, -0.46),
+      new THREE.Vector3(0, 0.086, -0.52)
+    ];
+    const neckMesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(neckPts), 16, 0.034, 12, false), bladeSteelMat);
+    neckMesh.scale.set(1.25, 0.65, 1.0);
+    neckMesh.castShadow = true;
+    cutterGroup.add(neckMesh);
+
+    // 4. Sculpted Curved Stainless Finger/Thumb Safety Guard Flange (signature real pizza-cutter silhouette!)
+    const guardShape = new THREE.Shape();
+    guardShape.moveTo(-0.195, -0.04);
+    guardShape.quadraticCurveTo(0, 0.085, 0.195, -0.04);
+    guardShape.quadraticCurveTo(0.205, -0.085, 0.155, -0.095);
+    guardShape.quadraticCurveTo(0, -0.025, -0.155, -0.095);
+    guardShape.quadraticCurveTo(-0.205, -0.085, -0.195, -0.04);
+    const guardGeo = new THREE.ExtrudeGeometry(guardShape, {
+      depth: 0.024,
+      bevelEnabled: true,
+      bevelThickness: 0.007,
+      bevelSize: 0.007,
+      bevelSegments: 3
+    });
+    guardGeo.rotateY(Math.PI);
+    const guardShield = new THREE.Mesh(guardGeo, bladeSteelMat);
+    guardShield.position.set(0, 0.098, -0.435);
+    guardShield.rotation.x = 0.24;
+    guardShield.castShadow = true;
+    guardShield.receiveShadow = true;
+    cutterGroup.add(guardShield);
+
+    // 5. Turned Champagne-Brass Bolster Collar Ferrule (seamless steel-to-wood transition!)
+    const ferrulePts = [
+      new THREE.Vector2(0.000, 0.000),
+      new THREE.Vector2(0.068, 0.000),
+      new THREE.Vector2(0.075, 0.022),
+      new THREE.Vector2(0.076, 0.090),
+      new THREE.Vector2(0.071, 0.115),
+      new THREE.Vector2(0.000, 0.115)
+    ];
+    const cutterFerrule = new THREE.Mesh(createOutwardLathe(ferrulePts, 28), brassMat);
+    cutterFerrule.rotation.x = -Math.PI / 2;
+    cutterFerrule.position.set(0, 0.076, -0.465);
+    cutterFerrule.castShadow = true;
+    cutterGroup.add(cutterFerrule);
+
+    // 6. Ergonomic Lathe-Turned Italian Walnut Handle (palm swell, tapered neck, rounded heel!)
+    const cHandlePts = [
+      new THREE.Vector2(0.000, 0.000),
+      new THREE.Vector2(0.069, 0.000),
+      new THREE.Vector2(0.066, 0.110),
+      new THREE.Vector2(0.076, 0.240),
+      new THREE.Vector2(0.088, 0.420),
+      new THREE.Vector2(0.086, 0.560),
+      new THREE.Vector2(0.074, 0.670),
+      new THREE.Vector2(0.056, 0.720),
+      new THREE.Vector2(0.000, 0.730)
+    ];
+    const cutterHandle = new THREE.Mesh(createOutwardLathe(cHandlePts, 32), woodRimMat);
+    cutterHandle.rotation.x = -Math.PI / 2;
+    cutterHandle.position.set(0, 0.076, -0.575);
     cutterHandle.castShadow = true;
     cutterHandle.receiveShadow = true;
     cutterGroup.add(cutterHandle);
+
+    // Twin tiny domed brass rivets on handle neck top (authentic riveted chef tool craft!)
+    [-0.64, -0.78].forEach((rz) => {
+      const hr = new THREE.Mesh(new THREE.SphereGeometry(0.017, 14, 10), brassMat);
+      hr.scale.set(1, 0.45, 1);
+      hr.position.set(0, 0.149 + (rz === -0.78 ? 0.007 : 0), rz);
+      cutterGroup.add(hr);
+    });
+
+    // 7. Polished Brass Butt Cap + Hanging Ring Loop
+    const buttCapPts = [
+      new THREE.Vector2(0.000, 0.000),
+      new THREE.Vector2(0.057, 0.000),
+      new THREE.Vector2(0.054, 0.028),
+      new THREE.Vector2(0.036, 0.048),
+      new THREE.Vector2(0.000, 0.052)
+    ];
+    const buttCap = new THREE.Mesh(createOutwardLathe(buttCapPts, 24), brassMat);
+    buttCap.rotation.x = -Math.PI / 2;
+    buttCap.position.set(0, 0.076, -1.292);
+    buttCap.castShadow = true;
+    cutterGroup.add(buttCap);
+
+    const hangRing = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.011, 10, 24), bladeSteelMat);
+    hangRing.rotation.x = Math.PI / 2;
+    hangRing.position.set(0, 0.074, -1.365);
+    hangRing.castShadow = true;
+    cutterGroup.add(hangRing);
+
     propsGroup.add(cutterGroup);
 
-    // 5B. Speckled Stoneware Ceramic Ramekin filled with Glossy Crimson Chili Oil (front-right clear of slice)
+    // Elongated soft contact AO shadow beneath rotary wheel & ergonomic handle on linen cloth
+    const cutterShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.86, 0.86),
+      new THREE.MeshBasicMaterial({ map: makeSoftShadowTex(0.46, 0.50, 0.16), transparent: true, depthWrite: false })
+    );
+    cutterShadow.rotation.x = -Math.PI / 2;
+    cutterShadow.position.set(-2.08, TABLE_Y + 0.0308, 3.20);
+    propsGroup.add(cutterShadow);
+
+    const cutterHandleShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.42, 1.18),
+      new THREE.MeshBasicMaterial({ map: makeSoftShadowTex(0.38, 0.52, 0.12), transparent: true, depthWrite: false })
+    );
+    cutterHandleShadow.rotation.x = -Math.PI / 2;
+    cutterHandleShadow.rotation.z = -2.34;
+    cutterHandleShadow.position.set(-2.08 - Math.sin(2.34) * 0.72, TABLE_Y + 0.0308, 3.20 - Math.cos(2.34) * 0.72);
+    propsGroup.add(cutterHandleShadow);
+
+    // 5B. Speckled Stoneware Ceramic Ramekin filled with Glossy Crimson Chili Oil (flush + dedicated contact shadow!)
     const ramekinPts = [
       new THREE.Vector2(0.0, 0.0),
       new THREE.Vector2(0.34, 0.0),
@@ -3919,8 +4684,8 @@
       new THREE.Vector2(0.0, 0.08)
     ];
     const ramekinGroup = new THREE.Group();
-    ramekinGroup.position.set(2.26, -0.260, 2.74);
-    const ramekinMesh = new THREE.Mesh(new THREE.LatheGeometry(ramekinPts, 32), ceramicMat);
+    ramekinGroup.position.set(2.30, TABLE_Y + 0.001, 2.78);
+    const ramekinMesh = new THREE.Mesh(createOutwardLathe(ramekinPts, 36), ceramicMat);
     ramekinMesh.castShadow = true;
     ramekinMesh.receiveShadow = true;
     ramekinGroup.add(ramekinMesh);
@@ -3931,35 +4696,43 @@
     ramekinGroup.add(oilDisc);
     propsGroup.add(ramekinGroup);
 
-    // 5C. Fresh spare basil leaves resting cleanly on slate tabletop
+    const ramekinShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.36, 1.36),
+      new THREE.MeshBasicMaterial({ map: makeSoftShadowTex(0.68, 0.50, 0.22), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })
+    );
+    ramekinShadow.rotation.x = -Math.PI / 2;
+    ramekinShadow.position.set(2.30, TABLE_Y + 0.0016, 2.78);
+    propsGroup.add(ramekinShadow);
+
+    // 5C. Fresh spare basil leaves lying naturally FLUSH on slate tabletop (zero floating, zero sinking!)
+    const leafShadowTex = makeSoftShadowTex(0.46, 0.48, 0.14);
     [
-      { x: 0.92, z: 3.16, rotY: 0.4, s: 1.05 },
-      { x: 1.28, z: 2.98, rotY: 1.9, s: 0.88 }
+      { x: 0.94, z: 3.16, rotY: 0.4, s: 1.05 },
+      { x: 1.32, z: 2.98, rotY: 1.9, s: 0.88 }
     ].forEach((bl, idx) => {
-      const spLeaf = new THREE.Mesh(createDetailedBasilLeafGeo(10 + idx), basilMat);
+      const leafGeo = createDetailedBasilLeafGeo(10 + idx);
+      // Flatten vertical arch gently so the leaf rests naturally on a hard stone table
+      leafGeo.scale(1.0, 0.34, 1.0);
+      leafGeo.computeBoundingBox();
+      leafGeo.translate(0, -leafGeo.boundingBox.min.y, 0);
+      leafGeo.computeVertexNormals();
+      const spLeaf = new THREE.Mesh(leafGeo, basilMat);
       spLeaf.scale.setScalar(bl.s);
-      spLeaf.position.set(bl.x, -0.252, bl.z);
+      spLeaf.position.set(bl.x, TABLE_Y + 0.002, bl.z);
       spLeaf.rotation.y = bl.rotY;
       spLeaf.castShadow = true;
       spLeaf.receiveShadow = true;
       propsGroup.add(spLeaf);
-    });
 
-    // Soft ambient occlusion contact shadow beneath the wooden peel (right above slate table)
-    const sCan = makeCanvas(256);
-    const sg = sCan.ctx.createRadialGradient(128, 128, 24, 128, 128, 124);
-    sg.addColorStop(0, 'rgba(0,0,0,0.62)');
-    sg.addColorStop(0.62, 'rgba(0,0,0,0.22)');
-    sg.addColorStop(1, 'rgba(0,0,0,0)');
-    sCan.ctx.fillStyle = sg;
-    sCan.ctx.fillRect(0, 0, 256, 256);
-    const shadowDisc = new THREE.Mesh(
-      new THREE.PlaneGeometry(7.2, 7.2),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sCan.c), transparent: true, depthWrite: false })
-    );
-    shadowDisc.rotation.x = -Math.PI / 2;
-    shadowDisc.position.y = -0.258;
-    pizzaWorld.add(shadowDisc);
+      const lSh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.56 * bl.s, 0.62 * bl.s),
+        new THREE.MeshBasicMaterial({ map: leafShadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })
+      );
+      lSh.rotation.x = -Math.PI / 2;
+      lSh.rotation.z = -bl.rotY;
+      lSh.position.set(bl.x, TABLE_Y + 0.0015, bl.z);
+      propsGroup.add(lSh);
+    });
 
     const baseGroup = new THREE.Group();
     const sliceGroup = new THREE.Group();
@@ -3972,6 +4745,35 @@
     const sliceStart = -SLICE_HALF_ANGLE + CUT_GAP;
     const sliceEnd = SLICE_HALF_ANGLE - CUT_GAP;
     const doughMats = [doughMat, doughCrumbMat];
+
+    // Grounded Pizza-to-Board AO Contact Shadows (locks crust visually to the walnut deck, slice shadow fades as pulled!)
+    const pizzaBoardShadowTex = makeSoftShadowTex(0.68, 0.72, 0.34);
+    function makeWedgeBoardShadow(startAng, endAng, opacity = 0.65) {
+      const geo = new THREE.CircleGeometry(2.60, 64, startAng, endAng - startAng);
+      // CircleGeometry lies in XY and rotates around X by -PI/2 -> maps theta (x=cos,y=sin) to (x=cos,z=-sin), so flip Y via rotateX(+PI/2)
+      geo.rotateX(Math.PI / 2);
+      const pos = geo.attributes.position;
+      const uv = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        uv.setXY(i, pos.getX(i) / 5.2 + 0.5, pos.getZ(i) / 5.2 + 0.5);
+      }
+      const mat = new THREE.MeshBasicMaterial({
+        map: pizzaBoardShadowTex,
+        transparent: true,
+        opacity,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        side: THREE.DoubleSide
+      });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.y = BOARD_TOP_Y + 0.0016;
+      return m;
+    }
+    const baseBoardShadow = makeWedgeBoardShadow(baseStart, baseEnd, 0.72);
+    pizzaWorld.add(baseBoardShadow);
+    const sliceBoardShadow = makeWedgeBoardShadow(sliceStart, sliceEnd, 0.68);
+    pizzaWorld.add(sliceBoardShadow);
 
     function sauceBotYFn(rNorm, theta) {
       const maxR = sauceOuterR(theta);
@@ -4379,9 +5181,9 @@
     const cheeseDynamicsGroup = new THREE.Group();
     pizzaWorld.add(cheeseDynamicsGroup);
 
-    const COL_ROOT = new THREE.Color(0xde9d2c);   // Exact match to rich golden baked cheese pool
-    const COL_NECK = new THREE.Color(0xefc058);   // Warm melted butter lip transition
-    const COL_CORE = new THREE.Color(0xfce69c);   // Silky luminous stretched mozzarella waist
+    const COL_ROOT = new THREE.Color(0xe6a638);   // Seamless match to baked golden mozzarella pool
+    const COL_NECK = new THREE.Color(0xf4c864);   // Soft melted butter transition
+    const COL_CORE = new THREE.Color(0xfff2ba);   // Silky warm creamy stretched mozzarella
     const _tmpCol = new THREE.Color();
 
     function writeCheeseGradientColors(colorAttr, iRing, totalRings, ringVerts) {
@@ -4450,14 +5252,14 @@
         if (r <= chR) return cheeseTopYAtXZ(x, z) + 0.004;
         return doughTopYAtXZ(x, z) + 0.012;
       }
-      // Over the open triangular cut cavity -> strictly clear of wooden peel board top (-0.095)!
-      return -0.065;
+      // Over the open triangular cut cavity -> strictly clear of walnut platter deck (-0.089)!
+      return -0.060;
     }
 
-    // A. Lush Pillowy Molten Cut-Edge Root Cushion (completely rounds & hides sharp flat cut edge!)
-    function createCheeseEdgeCollar(rayAngle, outSign, rStart, rEnd) {
-      const segLen = 32;
-      const segArc = 14;
+    // A. Smooth Rounded Molten Cut-Edge Lip (hugs ONLY the cheese edge cleanly — ZERO jagged fangs hanging below dough!)
+    function createCheeseEdgeCollar(rayAngle, outSign, rStart, rEnd, isSliceEdge = false) {
+      const segLen = 36;
+      const segArc = 16;
       const positions = [];
       const uvs = [];
       const indices = [];
@@ -4473,27 +5275,28 @@
         const ex = Math.cos(rayAngle) * r;
         const ez = Math.sin(rayAngle) * r;
         const yEdge = cheeseTopYAtXZ(ex, ez);
-        const scallop = (0.018 + Math.sin(u * Math.PI * 5.0 + outSign) * 0.011 + Math.cos(u * Math.PI * 9.0) * 0.006) * endTaper;
-        const backDist = 0.24 * (0.45 + 0.55 * endTaper);
+        const gentleWave = Math.sin(u * Math.PI * 3.0 + outSign * 0.7) * 0.008 * endTaper;
+        // Strictly capped drop keeps the melted lip smoothly ABOVE the bread crumb wall bottom!
+        const dropH = (isSliceEdge ? 0.044 : 0.040) * endTaper + Math.max(0, gentleWave) * 0.6;
+        const backDist = 0.22 * (0.45 + 0.55 * endTaper);
 
         for (let j = 0; j <= segArc; j++) {
-          const v = j / segArc; // 0 = flush on cheese top inward, 0.55 = rounded crest right over cut edge, 1 = tucked softly down
+          const v = j / segArc;
           let px, py, pz;
-          if (v <= 0.58) {
-            const tv = v / 0.58;
+          if (v <= 0.50) {
+            const tv = v / 0.50;
             const d = THREE.MathUtils.lerp(backDist, 0.0, tv);
             px = ex + inDirX * d;
             pz = ez + inDirZ * d;
             const surfY = cheeseTopYAtXZ(px, pz);
-            // Smooth feathered swell emerging invisibly out of cheese top surface
-            const swell = THREE.MathUtils.smoothstep(tv, 0.0, 0.92) * (0.022 + scallop * 0.35) * endTaper;
-            py = surfY - 0.002 * (1 - tv) + swell;
+            const swell = THREE.MathUtils.smoothstep(tv, 0.0, 0.90) * (0.018 + gentleWave * 0.35) * endTaper;
+            py = surfY - 0.0015 * (1 - tv) + swell;
           } else {
-            const tv = (v - 0.58) / 0.42;
-            const bulge = (Math.sin(tv * Math.PI * 0.88) * 0.044 + 0.004) * endTaper;
+            const tv = (v - 0.50) / 0.50;
+            const bulge = (Math.sin(tv * Math.PI * 0.96) * (isSliceEdge ? 0.036 : 0.032) + 0.003) * endTaper;
             px = ex + outDirX * bulge;
             pz = ez + outDirZ * bulge;
-            py = yEdge + (0.022 + scallop * 0.35) * endTaper * (1 - tv * 0.95) - (0.056 + scallop * 1.1) * Math.pow(tv, 1.35) * endTaper;
+            py = yEdge + (0.018 + gentleWave * 0.35) * endTaper * (1 - tv) - dropH * Math.pow(tv, 1.15);
           }
           positions.push(px, py, pz);
           uvs.push(px / 3.9 + 0.5, pz / 3.9 + 0.5);
@@ -4507,7 +5310,6 @@
           const b = (i + 1) * stride + j;
           const c = (i + 1) * stride + (j + 1);
           const d = i * stride + (j + 1);
-          // Outward UP normal verified: outSign < 0 -> (b-a)x(d-a)=+Y; outSign > 0 -> (d-a)x(b-a)=+Y
           if (outSign < 0) indices.push(a, b, d, b, c, d);
           else indices.push(a, d, b, b, d, c);
         }
@@ -4524,16 +5326,11 @@
       return mesh;
     }
 
-    // Verified outward signs pointing INTO the open slice cavity:
-    // baseStart (+30°): out = (+sin30, 0, -cos30) => outSign = -1
-    // baseEnd   (-30°): out = (-sin-30, 0, +cos-30) => outSign = +1
-    // sliceEnd  (+30°): out = (-sin30, 0, +cos30) => outSign = +1
-    // sliceStart(-30°): out = (+sin-30, 0, -cos-30) => outSign = -1
     const collarList = [
-      { mesh: createCheeseEdgeCollar(baseStart, -1, 0.14, 1.62), parent: baseGroup },
-      { mesh: createCheeseEdgeCollar(baseEnd, +1, 0.14, 1.62), parent: baseGroup },
-      { mesh: createCheeseEdgeCollar(sliceEnd, +1, 0.14, 1.62), parent: sliceGroup, isSlice: true },
-      { mesh: createCheeseEdgeCollar(sliceStart, -1, 0.14, 1.62), parent: sliceGroup, isSlice: true }
+      { mesh: createCheeseEdgeCollar(baseStart, -1, 0.14, 1.62, false), parent: baseGroup },
+      { mesh: createCheeseEdgeCollar(baseEnd, +1, 0.14, 1.62, false), parent: baseGroup },
+      { mesh: createCheeseEdgeCollar(sliceEnd, +1, 0.14, 1.62, true), parent: sliceGroup, isSlice: true },
+      { mesh: createCheeseEdgeCollar(sliceStart, -1, 0.14, 1.62, true), parent: sliceGroup, isSlice: true }
     ];
     collarList.forEach((c) => {
       if (c.isSlice) c.mesh.userData.isSlice = true;
@@ -4619,25 +5416,25 @@
         this._p1.copy(this.sliceAnchor).applyMatrix4(sliceMatrix);
 
         const dist = this._p0.distanceTo(this._p1);
-        const velJiggle = THREE.MathUtils.clamp(pullVel * 0.08, -0.05, 0.05);
-        const sagAmp = (0.04 + dist * 0.16) * this.sagFactor * (0.55 + meltLevel * 0.45) * THREE.MathUtils.smoothstep(pullAmount, 0.04, 0.40);
+        const velJiggle = THREE.MathUtils.clamp(pullVel * 0.06, -0.036, 0.036);
 
-        // Strictly interpolated cubic control points + elastic velocity jiggle
-        this._cp1.lerpVectors(this._p0, this._p1, 0.30).addScaledVector(this.leanBias, dist * 0.08);
-        this._cp1.y = Math.max(this._p0.y + 0.008, this._cp1.y - sagAmp * 0.45 + velJiggle * 0.5);
+        // Smooth natural gravity drape: exits base cheese UP, bows softly in middle, meets slice lip tangentially from BELOW!
+        this._cp1.lerpVectors(this._p0, this._p1, 0.24).addScaledVector(this.leanBias, dist * 0.06);
+        this._cp1.y = this._p0.y + Math.max(0.08, (this._p1.y - this._p0.y) * 0.20) + velJiggle * 0.35;
 
-        this._cp2.lerpVectors(this._p0, this._p1, 0.72).addScaledVector(this.leanBias, dist * 0.08);
-        this._cp2.y = Math.max(this._p0.y + 0.020, Math.min(this._p1.y - 0.006, this._cp2.y - sagAmp * 0.35 + velJiggle));
+        this._cp2.lerpVectors(this._p0, this._p1, 0.78).addScaledVector(this.leanBias, dist * 0.06);
+        this._cp2.y = this._p0.y + Math.max(0.14, (this._p1.y - this._p0.y) * 0.62) + velJiggle;
+        this._cp2.y = Math.min(this._cp2.y, this._p1.y - 0.028);
 
-        const wobX = Math.sin(time * 0.9 + this.phase) * 0.011 * pullAmount;
-        const wobZ = Math.cos(time * 0.8 + this.phase) * 0.011 * pullAmount;
+        const wobX = Math.sin(time * 0.85 + this.phase) * 0.008 * pullAmount;
+        const wobZ = Math.cos(time * 0.78 + this.phase) * 0.008 * pullAmount;
         this._cp1.x += wobX; this._cp1.z += wobZ;
         this._cp2.x += wobX * 0.7; this._cp2.z += wobZ * 0.7;
 
         const posArr = this.geo.attributes.position.array;
         const visScale = THREE.MathUtils.smoothstep(pullAmount, 0.025, 0.16);
-        const stretchThin = THREE.MathUtils.clamp(1.06 - dist * 0.16, 0.46, 1.06);
-        const meltBulk = 0.74 + meltLevel * 0.40;
+        const stretchThin = THREE.MathUtils.clamp(1.02 - dist * 0.12, 0.56, 1.02);
+        const meltBulk = 0.78 + meltLevel * 0.30;
 
         let ptr = 0;
         let initialized = false;
@@ -4655,17 +5452,19 @@
           }
           this._tVec.crossVectors(this._tan, this._wVec).normalize();
 
-          // Smooth velvety hourglass flare with closed dome-feathered root tips (ZERO scissor-cut flat ends!)
+          // Smooth rounded cream hourglass profile WITH closed hemispherical root caps (ZERO chopped flat ends!)
           const distFromMid = Math.abs(2 * t - 1);
-          const endFlare = Math.pow(distFromMid, 1.65);
-          const rootSwell = Math.pow(distFromMid, 3.8) * 0.16;
-          const capRound = THREE.MathUtils.smoothstep(t, 0.0, 0.06) * THREE.MathUtils.smoothstep(1.0 - t, 0.0, 0.06);
-          const widthEnv = (this.waistRatio + (1 - this.waistRatio) * endFlare + rootSwell) * (0.42 + 0.58 * capRound) * stretchThin * meltBulk * visScale;
-          const thickEnv = (0.48 + 0.52 * endFlare) * (0.04 + 0.96 * capRound) * stretchThin * meltBulk * visScale;
+          const endFlare = Math.pow(distFromMid, 1.85);
+          let endCap = 1.0;
+          if (t < 0.06) endCap = Math.sqrt(Math.max(0.0, 1.0 - Math.pow((0.06 - t) / 0.06, 2)));
+          else if (t > 0.94) endCap = Math.sqrt(Math.max(0.0, 1.0 - Math.pow((t - 0.94) / 0.06, 2)));
+
+          const widthEnv = (this.waistRatio + (1 - this.waistRatio) * endFlare) * endCap * stretchThin * meltBulk * visScale;
+          const thickEnv = (0.58 + 0.42 * endFlare) * endCap * stretchThin * meltBulk * visScale;
 
           const curW = this.halfWidth * widthEnv;
           const curT = this.thickness * thickEnv;
-          const tw = (t - 0.5) * this.twist + Math.sin(time * 0.7 + this.phase) * 0.05 * Math.sin(t * Math.PI);
+          const tw = (t - 0.5) * this.twist * 0.4;
           const cTw = Math.cos(tw);
           const sTw = Math.sin(tw);
 
@@ -4673,11 +5472,8 @@
             const phi = (j / this.segsRing) * Math.PI * 2;
             const cP = Math.cos(phi);
             const sP = Math.sin(phi);
-
-            const rimBead = 0.88 + 0.18 * Math.pow(Math.abs(cP), 2.0);
-            const softWave = 1 + Math.sin(cP * Math.PI * 2.0 + this.phase) * 0.05 * Math.sin(t * Math.PI);
             const lx = cP * curW;
-            const ly = sP * curT * rimBead * softWave;
+            const ly = sP * curT;
 
             const rx = lx * cTw - ly * sTw;
             const ry = lx * sTw + ly * cTw;
@@ -4685,8 +5481,13 @@
             const vx = this._pt.x + this._wVec.x * rx + this._tVec.x * ry;
             let vy = this._pt.y + this._wVec.y * rx + this._tVec.y * ry;
             const vz = this._pt.z + this._wVec.z * rx + this._tVec.z * ry;
-            // Per-vertex safety clamp (active mid-span so embedded roots stay snug in collar!)
-            if (i > 1 && i < this.segsLen - 1) {
+            // Strictly tuck base end flush into base cheese pool & slice end strictly UNDER slice cheese top!
+            if (i <= 2) {
+              vy = Math.min(vy, this._p0.y + 0.008 * (i / 2));
+            } else if (i >= this.segsLen - 3) {
+              const lim = THREE.MathUtils.lerp(this._p1.y + 0.012, this._p1.y - 0.002, (i - (this.segsLen - 3)) / 3);
+              vy = Math.min(vy, lim);
+            } else {
               vy = Math.max(vy, safeBaseFloorY(vx, vz));
             }
             posArr[ptr++] = vx;
@@ -4700,18 +5501,15 @@
       }
     }
 
-    // Anchor right inside the plump melted edge cushion lip (only 0.03 inward, tucked inside thickness -> seamless zero-fin fusion!)
-    function makeCutAnchor(rayAng, outSign, r, inwardDist = 0.035, embedDrop = 0.012) {
+    // Anchor cleanly tucked INSIDE the middle of the rounded mozzarella lip (never above cheese top, never below sauce!)
+    function makeCutAnchor(rayAng, outSign, r, outOffset = 0.006, yDrop = 0.018) {
       const outDir = new THREE.Vector3(-Math.sin(rayAng) * outSign, 0, Math.cos(rayAng) * outSign);
-      const ax = Math.cos(rayAng) * r - outDir.x * inwardDist;
-      const az = Math.sin(rayAng) * r - outDir.z * inwardDist;
-      const maxR = cheeseOuterR(Math.atan2(az, ax)) - 0.06;
-      const clampedR = Math.min(Math.hypot(ax, az), maxR);
-      const ang = Math.atan2(az, ax);
-      const cx = Math.cos(ang) * clampedR;
-      const cz = Math.sin(ang) * clampedR;
+      const ax = Math.cos(rayAng) * r + outDir.x * outOffset;
+      const az = Math.sin(rayAng) * r + outDir.z * outOffset;
+      const sampleX = Math.cos(rayAng) * r - outDir.x * 0.03;
+      const sampleZ = Math.sin(rayAng) * r - outDir.z * 0.03;
       return {
-        anchor: new THREE.Vector3(cx, cheeseTopYAtXZ(cx, cz) - embedDrop, cz),
+        anchor: new THREE.Vector3(ax, cheeseTopYAtXZ(sampleX, sampleZ) - yDrop, az),
         outDir
       };
     }
@@ -4721,38 +5519,34 @@
     const backEdgeDir = new THREE.Vector3(Math.cos(-SLICE_HALF_ANGLE), 0, Math.sin(-SLICE_HALF_ANGLE));
     const tipEdgeDir = new THREE.Vector3(0.0, 0, 1.0);
 
+    // 7 plump, rounded hourglass mozzarella arches flowing seamlessly between cheese lips (ZERO flat ends!)
     const bridgeConfigs = [
-      // Front (+30°) edge: asymmetric sculptural organic mozzarella drapes (varied diagonals, never a parallel picket fence!)
-      { edge: 'front', rB: 0.34, rS: 0.42, inB: 0.04, inS: 0.04, w: 0.145, th: 0.034, waist: 0.44, sag: 0.85, twist: 0.14, lean: [-0.03, 0, 0.05], mat: bridgeMatA },
-      { edge: 'front', rB: 0.72, rS: 0.60, inB: 0.04, inS: 0.04, w: 0.165, th: 0.038, waist: 0.38, sag: 1.00, twist: -0.16, lean: [-0.02, 0, 0.06], mat: bridgeMatB },
-      { edge: 'front', rB: 0.96, rS: 1.08, inB: 0.04, inS: 0.04, w: 0.185, th: 0.040, waist: 0.36, sag: 1.05, twist: 0.12, lean: [0.02, 0, 0.06], mat: bridgeMatA },
-      { edge: 'front', rB: 1.38, rS: 1.30, inB: 0.04, inS: 0.04, w: 0.155, th: 0.036, waist: 0.40, sag: 0.92, twist: -0.14, lean: [0.03, 0, 0.05], mat: bridgeMatB },
+      { edge: 'front', rB: 0.44, rS: 0.48, w: 0.095, th: 0.042, waist: 0.42, sag: 0.65, twist: 0.08, lean: [0.0, 0, 0.04], mat: bridgeMatA },
+      { edge: 'front', rB: 0.88, rS: 0.84, w: 0.110, th: 0.046, waist: 0.38, sag: 0.72, twist: -0.08, lean: [0.0, 0, 0.05], mat: bridgeMatB },
+      { edge: 'front', rB: 1.32, rS: 1.28, w: 0.098, th: 0.043, waist: 0.40, sag: 0.68, twist: 0.06, lean: [0.01, 0, 0.04], mat: bridgeMatA },
 
-      // Back (-30°) edge: 4 lush organic drapes tucked cleanly inside sliceStart collar
-      { edge: 'back', rB: 0.40, rS: 0.48, inB: 0.04, inS: 0.04, w: 0.145, th: 0.034, waist: 0.42, sag: 0.86, twist: -0.14, lean: [-0.03, 0, -0.05], mat: bridgeMatB },
-      { edge: 'back', rB: 0.78, rS: 0.66, inB: 0.04, inS: 0.04, w: 0.170, th: 0.038, waist: 0.38, sag: 1.02, twist: 0.15, lean: [-0.01, 0, -0.05], mat: bridgeMatA },
-      { edge: 'back', rB: 1.12, rS: 1.24, inB: 0.04, inS: 0.04, w: 0.165, th: 0.038, waist: 0.38, sag: 0.96, twist: -0.14, lean: [0.02, 0, -0.05], mat: bridgeMatB },
-      { edge: 'back', rB: 1.44, rS: 1.38, inB: 0.04, inS: 0.04, w: 0.130, th: 0.032, waist: 0.44, sag: 0.86, twist: 0.12, lean: [0.03, 0, -0.04], mat: bridgeMatA },
+      { edge: 'back', rB: 0.48, rS: 0.52, w: 0.092, th: 0.040, waist: 0.42, sag: 0.65, twist: -0.08, lean: [0.0, 0, -0.04], mat: bridgeMatB },
+      { edge: 'back', rB: 0.94, rS: 0.90, w: 0.105, th: 0.044, waist: 0.38, sag: 0.70, twist: 0.08, lean: [0.0, 0, -0.05], mat: bridgeMatA },
+      { edge: 'back', rB: 1.36, rS: 1.32, w: 0.092, th: 0.040, waist: 0.44, sag: 0.66, twist: -0.06, lean: [0.01, 0, -0.04], mat: bridgeMatB },
 
-      // Inner tip fused molten sheet
-      { edge: 'tip', rB: 0.16, rS: 0.22, inB: 0.0, inS: 0.0, w: 0.145, th: 0.036, waist: 0.40, sag: 0.88, twist: 0.10, lean: [-0.02, 0, 0.0], mat: bridgeMatA }
+      { edge: 'tip', rB: 0.18, rS: 0.24, w: 0.088, th: 0.038, waist: 0.44, sag: 0.62, twist: 0.05, lean: [0.0, 0, 0.0], mat: bridgeMatA }
     ];
 
     bridgeConfigs.forEach((bc, idx) => {
       let bA, sA, dir;
       if (bc.edge === 'front') {
-        bA = makeCutAnchor(baseStart, -1, bc.rB, 0.065, 0.016);
-        sA = makeCutAnchor(sliceEnd, +1, bc.rS, 0.065, 0.016);
+        bA = makeCutAnchor(baseStart, -1, bc.rB, -0.024, 0.010);
+        sA = makeCutAnchor(sliceEnd, +1, bc.rS, 0.008, 0.020);
         dir = frontEdgeDir;
       } else if (bc.edge === 'back') {
-        bA = makeCutAnchor(baseEnd, +1, bc.rB, 0.065, 0.016);
-        sA = makeCutAnchor(sliceStart, -1, bc.rS, 0.065, 0.016);
+        bA = makeCutAnchor(baseEnd, +1, bc.rB, -0.024, 0.010);
+        sA = makeCutAnchor(sliceStart, -1, bc.rS, 0.008, 0.020);
         dir = backEdgeDir;
       } else {
         const bx = -bc.rB;
         const sx = bc.rS;
-        bA = { anchor: new THREE.Vector3(bx, cheeseTopYAtXZ(bx, 0) - 0.016, 0) };
-        sA = { anchor: new THREE.Vector3(sx, cheeseTopYAtXZ(sx, 0) - 0.016, 0) };
+        bA = { anchor: new THREE.Vector3(bx, cheeseTopYAtXZ(bx, 0) - 0.010, 0) };
+        sA = { anchor: new THREE.Vector3(sx, cheeseTopYAtXZ(sx, 0) - 0.020, 0) };
         dir = tipEdgeDir;
       }
 
@@ -4854,23 +5648,23 @@
         this._p1.copy(this.sliceAnchor).applyMatrix4(sliceMatrix);
 
         const dist = this._p0.distanceTo(this._p1);
-        const velJiggle = THREE.MathUtils.clamp(pullVel * 0.09, -0.055, 0.055);
-        const sagAmp = (0.04 + dist * 0.18) * this.sagFactor * (0.55 + meltLevel * 0.48) * THREE.MathUtils.smoothstep(pullAmount, 0.04, 0.42);
+        const velJiggle = THREE.MathUtils.clamp(pullVel * 0.06, -0.036, 0.036);
 
-        this._cp1.lerpVectors(this._p0, this._p1, 0.30).addScaledVector(this.curveBias, dist * 0.09);
-        this._cp1.y = Math.max(this._p0.y + 0.008, this._cp1.y - sagAmp * 0.48 + velJiggle * 0.5);
+        this._cp1.lerpVectors(this._p0, this._p1, 0.24).addScaledVector(this.curveBias, dist * 0.06);
+        this._cp1.y = this._p0.y + Math.max(0.08, (this._p1.y - this._p0.y) * 0.20) + velJiggle * 0.35;
 
-        this._cp2.lerpVectors(this._p0, this._p1, 0.72).addScaledVector(this.curveBias, dist * 0.09);
-        this._cp2.y = Math.max(this._p0.y + 0.018, Math.min(this._p1.y - 0.006, this._cp2.y - sagAmp * 0.36 + velJiggle));
+        this._cp2.lerpVectors(this._p0, this._p1, 0.78).addScaledVector(this.curveBias, dist * 0.06);
+        this._cp2.y = this._p0.y + Math.max(0.14, (this._p1.y - this._p0.y) * 0.62) + velJiggle;
+        this._cp2.y = Math.min(this._cp2.y, this._p1.y - 0.028);
 
-        const wobX = Math.sin(time * 1.15 + this.phase) * 0.014 * pullAmount;
-        const wobZ = Math.cos(time * 0.95 + this.phase) * 0.014 * pullAmount;
+        const wobX = Math.sin(time * 1.0 + this.phase) * 0.009 * pullAmount;
+        const wobZ = Math.cos(time * 0.88 + this.phase) * 0.009 * pullAmount;
         this._cp1.x += wobX; this._cp1.z += wobZ;
         this._cp2.x += wobX * 0.65; this._cp2.z += wobZ * 0.65;
 
         const posArr = this.geo.attributes.position.array;
-        const stretchThinning = THREE.MathUtils.clamp(1.08 - dist * 0.20, 0.38, 1.08);
-        const meltScale = 0.70 + meltLevel * 0.46;
+        const stretchThinning = THREE.MathUtils.clamp(1.04 - dist * 0.13, 0.50, 1.04);
+        const meltScale = 0.78 + meltLevel * 0.32;
         const visScale = THREE.MathUtils.smoothstep(pullAmount, 0.02, 0.15);
 
         let ptr = 0;
@@ -4891,26 +5685,31 @@
           this._bin.crossVectors(this._tan, this._nrm).normalize();
 
           const endFlare = Math.pow(Math.abs(2 * t - 1), 2.0);
-          const rootWeld = Math.pow(Math.abs(2 * t - 1), 4.8) * 0.48;
-          const capRound = THREE.MathUtils.smoothstep(t, 0.0, 0.05) * THREE.MathUtils.smoothstep(1.0 - t, 0.0, 0.05);
-          const centerThin = (this.taper + (1 - this.taper) * endFlare + rootWeld) * (0.18 + 0.82 * capRound);
-          const viscousFlow = 1 + Math.max(0, Math.sin(t * Math.PI * 2.0 + time * 1.1 + this.phase)) * 0.10 * meltLevel;
+          let endCap = 1.0;
+          if (t < 0.06) endCap = Math.sqrt(Math.max(0.0, 1.0 - Math.pow((0.06 - t) / 0.06, 2)));
+          else if (t > 0.94) endCap = Math.sqrt(Math.max(0.0, 1.0 - Math.pow((t - 0.94) / 0.06, 2)));
+          const centerThin = (this.taper + (1 - this.taper) * endFlare) * endCap;
+          const viscousFlow = 1 + Math.sin(t * Math.PI * 2.0 - time * 0.9 + this.phase) * 0.04 * meltLevel;
           const commonScale = centerThin * stretchThinning * meltScale * visScale * viscousFlow;
 
           const rA = this.radA * commonScale;
           const rB = this.radB * commonScale;
-          const twAng = t * this.twist + Math.sin(time * 0.65 + this.phase) * 0.10;
+          const twAng = t * this.twist * 0.4;
 
           for (let j = 0; j <= this.segsRad; j++) {
             const ang = (j / this.segsRad) * Math.PI * 2 + twAng;
-            const flute = 1 + Math.sin(ang * 2 + this.phase) * 0.08;
-            const ca = Math.cos(ang) * flute;
-            const sa = Math.sin(ang) * flute;
+            const ca = Math.cos(ang);
+            const sa = Math.sin(ang);
 
             const vx = this._pt.x + this._nrm.x * (ca * rA) + this._bin.x * (sa * rB);
             let vy = this._pt.y + this._nrm.y * (ca * rA) + this._bin.y * (sa * rB);
             const vz = this._pt.z + this._nrm.z * (ca * rA) + this._bin.z * (sa * rB);
-            if (i > 1 && i < this.segsLen - 1) {
+            if (i <= 2) {
+              vy = Math.min(vy, this._p0.y + 0.008 * (i / 2));
+            } else if (i >= this.segsLen - 3) {
+              const lim = THREE.MathUtils.lerp(this._p1.y + 0.010, this._p1.y - 0.002, (i - (this.segsLen - 3)) / 3);
+              vy = Math.min(vy, lim);
+            } else {
               vy = Math.max(vy, safeBaseFloorY(vx, vz));
             }
             posArr[ptr++] = vx;
@@ -4926,50 +5725,40 @@
 
     const ribbons = [];
     const randRib = mulberry32(2031);
+    // Smooth, round, silky elastic mozzarella strands anchored cleanly on the outer rounded lip (zero dough piercing!)
     const ribbonConfigs = [
-      // Diagonal primary ropes weaving organically between the rounded arches
-      { edge: 'front', rB: 0.24, rS: 0.52, inB: 0.03, inS: 0.03, radA: 0.044, radB: 0.030, sag: 0.94, taper: 0.34, twist: 0.42, bias: [-0.04, 0, 0.06] },
-      { edge: 'front', rB: 0.58, rS: 0.88, inB: 0.03, inS: 0.03, radA: 0.048, radB: 0.032, sag: 1.04, taper: 0.30, twist: -0.46, bias: [-0.01, 0, 0.08] },
-      { edge: 'front', rB: 1.12, rS: 0.78, inB: 0.03, inS: 0.03, radA: 0.042, radB: 0.028, sag: 1.02, taper: 0.30, twist: 0.50, bias: [0.02, 0, 0.07] },
-      { edge: 'front', rB: 1.24, rS: 1.50, inB: 0.03, inS: 0.03, radA: 0.040, radB: 0.027, sag: 0.94, taper: 0.32, twist: -0.44, bias: [0.04, 0, 0.06] },
-      { edge: 'front', rB: 1.54, rS: 1.38, inB: 0.03, inS: 0.03, radA: 0.034, radB: 0.024, sag: 0.88, taper: 0.32, twist: 0.40, bias: [0.04, 0, 0.05] },
+      { edge: 'front', rB: 0.28, rS: 0.34, radA: 0.036, radB: 0.030, sag: 0.72, taper: 0.50, twist: 0.3, bias: [-0.01, 0, 0.03] },
+      { edge: 'front', rB: 0.62, rS: 0.66, radA: 0.038, radB: 0.032, sag: 0.76, taper: 0.48, twist: -0.3, bias: [0.0, 0, 0.04] },
+      { edge: 'front', rB: 1.06, rS: 1.00, radA: 0.034, radB: 0.028, sag: 0.74, taper: 0.48, twist: 0.3, bias: [0.01, 0, 0.04] },
+      { edge: 'front', rB: 1.46, rS: 1.42, radA: 0.030, radB: 0.025, sag: 0.70, taper: 0.50, twist: -0.3, bias: [0.02, 0, 0.03] },
 
-      { edge: 'back', rB: 0.28, rS: 0.56, inB: 0.03, inS: 0.03, radA: 0.042, radB: 0.028, sag: 0.96, taper: 0.32, twist: -0.42, bias: [-0.04, 0, -0.06] },
-      { edge: 'back', rB: 0.64, rS: 0.96, inB: 0.03, inS: 0.03, radA: 0.046, radB: 0.030, sag: 1.04, taper: 0.30, twist: 0.46, bias: [-0.01, 0, -0.07] },
-      { edge: 'back', rB: 1.26, rS: 0.92, inB: 0.03, inS: 0.03, radA: 0.040, radB: 0.026, sag: 1.00, taper: 0.30, twist: -0.48, bias: [0.03, 0, -0.06] },
-      { edge: 'back', rB: 1.52, rS: 1.36, inB: 0.03, inS: 0.03, radA: 0.034, radB: 0.024, sag: 0.90, taper: 0.32, twist: 0.40, bias: [0.04, 0, -0.05] },
+      { edge: 'back', rB: 0.32, rS: 0.38, radA: 0.034, radB: 0.028, sag: 0.72, taper: 0.50, twist: -0.3, bias: [-0.01, 0, -0.03] },
+      { edge: 'back', rB: 0.68, rS: 0.72, radA: 0.038, radB: 0.031, sag: 0.76, taper: 0.48, twist: 0.3, bias: [0.0, 0, -0.04] },
+      { edge: 'back', rB: 1.12, rS: 1.06, radA: 0.034, radB: 0.028, sag: 0.72, taper: 0.48, twist: -0.3, bias: [0.01, 0, -0.04] },
+      { edge: 'back', rB: 1.48, rS: 1.44, radA: 0.028, radB: 0.024, sag: 0.68, taper: 0.50, twist: 0.3, bias: [0.02, 0, -0.03] },
 
-      // Medium elastic cross-strands creating natural Y-forks
-      { edge: 'front', rB: 0.48, rS: 0.32, inB: 0.03, inS: 0.03, radA: 0.022, radB: 0.016, sag: 1.12, taper: 0.28, twist: 0.72, bias: [-0.04, 0, 0.09] },
-      { edge: 'front', rB: 0.86, rS: 1.22, inB: 0.03, inS: 0.03, radA: 0.021, radB: 0.015, sag: 1.14, taper: 0.26, twist: -0.76, bias: [0.0, 0, 0.10] },
-      { edge: 'front', rB: 1.46, rS: 1.14, inB: 0.03, inS: 0.03, radA: 0.020, radB: 0.015, sag: 1.10, taper: 0.26, twist: 0.70, bias: [0.03, 0, 0.09] },
-      { edge: 'back', rB: 0.52, rS: 0.36, inB: 0.03, inS: 0.03, radA: 0.021, radB: 0.015, sag: 1.12, taper: 0.28, twist: -0.72, bias: [-0.04, 0, -0.08] },
-      { edge: 'back', rB: 0.94, rS: 1.32, inB: 0.03, inS: 0.03, radA: 0.020, radB: 0.015, sag: 1.14, taper: 0.26, twist: 0.74, bias: [0.01, 0, -0.09] },
-      { edge: 'back', rB: 1.42, rS: 1.18, inB: 0.03, inS: 0.03, radA: 0.019, radB: 0.014, sag: 1.08, taper: 0.26, twist: -0.68, bias: [0.03, 0, -0.08] },
+      // Gentle medium-fine silk threads nestled cleanly beside the plump arches
+      { edge: 'front', rB: 0.52, rS: 0.42, radA: 0.015, radB: 0.013, sag: 0.80, taper: 0.56, twist: 0.4, bias: [-0.01, 0, 0.05] },
+      { edge: 'front', rB: 1.18, rS: 1.24, radA: 0.014, radB: 0.012, sag: 0.82, taper: 0.56, twist: -0.4, bias: [0.01, 0, 0.05] },
+      { edge: 'back', rB: 0.56, rS: 0.46, radA: 0.015, radB: 0.013, sag: 0.80, taper: 0.56, twist: -0.4, bias: [-0.01, 0, -0.04] },
+      { edge: 'back', rB: 1.22, rS: 1.28, radA: 0.014, radB: 0.012, sag: 0.80, taper: 0.56, twist: 0.4, bias: [0.01, 0, -0.04] },
 
-      // Tip elastic strands
-      { edge: 'tip', rB: 0.14, rS: 0.24, inB: 0.0, inS: 0.0, radA: 0.028, radB: 0.020, sag: 1.02, taper: 0.28, twist: 0.56, bias: [-0.03, 0, 0.04] },
-      { edge: 'tip', rB: 0.20, rS: 0.18, inB: 0.0, inS: 0.0, radA: 0.022, radB: 0.016, sag: 1.06, taper: 0.26, twist: -0.60, bias: [-0.03, 0, -0.04] },
-
-      // Fine glossy filaments catching warm rim speculars
-      { edge: 'front', rB: 0.68, rS: 0.80, inB: 0.02, inS: 0.02, radA: 0.010, radB: 0.008, sag: 1.18, taper: 0.34, twist: 0.9, bias: [-0.02, 0, 0.12] },
-      { edge: 'front', rB: 1.18, rS: 1.42, inB: 0.02, inS: 0.02, radA: 0.009, radB: 0.007, sag: 1.16, taper: 0.34, twist: -0.9, bias: [0.03, 0, 0.12] },
-      { edge: 'back', rB: 0.74, rS: 0.88, inB: 0.02, inS: 0.02, radA: 0.009, radB: 0.007, sag: 1.16, taper: 0.34, twist: -0.9, bias: [-0.02, 0, -0.10] },
-      { edge: 'back', rB: 1.28, rS: 1.48, inB: 0.02, inS: 0.02, radA: 0.009, radB: 0.007, sag: 1.14, taper: 0.34, twist: 0.9, bias: [0.03, 0, -0.10] }
+      { edge: 'tip', rB: 0.14, rS: 0.22, radA: 0.024, radB: 0.020, sag: 0.70, taper: 0.50, twist: 0.25, bias: [-0.01, 0, 0.02] },
+      { edge: 'tip', rB: 0.20, rS: 0.18, radA: 0.018, radB: 0.015, sag: 0.74, taper: 0.54, twist: -0.25, bias: [-0.01, 0, -0.02] }
     ];
 
     ribbonConfigs.forEach((rc, idx) => {
       let bA, sA;
       if (rc.edge === 'front') {
-        bA = makeCutAnchor(baseStart, -1, rc.rB, 0.055, 0.014);
-        sA = makeCutAnchor(sliceEnd, +1, rc.rS, 0.055, 0.014);
+        bA = makeCutAnchor(baseStart, -1, rc.rB, -0.020, 0.010);
+        sA = makeCutAnchor(sliceEnd, +1, rc.rS, 0.008, 0.020);
       } else if (rc.edge === 'back') {
-        bA = makeCutAnchor(baseEnd, +1, rc.rB, 0.055, 0.014);
-        sA = makeCutAnchor(sliceStart, -1, rc.rS, 0.055, 0.014);
+        bA = makeCutAnchor(baseEnd, +1, rc.rB, -0.020, 0.010);
+        sA = makeCutAnchor(sliceStart, -1, rc.rS, 0.008, 0.020);
       } else {
         const bx = -rc.rB, sx = rc.rS;
-        bA = { anchor: new THREE.Vector3(bx, cheeseTopYAtXZ(bx, 0) - 0.014, 0) };
-        sA = { anchor: new THREE.Vector3(sx, cheeseTopYAtXZ(sx, 0) - 0.014, 0) };
+        bA = { anchor: new THREE.Vector3(bx, cheeseTopYAtXZ(bx, 0) - 0.010, 0) };
+        sA = { anchor: new THREE.Vector3(sx, cheeseTopYAtXZ(sx, 0) - 0.020, 0) };
       }
       ribbons.push(
         new ViscousCheeseRibbon({
@@ -4986,36 +5775,29 @@
       );
     });
 
-    // D. Soft Plump Welded Molten Teardrops tucked right beneath the slice collar crest
+    // D. Soft Rounded Pillowy U-Drop Molten Beads tucked snugly on the slice edge lip (ZERO sharp icicles, ZERO eggs!)
     const sliceDrips = [];
-    const dripConfigs = [
-      { r: 0.42, a: sliceEnd, len: 0.13, rad: 0.022 },
-      { r: 0.66, a: sliceEnd, len: 0.17, rad: 0.025 },
-      { r: 1.02, a: sliceEnd, len: 0.14, rad: 0.022 },
-      { r: 1.28, a: sliceEnd, len: 0.19, rad: 0.027 },
-      { r: 0.56, a: sliceStart, len: 0.13, rad: 0.021 },
-      { r: 0.92, a: sliceStart, len: 0.16, rad: 0.024 },
-      { r: 1.32, a: sliceStart, len: 0.15, rad: 0.023 }
-    ];
-    dripConfigs.forEach((d, idx) => {
-      const dripGeo = createOrganicDripGeo(d.len, d.rad, idx * 1.7 + 1);
-      const posC = dripGeo.attributes.position.count;
-      const colArr = new Float32Array(posC * 3);
-      for (let k = 0; k < posC; k++) {
-        colArr[k * 3] = COL_ROOT.r;
-        colArr[k * 3 + 1] = COL_ROOT.g;
-        colArr[k * 3 + 2] = COL_ROOT.b;
-      }
-      dripGeo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
-      const dripMesh = new THREE.Mesh(dripGeo, strandMat);
-      const dx = Math.cos(d.a) * d.r;
-      const dz = Math.sin(d.a) * d.r;
-      const dy = cheeseTopYAtXZ(dx, dz) - 0.012;
-      dripMesh.position.set(dx, dy, dz);
-      dripMesh.castShadow = true;
-      dripMesh.userData.isSlice = true;
-      sliceGroup.add(dripMesh);
-      sliceDrips.push({ mesh: dripMesh, phase: idx * 1.45 });
+    const softBeadGeo = new THREE.SphereGeometry(0.032, 18, 14);
+    softBeadGeo.scale(1.0, 1.35, 0.85);
+    const dripMatSoft = lipMat;
+    [
+      { r: 0.62, a: sliceEnd, outSign: +1, s: 0.92 },
+      { r: 1.12, a: sliceEnd, outSign: +1, s: 1.05 },
+      { r: 0.72, a: sliceStart, outSign: -1, s: 0.88 },
+      { r: 1.18, a: sliceStart, outSign: -1, s: 0.96 }
+    ].forEach((d, idx) => {
+      const dm = new THREE.Mesh(softBeadGeo, dripMatSoft);
+      const outX = -Math.sin(d.a) * d.outSign;
+      const outZ = Math.cos(d.a) * d.outSign;
+      const dx = Math.cos(d.a) * d.r + outX * 0.022;
+      const dz = Math.sin(d.a) * d.r + outZ * 0.022;
+      const dy = cheeseTopYAtXZ(Math.cos(d.a) * d.r, Math.sin(d.a) * d.r) - 0.014;
+      dm.position.set(dx, dy, dz);
+      dm.scale.setScalar(d.s);
+      dm.castShadow = true;
+      dm.userData.isSlice = true;
+      sliceGroup.add(dm);
+      sliceDrips.push({ mesh: dm, baseScale: d.s, phase: idx * 1.35 });
     });
 
     // ---------------------------------------------------------
@@ -5166,17 +5948,20 @@
 
     function syncMeltMaterials() {
       const m = state.meltLevel;
-      cheeseMat.clearcoat = 0.44 + m * 0.46;
-      cheeseMat.roughness = 0.44 - m * 0.18;
+      cheeseMat.clearcoat = 0.56 + m * 0.44;
+      cheeseMat.roughness = 0.36 - m * 0.18;
       lipMat.clearcoat = cheeseMat.clearcoat;
       lipMat.roughness = cheeseMat.roughness;
-      extraMozzaMat.clearcoat = 0.40 + m * 0.40;
-      extraMozzaMat.roughness = 0.46 - m * 0.16;
-      strandMat.roughness = 0.34 - m * 0.14;
+      extraMozzaMat.clearcoat = 0.52 + m * 0.44;
+      extraMozzaMat.roughness = 0.38 - m * 0.18;
+      strandMat.roughness = 0.28 - m * 0.14;
+      strandMat.clearcoat = 0.85 + m * 0.15;
       bridgeMatA.roughness = strandMat.roughness;
+      bridgeMatA.clearcoat = strandMat.clearcoat;
       bridgeMatB.roughness = strandMat.roughness;
-      const moodBoost = state.mood === 'oven' ? 0.16 : state.mood === 'daylight' ? -0.06 : 0.0;
-      sssUniforms.uSssCheeseStrength.value = THREE.MathUtils.clamp(0.22 + m * 0.24 + moodBoost, 0.16, 0.68);
+      bridgeMatB.clearcoat = strandMat.clearcoat;
+      const moodBoost = state.mood === 'oven' ? 0.22 : state.mood === 'daylight' ? -0.06 : 0.04;
+      sssUniforms.uSssCheeseStrength.value = THREE.MathUtils.clamp(0.36 + m * 0.34 + moodBoost, 0.28, 0.88);
     }
 
     function togglePullSlice() {
@@ -5198,7 +5983,7 @@
 
     const RECIPES = {
       quattro: {
-        eyebrow: '✦ Edisi Keju Lumer 3D',
+        eyebrow: 'Edisi Keju Lumer 3D',
         title: 'Quattro Melt Artisan',
         desc: 'Adonan Neapolitan panggang kayu dengan lelehan mozzarella kental berserat, saus San Marzano, dan pepperoni panggang renyah.',
         sauceColor: 0xffffff,
@@ -5207,7 +5992,7 @@
         extraPep: false, extraBasil: false, extraMush: false, chiliFlakes: true
       },
       margherita: {
-        eyebrow: '✦ Klasik Napoli DOP',
+        eyebrow: 'Klasik Napoli DOP',
         title: 'Margherita Verace',
         desc: 'Kesederhanaan tomat San Marzano segar, kolam mozzarella bufala melimpah, dan daun basil manis yang diterpa cahaya oven.',
         sauceColor: 0xff7c66,
@@ -5216,7 +6001,7 @@
         extraPep: false, extraBasil: true, extraMush: false, chiliFlakes: false
       },
       pepperoni: {
-        eyebrow: '✦ Pedas & Renyah',
+        eyebrow: 'Pedas & Renyah',
         title: 'Diavola Pepperoni Cup',
         desc: 'Lapisan ekstra cup-and-char pepperoni berkilau minyak paprika hangat, saus tomat panggang pekat, dan serpihan cabai.',
         sauceColor: 0xd94332,
@@ -5225,7 +6010,7 @@
         extraPep: true, extraBasil: false, extraMush: false, chiliFlakes: true
       },
       truffle: {
-        eyebrow: '✦ Spesial Putih Panggang',
+        eyebrow: 'Spesial Putih Panggang',
         title: 'Truffle Funghi Bianco',
         desc: 'Dasar saus krim truffle hangat keemasan, jamur cremini panggang berlimpah, mozzarella lumer lembut, dan daun basil.',
         sauceColor: 0xe6d4b3,
@@ -5240,7 +6025,7 @@
       const r = RECIPES[key];
       if (!r) return;
       state.recipe = key;
-      heroEyebrow.textContent = r.eyebrow;
+      heroEyebrow.innerHTML = `<span class="ico-3d" data-ico="spark">${window.renderIco3D('spark')}</span><span>${r.eyebrow}</span>`;
       heroTitle.textContent = r.title;
       heroDesc.textContent = r.desc;
       sauceMat.map = key === 'truffle' ? truffleSauceMap : sauceTex.map;
@@ -5363,7 +6148,9 @@
     function toggleZenMode(forceVal) {
       const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('zen-mode');
       document.body.classList.toggle('zen-mode', next);
-      document.getElementById('btn-zen-icon').textContent = next ? '⤢' : '⛶';
+      const zenIcon = document.getElementById('btn-zen-icon');
+      zenIcon.dataset.ico = next ? 'compress' : 'expand';
+      zenIcon.innerHTML = window.renderIco3D(zenIcon.dataset.ico);
       document.getElementById('btn-zen-label').textContent = next ? 'Tampil UI' : 'Bersih';
       btnZen.classList.toggle('active', next);
     }
@@ -5408,7 +6195,9 @@
     const isLockedFrame = window.parent && window.parent !== window;
     if (isLockedFrame) {
       btnLock.title = 'Kunci halaman';
-      document.getElementById('btn-lock-icon').textContent = '🔒';
+      const lockIcon = document.getElementById('btn-lock-icon');
+      lockIcon.dataset.ico = 'lock';
+      lockIcon.innerHTML = window.renderIco3D('lock');
       document.getElementById('btn-lock-label').textContent = 'Kunci';
     }
 
@@ -5543,6 +6332,7 @@
       );
       sliceGroup.rotation.set(Math.sin(t * 1.55) * 0.014 * Math.min(1, easeP), 0, easeP * 0.165);
       sliceGroup.updateMatrix();
+      sliceBoardShadow.material.opacity = Math.max(0.06, (1 - Math.min(1, easeP) * 0.88) * 0.64);
 
       // Update view-space light directions for warm mozzarella & basil SSS shader
       _rimWorldDir.copy(rimLight.position).normalize();
@@ -5557,22 +6347,20 @@
         ribbons[i].update(p, state.meltLevel, t, sliceGroup.matrix, state.pullVel);
       }
 
-      // Smoothly hide/show melted cut-edge collars when slice sits completely flush (zero z-fight at pull=0!)
+      // Smoothly hide/show soft rounded cut-edge lips (zero z-fight at pull=0, zero cones/spikes!)
       const collarVis = p > 0.015;
       for (let i = 0; i < collarList.length; i++) {
         collarList[i].mesh.visible = collarVis;
       }
 
-      const dripVis = THREE.MathUtils.smoothstep(p, 0.24, 0.52);
+      const dripVis = THREE.MathUtils.smoothstep(p, 0.20, 0.48);
       for (let i = 0; i < sliceDrips.length; i++) {
         const d = sliceDrips[i];
         d.mesh.visible = dripVis > 0.01;
         if (d.mesh.visible) {
-          const cycle = 0.86 + 0.18 * Math.sin(t * 1.15 + d.phase);
-          const lenScale = (0.58 + state.meltLevel * 0.52) * cycle * dripVis;
-          const radScale = (0.86 + state.meltLevel * 0.22) * dripVis;
-          d.mesh.scale.set(radScale, lenScale, radScale);
-          // Counter-rotate so molten teardrops always hang straight down with world gravity
+          const cycle = 0.92 + 0.10 * Math.sin(t * 1.05 + d.phase);
+          const sc = d.baseScale * (0.65 + state.meltLevel * 0.35) * cycle * dripVis;
+          d.mesh.scale.set(sc, sc * 1.15, sc);
           d.mesh.rotation.set(-sliceGroup.rotation.x, 0, -sliceGroup.rotation.z);
         }
       }
